@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, Palette, X } from 'lucide-react'
+import { Menu, MessageCircle, Palette, X } from 'lucide-react'
+import { whatsappLink } from '../lib/lead'
 import { THEMES, useTheme } from '../lib/theme'
 
 const links = [
@@ -63,13 +64,19 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <a href="https://wa.me/918358063254" target="_blank" rel="noreferrer" className="mz-btn !min-h-11 !px-5 !py-2.5">Start a project</a>
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn !min-h-11 !px-5 !py-2.5"><MessageCircle size={16} aria-hidden="true" /> WhatsApp enquiry</a>
         </nav>
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
+        <div className="flex items-center gap-2 lg:hidden">
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp par enquiry karo"
+            className="grid size-11 place-items-center rounded-full bg-[var(--mz-accent)] text-[var(--mz-on-accent)]">
+            <MessageCircle size={19} aria-hidden="true" />
+          </a>
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
           aria-label={open ? 'Menu band karo' : 'Menu kholo'}
           className="grid size-11 place-items-center rounded-full border border-[var(--mz-line)] lg:hidden">
           {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+          </button>
+        </div>
       </div>
       <AnimatePresence>
         {open && (
@@ -79,6 +86,9 @@ export default function Navbar() {
               {links.map((link) => (
                 <Link key={link.to} to={link.to} className="block rounded-xl px-3 py-3 font-display text-2xl font-semibold hover:bg-[var(--mz-surface)]">{link.label}</Link>
               ))}
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn mt-3 w-full justify-center">
+                <MessageCircle size={17} aria-hidden="true" /> WhatsApp par baat karo
+              </a>
               <p className="px-3 pb-2 pt-3 text-xs text-[var(--mz-muted)]">Theme: <strong>{themeName}</strong> — upar logo par click karke badlo.</p>
             </div>
           </motion.nav>

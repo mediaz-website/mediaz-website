@@ -1,11 +1,12 @@
 import {
   ArrowDownRight, ArrowUpRight, Bot, Camera, Clapperboard, Code2,
-  Film, Image, Megaphone, Mic2, Search, Share2, Sparkles, Video, Workflow,
+  Film, Image, Megaphone, MessageCircle, Mic2, Search, Share2, Sparkles, Video, Workflow,
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { PageMeta } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
+import { serviceWhatsappLink } from '../lib/lead'
 
 const aiServices = [
   { slug: 'ai-video-production', title: 'AI Video Production', text: 'Promotional films, product videos, AI ads, reels, explainers and virtual influencer content.', icon: Clapperboard, tag: 'Video & motion' },
@@ -39,9 +40,16 @@ function CapabilityCard({ item, index, }: { item: typeof aiServices[number] | ty
         <p className="mt-8 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#c5a46d]">{item.tag}</p>
         <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">{item.title}</h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-white/55">{item.text}</p>
-        <Link to="/contact" className="mt-7 flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
-          Discuss this service <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </Link>
+        <span className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4">
+          <a href={serviceWhatsappLink(item.title)} target="_blank" rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
+            <MessageCircle size={15} aria-hidden="true" /> WhatsApp enquiry
+          </a>
+          <Link to={`/contact?service=${encodeURIComponent(item.title)}`}
+            className="inline-flex min-h-11 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
+            Form bharo <ArrowUpRight size={15} />
+          </Link>
+        </span>
       </article>
     </Reveal>
   )
@@ -63,7 +71,7 @@ export default function ServicesPage() {
     <>
       <PageMeta
         title="Services"
-        description="Explore Mediazz Hub's AI media production and on-ground production services, from AI videos and automation to commercial shoots, photography and films."
+        description="Enquire for Mediazz Hub services in Indore: AI video, voiceover, images and automation, plus commercial shoots, photography, reels and films across India."
         schema={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",

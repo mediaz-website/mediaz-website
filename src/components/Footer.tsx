@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Camera, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { useTheme } from '../lib/theme'
+import { whatsappLink } from '../lib/lead'
 
 export default function Footer() {
   const { themeName } = useTheme()
@@ -31,7 +32,7 @@ export default function Footer() {
             <Link className="hover:text-[var(--mz-accent-2)]" to="/terms-of-service">Terms</Link>
           </nav>
           <address className="space-y-3 text-sm not-italic">
-            <a className="flex items-center gap-3 font-semibold hover:text-[var(--mz-accent-2)]" href="https://wa.me/918358063254" target="_blank" rel="noreferrer">
+            <a className="flex items-center gap-3 font-semibold hover:text-[var(--mz-accent-2)]" href={whatsappLink()} target="_blank" rel="noreferrer">
               <MessageCircle size={17} /> WhatsApp · +91 83580 63254
             </a>
             <a className="flex items-center gap-3 font-semibold hover:text-[var(--mz-accent-2)]" href="mailto:mediazzhub@gmail.com">

@@ -1,6 +1,7 @@
-import { ArrowUpRight, Clapperboard, ImagePlus, Mic2, ShoppingBag, Sparkles, Video } from 'lucide-react'
+import { ArrowUpRight, Clapperboard, MessageCircle, ImagePlus, Mic2, ShoppingBag, Sparkles, Video } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from './Motion'
+import { serviceWhatsappLink } from '../lib/lead'
 
 const formats = [
   { icon: Clapperboard, title: 'Commercial & Ad Films', text: 'Brand films aur campaign creatives — concept, shoot, final cut.', tag: 'On-ground' },
@@ -31,8 +32,8 @@ export default function Portfolio() {
           {formats.map((format, index) => (
             <li key={format.title}>
               <Reveal delay={index * 0.05}>
-                <Link to={format.title === 'Your project here' ? '/contact' : '/portfolio'}
-                  className="mz-abstract group relative flex min-h-[17rem] flex-col justify-between overflow-hidden rounded-3xl border border-[var(--mz-line)] p-7">
+                <article
+                  className="mz-abstract group relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-3xl border border-[var(--mz-line)] p-7">
                   <span className="relative z-10 flex items-start justify-between">
                     <format.icon size={30} className="text-[var(--mz-accent-2)]" aria-hidden="true" />
                     <span className="mz-chip bg-[color-mix(in_srgb,var(--mz-bg)_55%,transparent)]">{format.tag}</span>
@@ -43,8 +44,17 @@ export default function Portfolio() {
                       <ArrowUpRight size={22} className="text-[var(--mz-accent)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </span>
                     <span className="mt-3 block max-w-sm text-sm leading-7 text-[var(--mz-muted)]">{format.text}</span>
+                    <span className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                      <a href={serviceWhatsappLink(format.title)} target="_blank" rel="noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mz-accent)] hover:text-[var(--mz-accent-2)]">
+                        <MessageCircle size={15} aria-hidden="true" /> Aisa kaam chahiye? Baat karo
+                      </a>
+                      <Link to="/portfolio" className="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mz-accent-2)]">
+                        Portfolio <ArrowUpRight size={15} />
+                      </Link>
+                    </span>
                   </span>
-                </Link>
+                </article>
               </Reveal>
             </li>
           ))}

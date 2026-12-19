@@ -14,6 +14,7 @@ import {
 import { PageMeta } from '../components/PageFrame'
 import { supabase } from '../lib/supabase'
 import { useSiteContent } from '../hooks/useSiteContent'
+import { whatsappLink } from '../lib/lead'
 
 const services = [
   'Commercial Shoot',
@@ -59,6 +60,7 @@ export default function ContactPage() {
     sideDescription: 'Share your project requirements with us. Our creative team will get back to you.',
   })
   
+  const requestedService = new URLSearchParams(window.location.search).get('service') ?? ''
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
 
@@ -76,9 +78,9 @@ export default function ContactPage() {
     const budget = String(data.get('budget') ?? '')
     const description = String(data.get('description') ?? '').trim()
 
-    if (!name || !brand || !email || !whatsapp || !service || !budget || !description) {
+    if (!name || !email || !whatsapp || !service || !description) {
       setStatus('error')
-      setError('Please complete every field so we can understand your project.')
+      setError('Please fill in your name, email, WhatsApp number, service and project details.')
       return
     }
 
@@ -90,11 +92,11 @@ export default function ContactPage() {
         .from('enquiries')
         .insert({
           full_name: name,
-          business_name: brand,
+          business_name: brand || null,
           email,
           whatsapp,
           service_required: service,
-          project_budget: budget,
+          project_budget: budget || null,
           project_description: description,
         })
 
@@ -118,7 +120,7 @@ export default function ContactPage() {
     <>
       <PageMeta
         title="Start a Project"
-        description="Share your creative production brief with Mediazz Hub."
+        description="Enquire with Mediazz Hub in Indore for AI media, commercial shoots, reels, product photography and video production. WhatsApp or send a short project enquiry."
         schema={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
@@ -212,7 +214,7 @@ export default function ContactPage() {
                 <div className="mt-9 space-y-8">
 
                   <a
-                    href="https://wa.me/918358063254"
+                    href={whatsappLink()}
                     target="_blank"
                     rel="noreferrer"
                     className="group flex items-center gap-4"
@@ -291,6 +293,11 @@ export default function ContactPage() {
                   <p className="mt-5 max-w-sm text-base leading-relaxed text-white/60">
                     {pageContent.sideDescription}
                   </p>
+                  <a href={whatsappLink()} target="_blank" rel="noreferrer"
+                    className="mt-7 inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#c5a46d] hover:text-[#e0bd7e]">
+                    <MessageCircle size={17} aria-hidden="true" /> Form nahi bharna? WhatsApp karo
+                  </a>
+                  <p className="mt-3 text-sm text-white/55">WhatsApp · +91 83580 63254</p>
 
                   <div className="mt-14 flex items-center gap-3 text-[#e0bd7e]">
                     <Clapperboard size={19} strokeWidth={1.5} />
@@ -349,7 +356,7 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit} noValidate>
                     <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
                       <Field id="name" label="Full name" placeholder="Your full name" />
-                      <Field id="brand" label="Business / brand name" placeholder="Your business or brand" />
+                      <Field id="brand" label="Business / brand name (optional)" placeholder="Your business or brand" required={false} />
                       <Field id="email" label="Email address" type="email" placeholder="you@company.com" />
                       <Field id="whatsapp" label="WhatsApp number" type="tel" placeholder="+91 ..." />
                     </div>
@@ -359,13 +366,15 @@ export default function ContactPage() {
                       label="Service required"
                       options={services}
                       placeholder="Choose a service"
+                      defaultValue={services.includes(requestedService) ? requestedService : ''}
                     />
 
                     <SelectField
                       id="budget"
-                      label="Approximate project budget"
+                      label="Approximate project budget (optional)"
                       options={budgets}
                       placeholder="Choose a budget range"
+                      required={false}
                     />
 
                     <div className="mt-8">
@@ -440,11 +449,13 @@ function Field({
   label,
   placeholder,
   type = 'text',
+  required = true,
 }: {
   id: string
   label: string
   placeholder: string
   type?: 'text' | 'email' | 'tel'
+  required?: boolean
 }) {
   return (
     <div>
@@ -459,7 +470,7 @@ function Field({
         id={id}
         name={id}
         type={type}
-        required
+        required={required}
         placeholder={placeholder}
         autoComplete={
           id === 'name' ? 'name' :
@@ -477,11 +488,15 @@ function SelectField({
   label,
   options,
   placeholder,
+  required = true,
+  defaultValue = '',
 }: {
   id: string
   label: string
   options: readonly string[]
   placeholder: string
+  required?: boolean
+  defaultValue?: string
 }) {
   return (
     <div className="mt-8">
@@ -495,11 +510,11 @@ function SelectField({
       <select
         id={id}
         name={id}
-        required
-        defaultValue=""
+        required={required}
+        defaultValue={defaultValue}
         className="w-full border-b border-white/20 bg-[#141416] py-4 text-base font-semibold text-white outline-none transition-colors focus:border-[#c5a46d]"
       >
-        <option value="" disabled className="bg-[#141416] text-white/60">
+        <option value="" disabled={required} className="bg-[#141416] text-white/60">
           {placeholder}
         </option>
 

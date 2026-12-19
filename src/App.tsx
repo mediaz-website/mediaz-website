@@ -23,6 +23,7 @@ import CreativeScroll from './components/CreativeScroll'
 import Portfolio from './components/Portfolio'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
+import LeadBand, { MobileLeadBar } from './components/LeadCTA'
 
 // Public website pages
 import AboutPage from './pages/AboutPage'
@@ -53,6 +54,7 @@ function HomePage() {
     <>
       <Hero />
       <Services />
+      <LeadBand />
       <ServicesSlideshow />
       <Portfolio />
       <Testimonials />
@@ -83,7 +85,7 @@ function PublicWebsite() {
 
   return (
     <ThemeProvider>
-    <div className="mz-public min-h-screen">
+    <div className="mz-public min-h-screen pb-24 lg:pb-0">
       <CreativeScroll />
       <Navbar />
       <AnimatePresence mode="wait">
@@ -101,7 +103,9 @@ function PublicWebsite() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>
+      {location.pathname !== '/contact' && <LeadBand final />}
       <Footer />
+      <MobileLeadBar />
     </div>
     </ThemeProvider>
   )

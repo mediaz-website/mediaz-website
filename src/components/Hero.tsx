@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Camera, MousePointerClick, Play, Sparkles, Clapperboard } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Camera, MessageCircle, MousePointerClick, Play, Sparkles, Clapperboard } from 'lucide-react'
+import { whatsappLink } from '../lib/lead'
 import { Link } from 'react-router-dom'
 
 const stats = [
@@ -77,9 +78,16 @@ export default function Hero() {
             AI media production and editing for the world, professional on-ground shoots across India —
             one minimal, professional team from concept to final frame.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to="/contact" className="mz-btn">Start a project <ArrowUpRight size={16} /></Link>
-            <Link to="/services" className="mz-btn-ghost">Explore services</Link>
+          <div>
+            <div className="flex flex-wrap items-center gap-4">
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn">
+                <MessageCircle size={17} aria-hidden="true" /> WhatsApp par baat karo
+              </a>
+              <Link to="/portfolio" className="mz-btn-ghost">Portfolio dekho <ArrowUpRight size={16} /></Link>
+            </div>
+            <p className="mt-4 text-sm font-semibold text-[var(--mz-muted)]">
+              500+ projects · Est. 2023 · Indore based, shoots across India
+            </p>
           </div>
         </motion.div>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
