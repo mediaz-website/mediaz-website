@@ -6,7 +6,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { PageMeta } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
-import { images } from '../lib/images'
 
 const aiServices = [
   { slug: 'ai-video-production', title: 'AI Video Production', text: 'Promotional films, product videos, AI ads, reels, explainers and virtual influencer content.', icon: Clapperboard, tag: 'Video & motion' },
@@ -87,7 +86,7 @@ export default function ServicesPage() {
       <main className="overflow-hidden bg-[#0b0b0d] text-white">
         <section className="relative flex min-h-[78vh] items-end border-b border-white/10 px-6 pb-14 pt-36 lg:min-h-[82vh] lg:px-12 lg:pb-20">
           <div className="absolute inset-0">
-            <img src={images.creative} alt="" className="h-full w-full object-cover opacity-25" />
+            <div className="mz-abstract h-full w-full" aria-hidden="true" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0d] via-[#0b0b0d]/90 to-[#0b0b0d]/45" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-transparent to-[#0b0b0d]/30" />
           </div>

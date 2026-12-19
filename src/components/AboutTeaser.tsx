@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { images } from '../lib/images'
 import { Reveal } from './Motion'
 
 export default function AboutTeaser() {
@@ -9,7 +8,7 @@ export default function AboutTeaser() {
       <div className="mx-auto grid max-w-[1440px] items-center gap-9 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
         <Reveal className="relative lg:col-span-6">
           <div className="mediazz-image-frame aspect-[4/3] overflow-hidden bg-[#1c1c20]">
-            <img src={images.studio} alt="Mediazz Hub creative production studio and filming equipment" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
+            <div className="mz-abstract h-full w-full" role="img" aria-label="Mediazz Hub — real studio photo coming soon" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
             <span className="absolute bottom-4 left-4 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/80 sm:bottom-6 sm:left-6">Behind every frame · A team with a vision</span>
           </div>

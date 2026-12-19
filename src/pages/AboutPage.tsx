@@ -88,14 +88,8 @@ export default function AboutPage() {
 
         {/* ABOUT HERO */}
         <section className="relative flex min-h-[85vh] items-end overflow-hidden bg-[#0b0b0d] pt-36">
-          <div className="absolute inset-0">
-            <img
-              src={images.studio}
-              alt="Creative media production"
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/20" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d]/90 via-transparent to-black/20" />
+          <div className="mz-abstract absolute inset-0" aria-hidden="true">
+            <div className="mz-orb -right-24 top-16 hidden size-[26rem] lg:block" />
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-20 lg:px-16 lg:pb-28">
@@ -333,11 +327,9 @@ export default function AboutPage() {
                     aria-label={`View ${item.title}`}
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-[#29251e]">
-                      <img
-                        src={item.src}
-                        alt={item.title}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
+                      <div className="mz-abstract flex h-full w-full items-end p-6" role="img" aria-label={`${item.title} — real studio photo coming soon`}>
+                        <span className="mz-chip relative z-10">Real studio photo coming soon</span>
+                      </div>
 
                       <span className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#c5a46d] text-[#0b0b0d] opacity-0 transition-all duration-300 group-hover:opacity-100">
                         <ArrowUpRight size={20} />
@@ -464,11 +456,9 @@ export default function AboutPage() {
             className="max-h-[85vh] max-w-6xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <img
-              src={gallery[activeImage].src}
-              alt={gallery[activeImage].title}
-              className="max-h-[75vh] max-w-full object-contain"
-            />
+            <div className="mz-abstract flex aspect-[4/3] w-[min(88vw,56rem)] items-end rounded-3xl border border-[var(--mz-line)] p-6" role="img" aria-label={`${gallery[activeImage].title} — real studio photo coming soon`}>
+              <span className="mz-chip relative z-10">Real studio photo coming soon</span>
+            </div>
 
             <p className="mt-5 text-center font-display text-2xl text-white">
               {gallery[activeImage].title}

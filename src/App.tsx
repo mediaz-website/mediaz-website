@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -11,6 +11,7 @@ import {
 import { AnimatePresence } from 'framer-motion'
 
 import { supabase } from './lib/supabase'
+import { ThemeProvider } from './lib/theme'
 
 // Public website components
 import Navbar from './components/Navbar'
@@ -34,17 +35,17 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsOfServicePage from './pages/TermsOfServicePage'
 
 // Admin pages
-import AdminLoginPage from './pages/AdminLoginPage'
-import AdminRegistrationPage from './pages/AdminRegistrationPage'
-import AdminResetPasswordPage from './pages/AdminResetPasswordPage'
-import AdminDashboardPage from './pages/AdminDashboardPage'
-import AdminEnquiriesPage from './pages/AdminEnquiriesPage'
-import AdminProjectsPage from './pages/AdminProjectsPage'
-import AdminTestimonialsPage from './pages/AdminTestimonialsPage'
-import AdminServicesPage from './pages/AdminServicesPage'
-import AdminTeamPage from './pages/AdminTeamPage'
-import AdminAIAssistantPage from './pages/AdminAIAssistantPage'
-import AdminHomepageContentPage from './pages/AdminHomepageContentPage'
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'))
+const AdminRegistrationPage = lazy(() => import('./pages/AdminRegistrationPage'))
+const AdminResetPasswordPage = lazy(() => import('./pages/AdminResetPasswordPage'))
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'))
+const AdminEnquiriesPage = lazy(() => import('./pages/AdminEnquiriesPage'))
+const AdminProjectsPage = lazy(() => import('./pages/AdminProjectsPage'))
+const AdminTestimonialsPage = lazy(() => import('./pages/AdminTestimonialsPage'))
+const AdminServicesPage = lazy(() => import('./pages/AdminServicesPage'))
+const AdminTeamPage = lazy(() => import('./pages/AdminTeamPage'))
+const AdminAIAssistantPage = lazy(() => import('./pages/AdminAIAssistantPage'))
+const AdminHomepageContentPage = lazy(() => import('./pages/AdminHomepageContentPage'))
 
 // HOME PAGE
 function HomePage() {
@@ -81,7 +82,8 @@ function PublicWebsite() {
   }, [location.pathname, location.hash])
 
   return (
-    <div className="min-h-screen">
+    <ThemeProvider>
+    <div className="mz-public min-h-screen">
       <CreativeScroll />
       <Navbar />
       <AnimatePresence mode="wait">
@@ -101,6 +103,7 @@ function PublicWebsite() {
       </AnimatePresence>
       <Footer />
     </div>
+    </ThemeProvider>
   )
 }
 
@@ -206,6 +209,7 @@ function AdminAccessGuard({
 function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<div className="grid min-h-screen place-items-center">Loading…</div>}>
       <Routes>
         {/* Admin authentication pages */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -300,6 +304,7 @@ function App() {
         {/* Public website */}
         <Route path="/*" element={<PublicWebsite />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

@@ -2,7 +2,6 @@ import { ArrowUpRight, Bot, Camera, Clapperboard, Code2, Image, Mic2, Search, Sh
 import { Link } from 'react-router-dom'
 import { PageHero, PageMeta, SectionHeading } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
-import { images } from '../lib/images'
 
 const aiCapabilities = [
   { icon: Clapperboard, title: 'AI Video Production', text: 'Promotional films, product videos, AI ads, reels, explainers and virtual influencer content.' },
@@ -60,7 +59,6 @@ export default function AIVideoProductionPage() {
         eyebrow="AI Media · Technology · Production"
         title={<>More than AI.<br /><span className="text-white/35">Complete media solutions.</span></>}
         description="AI media production and video editing for clients worldwide, plus professional on-ground shoots across India — from concept and planning to final delivery."
-        image={images.creative}
       />
 
       <main className="bg-ink-950 text-white">

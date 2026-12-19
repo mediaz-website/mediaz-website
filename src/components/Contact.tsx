@@ -19,7 +19,7 @@ const serviceOptions = [
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
-const sectionDefaults = { eyebrow: 'Final Enquiry · Let’s work together', headlineLine1: 'Have an', headlineLine2: 'idea?', description: "Bring us the rough version. The half-formed thought. The impossible deadline. We'll bring the right questions.", email: 'mediazhub@gmail.com' }
+const sectionDefaults = { eyebrow: 'Final Enquiry · Let’s work together', headlineLine1: 'Have an', headlineLine2: 'idea?', description: "Bring us the rough version. The half-formed thought. The impossible deadline. We'll bring the right questions.", email: 'mediazzhub@gmail.com' }
 
 export default function Contact() {
   const sectionContent = useHomepageSection('contact_section', sectionDefaults)
@@ -46,10 +46,8 @@ export default function Contact() {
     setStatus('sending')
     setErrorMessage('')
 
-    console.log('CONTACT FORM SUBMIT STARTED')
-
     try {
-      const { data: insertedData, error } = await supabase
+      const { error } = await supabase
         .from('enquiries')
         .insert({
           full_name: name,
@@ -59,17 +57,12 @@ export default function Contact() {
         })
         .select()
 
-      console.log('SUPABASE INSERT DATA:', insertedData)
-      console.log('SUPABASE INSERT ERROR:', error)
-
       if (error) {
         console.error('Supabase enquiry error:', error)
         setStatus('error')
         setErrorMessage(error.message)
         return
       }
-
-      console.log('ENQUIRY SAVED SUCCESSFULLY')
 
       form.reset()
       setStatus('success')

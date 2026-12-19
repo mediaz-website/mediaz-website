@@ -83,7 +83,7 @@ const sections: Section[] = [
   {
     key: 'contact_section', title: 'Contact Section', description: 'Edit the contact headline, description and displayed email.',
     fields: [{ key: 'eyebrow', label: 'Top Label' }, { key: 'headlineLine1', label: 'Heading – Line 1' }, { key: 'headlineLine2', label: 'Heading – Line 2' }, { key: 'description', label: 'Description', multiline: true }, { key: 'email', label: 'Contact Email' }],
-    defaults: { eyebrow: "Let's work together", headlineLine1: 'Have an', headlineLine2: 'idea?', description: "Bring us the rough version. The half-formed thought. The impossible deadline. We'll bring the right questions.", email: 'mediazhub@gmail.com' },
+    defaults: { eyebrow: "Let's work together", headlineLine1: 'Have an', headlineLine2: 'idea?', description: "Bring us the rough version. The half-formed thought. The impossible deadline. We'll bring the right questions.", email: 'mediazzhub@gmail.com' },
   },
   {
     pageKey: 'about', key: 'main', title: 'About Page',
