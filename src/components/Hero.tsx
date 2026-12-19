@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react'
+import type { MouseEvent } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, MousePointerClick } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Camera, MousePointerClick, Play, Sparkles, Clapperboard } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const stats = [
@@ -10,10 +12,55 @@ const stats = [
 ]
 
 export default function Hero() {
+  const sceneRef = useRef<HTMLDivElement>(null)
+  const frameRef = useRef(0)
+
+  // Screen se bahar ho to 3D animation pause (battery/performance).
+  useEffect(() => {
+    const scene = sceneRef.current
+    if (!scene || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => scene.classList.toggle('mz-3d-paused', !entry.isIntersecting),
+      { threshold: 0.05 },
+    )
+    observer.observe(scene)
+    return () => observer.disconnect()
+  }, [])
+
+  // Mouse parallax tilt — sirf fine pointer + motion allowed ho tab.
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const scene = sceneRef.current
+    if (!scene) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    cancelAnimationFrame(frameRef.current)
+    frameRef.current = requestAnimationFrame(() => {
+      scene.style.setProperty('--mz-tilt-y', `${(-14 + x * 18).toFixed(2)}deg`)
+      scene.style.setProperty('--mz-tilt-x', `${(-8 - y * 14).toFixed(2)}deg`)
+    })
+  }
+
   return (
-    <section id="top" className="mz-abstract relative flex min-h-[100svh] items-center overflow-hidden pt-28">
-      <div aria-hidden="true" className="mz-orb -right-32 top-[16%] hidden size-[30rem] lg:block" />
-      <div aria-hidden="true" className="mz-orb -left-40 bottom-[6%] hidden size-[22rem] opacity-60 lg:block" />
+    <section id="top" onMouseMove={handleMouseMove} className="mz-abstract relative flex min-h-[100svh] items-center overflow-hidden pt-28">
+      {/* Code-only 3D animation: CSS perspective layers, koi image nahi.
+          Rang theme variables se — har theme me background ke opposite. */}
+      <div ref={sceneRef} aria-hidden="true" data-mz-3d-hero
+        className="mz-3d-scene -right-[18%] top-[7%] h-[24rem] w-[24rem] sm:-right-[6%] sm:h-[30rem] sm:w-[30rem] lg:right-[3%] lg:top-1/2 lg:h-[36rem] lg:w-[36rem] lg:-translate-y-1/2">
+        <div className="mz-3d-stage">
+          <div className="mz-3d-floor" />
+          <div className="mz-3d-ring" />
+          <div className="mz-3d-ring mz-3d-ring-2" />
+          <div className="mz-3d-card" />
+          <div className="mz-3d-orbit" />
+          <div className="mz-3d-play"><Play size={26} fill="currentColor" /></div>
+          <span className="mz-3d-chip mz-3d-chip-a"><Sparkles size={15} /> AI Media</span>
+          <span className="mz-3d-chip mz-3d-chip-b"><Camera size={15} /> On-ground Shoots</span>
+          <span className="mz-3d-chip mz-3d-chip-c"><Clapperboard size={15} /> Concept → Final Cut</span>
+        </div>
+      </div>
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-8 lg:px-14">
         <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="mz-eyebrow flex items-center gap-3">
           <span className="h-px w-10 bg-[var(--mz-accent-2)]" />

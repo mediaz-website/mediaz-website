@@ -11,28 +11,33 @@
    Logo par click = theme cycle (Midnight -> Ivory -> Ember).
    Choice localStorage me save hoti hai. Saare public pages
    in CSS variables se rang lete hain. */
+/* Text hamesha theme background ke opposite/contrasting rang me:
+   dark theme = halka text, light theme = gehra text (WCAG AA). */
 :root, :root[data-theme='midnight'] {
   color-scheme: dark;
   --mz-bg: #070812; --mz-surface: #0e1020; --mz-surface-2: #141731;
-  --mz-text: #f4f2ff; --mz-muted: rgba(244,242,255,.62);
-  --mz-accent: #7c6cff; --mz-accent-2: #35e0d0; --mz-on-accent: #ffffff;
-  --mz-line: rgba(244,242,255,.13);
+  --mz-text: #f4f2ff; --mz-muted: rgba(244,242,255,.80);
+  --mz-accent: #7c6cff; --mz-accent-2: #35e0d0; --mz-on-accent: #0b0620;
+  --mz-danger: #ff8a8a;
+  --mz-line: rgba(244,242,255,.16);
   --mz-glow-a: rgba(124,108,255,.38); --mz-glow-b: rgba(53,224,208,.22);
 }
 :root[data-theme='ivory'] {
   color-scheme: light;
   --mz-bg: #f6f3ec; --mz-surface: #fffdf7; --mz-surface-2: #efe9dc;
-  --mz-text: #171512; --mz-muted: rgba(23,21,18,.62);
+  --mz-text: #171512; --mz-muted: rgba(23,21,18,.80);
   --mz-accent: #8a5a1d; --mz-accent-2: #1f5c4d; --mz-on-accent: #fffaf0;
-  --mz-line: rgba(23,21,18,.15);
+  --mz-danger: #b42318;
+  --mz-line: rgba(23,21,18,.20);
   --mz-glow-a: rgba(138,90,29,.20); --mz-glow-b: rgba(31,92,77,.16);
 }
 :root[data-theme='ember'] {
   color-scheme: dark;
   --mz-bg: #160b08; --mz-surface: #22110c; --mz-surface-2: #2e1710;
-  --mz-text: #fff3e8; --mz-muted: rgba(255,243,232,.62);
-  --mz-accent: #ff6b35; --mz-accent-2: #ffb25e; --mz-on-accent: #fff7ee;
-  --mz-line: rgba(255,243,232,.14);
+  --mz-text: #fff3e8; --mz-muted: rgba(255,243,232,.80);
+  --mz-accent: #ff6b35; --mz-accent-2: #ffb25e; --mz-on-accent: #241006;
+  --mz-danger: #ffb199;
+  --mz-line: rgba(255,243,232,.18);
   --mz-glow-a: rgba(255,107,53,.34); --mz-glow-b: rgba(255,178,94,.20);
 }
 
@@ -82,7 +87,61 @@ button,a,select { cursor: pointer; }
 @keyframes mz-marquee { to { transform: translateX(-50%); } }
 .mz-marquee { display: flex; width: max-content; animation: mz-marquee 36s linear infinite; }
 .mz-marquee:hover { animation-play-state: paused; }
-.mz-outline-text { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--mz-text) 42%, transparent); }
+.mz-outline-text { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--mz-text) 72%, transparent); }
+
+/* ---------- Hero code-only 3D scene ----------
+   Koi image/asset nahi: CSS perspective + preserve-3d layers,
+   mouse parallax (Hero.tsx --mz-tilt-x/y set karta hai), slow float.
+   Rang theme variables se aate hain, isliye har theme me opposite/
+   contrasting rehte hain. pointer-events none = CTA kabhi block nahi. */
+.mz-3d-scene { position: absolute; pointer-events: none; perspective: 1200px; }
+.mz-3d-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  transform: rotateX(var(--mz-tilt-x, -8deg)) rotateY(var(--mz-tilt-y, -14deg));
+  transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.mz-3d-card { position: absolute; inset: 16% 12%; border-radius: 1.6rem; transform: translateZ(0);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--mz-surface) 82%, transparent), color-mix(in srgb, var(--mz-surface-2) 55%, transparent));
+  border: 1px solid color-mix(in srgb, var(--mz-text) 26%, transparent);
+  box-shadow: 0 40px 90px -30px var(--mz-glow-a), inset 0 1px 0 color-mix(in srgb, var(--mz-text) 22%, transparent);
+  backdrop-filter: blur(10px); animation: mz-3d-float 7s ease-in-out infinite; }
+.mz-3d-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(24rem 16rem at 78% 8%, var(--mz-glow-a), transparent 62%),
+              radial-gradient(20rem 14rem at 8% 96%, var(--mz-glow-b), transparent 62%); }
+.mz-3d-ring { position: absolute; inset: 2% -4%; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mz-accent-2) 55%, transparent);
+  transform: rotateX(74deg) translateZ(-70px); }
+.mz-3d-ring-2 { inset: 10% 4%; border-color: color-mix(in srgb, var(--mz-accent) 60%, transparent);
+  transform: rotateX(74deg) rotateZ(18deg) translateZ(-30px); }
+.mz-3d-orbit { position: absolute; inset: -3% -8%; border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--mz-text) 30%, transparent);
+  transform: rotateX(68deg) translateZ(50px); animation: mz-3d-orbit 22s linear infinite; }
+.mz-3d-orbit::after { content: ''; position: absolute; top: -5px; left: 50%; width: 11px; height: 11px;
+  border-radius: 999px; background: var(--mz-accent-2); box-shadow: 0 0 22px 5px var(--mz-glow-b); }
+.mz-3d-chip { position: absolute; display: flex; align-items: center; gap: .55rem; padding: .65rem 1rem;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mz-text); background: color-mix(in srgb, var(--mz-surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mz-text) 30%, transparent);
+  box-shadow: 0 24px 50px -18px var(--mz-glow-a); backdrop-filter: blur(8px); white-space: nowrap; }
+.mz-3d-chip svg { color: var(--mz-accent-2); }
+.mz-3d-chip-a { top: 6%; left: -2%; transform: translateZ(110px); animation: mz-3d-float 6s ease-in-out infinite; }
+.mz-3d-chip-b { bottom: 14%; right: -4%; transform: translateZ(85px); animation: mz-3d-float 7.5s ease-in-out -2s infinite; }
+.mz-3d-chip-c { bottom: -2%; left: 12%; transform: translateZ(60px); animation: mz-3d-float 8.5s ease-in-out -4s infinite; }
+.mz-3d-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+  width: 4.6rem; height: 4.6rem; border-radius: 999px; color: var(--mz-on-accent);
+  background: var(--mz-accent); box-shadow: 0 26px 60px -14px var(--mz-glow-a);
+  transform: translate(-50%,-50%) translateZ(70px); animation: mz-3d-float 7s ease-in-out -1s infinite; }
+.mz-3d-floor { position: absolute; left: -14%; right: -14%; bottom: -16%; height: 46%;
+  background-image: linear-gradient(color-mix(in srgb, var(--mz-text) 20%, transparent) 1px, transparent 1px),
+                    linear-gradient(90deg, color-mix(in srgb, var(--mz-text) 20%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px; transform: rotateX(76deg) translateZ(-90px);
+  mask-image: radial-gradient(62% 90% at 50% 20%, black, transparent); }
+@keyframes mz-3d-float { 0%,100% { margin-top: 0; } 50% { margin-top: -14px; } }
+@keyframes mz-3d-orbit { to { transform: rotateX(68deg) rotateZ(360deg) translateZ(50px); } }
+.mz-3d-paused .mz-3d-card, .mz-3d-paused .mz-3d-chip, .mz-3d-paused .mz-3d-play, .mz-3d-paused .mz-3d-orbit { animation-play-state: paused; }
+@media (max-width: 1023px) { .mz-3d-scene { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .mz-3d-stage { transform: rotateX(-8deg) rotateY(-14deg); transition: none; }
+  .mz-3d-card, .mz-3d-chip, .mz-3d-play, .mz-3d-orbit { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -124,7 +183,7 @@ button,a,select { cursor: pointer; }
 .mz-public .border-\[\#c5a46d\]\/35 { border-color: color-mix(in srgb, var(--mz-accent) 35%, transparent) !important; }
 .mz-public .border-\[\#c5a46d\]\/50 { border-color: color-mix(in srgb, var(--mz-accent) 50%, transparent) !important; }
 .mz-public .border-\[\#c5a46d\]\/55 { border-color: color-mix(in srgb, var(--mz-accent) 55%, transparent) !important; }
-.mz-public .border-\[\#c5a46d\]\/60 { border-color: color-mix(in srgb, var(--mz-accent) 60%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/60 { border-color: var(--mz-accent) !important; }
 .mz-public .border-\[\#e0bd7e\]\/60 { border-color: color-mix(in srgb, var(--mz-accent-2) 60%, transparent) !important; }
 .mz-public .border-\[\#e5c995\]\/20 { border-color: color-mix(in srgb, var(--mz-accent-2) 20%, transparent) !important; }
 .mz-public .focus\:border-\[\#c5a46d\]:focus { border-color: var(--mz-accent) !important; }
@@ -144,7 +203,7 @@ button,a,select { cursor: pointer; }
 .mz-public .hover\:border-\[\#c5a46d\]:hover { border-color: var(--mz-accent) !important; }
 .mz-public .hover\:border-\[\#c5a46d\]\/40:hover { border-color: color-mix(in srgb, var(--mz-accent) 40%, transparent) !important; }
 .mz-public .hover\:border-\[\#c5a46d\]\/55:hover { border-color: color-mix(in srgb, var(--mz-accent) 55%, transparent) !important; }
-.mz-public .hover\:border-\[\#c5a46d\]\/60:hover { border-color: color-mix(in srgb, var(--mz-accent) 60%, transparent) !important; }
+.mz-public .hover\:border-\[\#c5a46d\]\/60:hover { border-color: var(--mz-accent) !important; }
 .mz-public .hover\:border-\[\#c5a46d\]\/65:hover { border-color: color-mix(in srgb, var(--mz-accent) 65%, transparent) !important; }
 .mz-public .hover\:text-\[\#0b0b0d\]:hover { color: var(--mz-on-accent) !important; }
 .mz-public .hover\:text-\[\#171512\]:hover { color: var(--mz-on-accent) !important; }
@@ -152,12 +211,12 @@ button,a,select { cursor: pointer; }
 .mz-public .text-\[\#0b0b0d\] { color: var(--mz-on-accent) !important; }
 .mz-public .text-\[\#171512\] { color: var(--mz-on-accent) !important; }
 .mz-public .text-\[\#c5a46d\] { color: var(--mz-accent) !important; }
-.mz-public .text-\[\#c5a46d\]\/60 { color: color-mix(in srgb, var(--mz-accent) 60%, transparent) !important; }
+.mz-public .text-\[\#c5a46d\]\/60 { color: var(--mz-accent) !important; }
 .mz-public .text-\[\#d0b27c\] { color: var(--mz-accent) !important; }
 .mz-public .text-\[\#d5b77e\] { color: var(--mz-accent-2) !important; }
 .mz-public .text-\[\#d8bb87\] { color: var(--mz-accent-2) !important; }
 .mz-public .text-\[\#e0bd7e\] { color: var(--mz-accent-2) !important; }
-.mz-public .text-\[\#e0bd7e\]\/80 { color: color-mix(in srgb, var(--mz-accent-2) 80%, transparent) !important; }
+.mz-public .text-\[\#e0bd7e\]\/80 { color: var(--mz-accent-2) !important; }
 .mz-public .text-\[\#e4c68d\] { color: var(--mz-accent-2) !important; }
 .mz-public .text-\[\#e5c995\] { color: var(--mz-accent-2) !important; }
 .mz-public .bg-black { background-color: var(--mz-bg) !important; }
@@ -192,16 +251,35 @@ button,a,select { cursor: pointer; }
 .mz-public .hover\:text-white:hover { color: var(--mz-text) !important; }
 .mz-public .text-black { color: var(--mz-on-accent) !important; }
 .mz-public .text-white { color: var(--mz-text) !important; }
-.mz-public .text-white\/15 { color: color-mix(in srgb, var(--mz-text) 15%, transparent) !important; }
-.mz-public .text-white\/35 { color: color-mix(in srgb, var(--mz-text) 35%, transparent) !important; }
-.mz-public .text-white\/40 { color: color-mix(in srgb, var(--mz-text) 40%, transparent) !important; }
-.mz-public .text-white\/45 { color: color-mix(in srgb, var(--mz-text) 45%, transparent) !important; }
-.mz-public .text-white\/50 { color: color-mix(in srgb, var(--mz-text) 50%, transparent) !important; }
-.mz-public .text-white\/55 { color: color-mix(in srgb, var(--mz-text) 55%, transparent) !important; }
-.mz-public .text-white\/60 { color: color-mix(in srgb, var(--mz-text) 60%, transparent) !important; }
-.mz-public .text-white\/65 { color: color-mix(in srgb, var(--mz-text) 65%, transparent) !important; }
-.mz-public .text-white\/70 { color: color-mix(in srgb, var(--mz-text) 70%, transparent) !important; }
-.mz-public .text-white\/75 { color: color-mix(in srgb, var(--mz-text) 75%, transparent) !important; }
+.mz-public .text-white\/15 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/35 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/40 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/45 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/50 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/55 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/60 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/65 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/70 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/75 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
 .mz-public .text-white\/80 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
 .mz-public .text-white\/85 { color: color-mix(in srgb, var(--mz-text) 85%, transparent) !important; }
 .mz-public .text-white\/95 { color: color-mix(in srgb, var(--mz-text) 95%, transparent) !important; }
+
+/* Contrast fixes: gradient/placeholder/status tokens bhi theme-opposite */
+.mz-public .from-black\/80 { --tw-gradient-from: color-mix(in srgb, var(--mz-bg) 88%, transparent) !important; --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mz-public .from-black\/55 { --tw-gradient-from: color-mix(in srgb, var(--mz-bg) 72%, transparent) !important; --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mz-public .via-black\/35 { --tw-gradient-via: color-mix(in srgb, var(--mz-bg) 45%, transparent) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important; }
+.mz-public .to-black\/20 { --tw-gradient-to: color-mix(in srgb, var(--mz-bg) 30%, transparent) !important; }
+.mz-public .from-\[\#0b0b0d\] { --tw-gradient-from: var(--mz-bg) !important; --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mz-public .placeholder-white\/25::placeholder { color: color-mix(in srgb, var(--mz-text) 72%, transparent) !important; }
+.mz-public .text-red-300, .mz-public .text-red-400 { color: var(--mz-danger) !important; }
+.mz-public .bg-ink-800, .mz-public .bg-ink-900 { background-color: var(--mz-surface) !important; color: var(--mz-text) !important; }
+.mz-public .bg-ink-950 { background-color: var(--mz-bg) !important; }
+.mz-public .bg-white\/5 { background-color: color-mix(in srgb, var(--mz-text) 6%, transparent) !important; }
+.mz-public .bg-black\/80 { background-color: color-mix(in srgb, var(--mz-bg) 88%, transparent) !important; }
+.mz-public .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: var(--mz-line) !important; }
+.mz-public .border-white { border-color: color-mix(in srgb, var(--mz-text) 55%, transparent) !important; }
+.mz-public .fill-\[\#c5a46d\] { fill: var(--mz-accent) !important; }
+.mz-public option { background-color: var(--mz-surface); color: var(--mz-text); }
+.mz-public .text-white\/20 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/30 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
