@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en" class="bg-black">
+<html lang="en" data-theme="ivory">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Pre-paint theme: saved choice, warna clean light (Ivory) default.
+      // Isse pehli load par dark flash nahi aata.
+      (function () {
+        var saved = null
+        try { saved = window.localStorage.getItem('mediazz-theme') } catch (e) {}
+        var theme = saved === 'midnight' || saved === 'ember' || saved === 'ivory' ? saved : 'ivory'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme === 'ivory' ? 'light' : 'dark'
+        document.documentElement.style.background = theme === 'ivory' ? '#faf8f3' : theme === 'ember' ? '#160b08' : '#070812'
+      })()
+    </script>
     <meta name="description" content="Mediazz Hub is a creative media production house in Indore, offering commercial shoots, product photography, video production, reels and ad films for brands." />
     <link rel="canonical" href="https://mediazhub.com/" />
     <meta property="og:type" content="website" />
@@ -70,7 +82,7 @@
       }
     </script>
   </head>
-  <body class="bg-black">
+  <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBCQW8WC"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

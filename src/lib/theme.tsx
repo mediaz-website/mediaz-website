@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
+// Clean light (Ivory) pehle/default hai — Sanjay ki pasand.
+// Logo click cycle: Ivory -> Midnight -> Ember -> Ivory.
 export const THEMES = [
+  { id: 'ivory', name: 'Ivory', hint: 'Clean light editorial' },
   { id: 'midnight', name: 'Midnight', hint: 'Dark cinematic violet' },
-  { id: 'ivory', name: 'Ivory', hint: 'Light minimal editorial' },
   { id: 'ember', name: 'Ember', hint: 'Warm cinematic orange' },
 ] as const
 
@@ -23,17 +25,17 @@ type ThemeContextValue = {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'midnight',
-  themeName: 'Midnight',
-  nextThemeName: 'Ivory',
-  cycleTheme: () => 'midnight',
+  theme: 'ivory',
+  themeName: 'Ivory',
+  nextThemeName: 'Midnight',
+  cycleTheme: () => 'ivory',
 })
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeId>(() => {
-    if (typeof window === 'undefined') return 'midnight'
+    if (typeof window === 'undefined') return 'ivory'
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    return isThemeId(saved) ? saved : 'midnight'
+    return isThemeId(saved) ? saved : 'ivory'
   })
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme])
 
   const cycleTheme = useCallback(() => {
-    let next: ThemeId = 'midnight'
+    let next: ThemeId = 'ivory'
     setTheme((current) => {
       const index = THEMES.findIndex((item) => item.id === current)
       next = THEMES[(index + 1) % THEMES.length].id
