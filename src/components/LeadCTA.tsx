@@ -4,9 +4,9 @@ import { CALL_LINK, whatsappLink } from '../lib/lead'
 import { Reveal } from './Motion'
 
 /**
- * Lead band — mid-page aur footer se pehle repeat hota hai.
- * Clean-light premium feel: warm surface, badi typography, ek primary
- * WhatsApp CTA + form ka secondary route. Koi fake guarantee/rating nahi.
+ * Lead band — repeated mid-page and before the footer.
+ * Clean-light premium feel: warm surface, large typography, one primary
+ * WhatsApp CTA plus a form route. No fake guarantees or ratings.
  */
 export default function LeadBand({ final = false }: { final?: boolean }) {
   return (
@@ -15,21 +15,21 @@ export default function LeadBand({ final = false }: { final?: boolean }) {
         <Reveal>
           <div className="relative z-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="mz-eyebrow">{final ? 'Final step · Baat shuru karo' : 'Project hai? · Baat shuru karo'}</p>
+              <p className="mz-eyebrow">{final ? 'Final step · Start the conversation' : 'Have a project? · Start the conversation'}</p>
               <h2 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                Idea rough hai? <span className="text-[var(--mz-accent)]">Wahi se shuru karte hain.</span>
+                Have a rough idea? <span className="text-[var(--mz-accent)]">That is exactly where we start.</span>
               </h2>
               <p className="mt-5 max-w-xl leading-8 text-[var(--mz-muted)]">
-                AI media worldwide, on-ground shoots across India. Apna goal batao —
-                hum format, plan aur next step saaf karke denge. 500+ projects, Est. 2023, Indore based.
+                AI media worldwide and on-ground shoots across India. Tell us your goal —
+                we will clarify the format, plan and next step. 500+ projects since 2023, based in Indore.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn justify-center">
-                <MessageCircle size={17} aria-hidden="true" /> WhatsApp par baat karo
+                <MessageCircle size={17} aria-hidden="true" /> Chat on WhatsApp
               </a>
               <Link to="/contact" className="mz-btn-ghost justify-center">
-                Enquiry form bharo <ArrowUpRight size={16} aria-hidden="true" />
+                Send an enquiry <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -41,8 +41,8 @@ export default function LeadBand({ final = false }: { final?: boolean }) {
 
 /**
  * Mobile sticky bottom action bar — WhatsApp / Call / Enquiry.
- * Desktop par header CTA hi kaafi hai, isliye ye sirf chhoti screen par hai
- * (floating button ke saath duplicate nahi hota). Safe-area padding ke saath.
+ * The header CTA covers desktop, so this bar is small-screen only
+ * (no duplicate floating button). Includes safe-area padding.
  */
 export function MobileLeadBar() {
   return (

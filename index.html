@@ -12,8 +12,8 @@
     <meta name="apple-mobile-web-app-title" content="Mediazz" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <script>
-      // Pre-paint theme: saved choice, warna clean light (Ivory) default.
-      // Isse pehli load par dark flash nahi aata.
+      // Pre-paint theme: saved choice, otherwise clean light (Ivory) by default.
+      // This prevents a dark flash on first load.
       (function () {
         var saved = null
         try { saved = window.localStorage.getItem('mediazz-theme') } catch (e) {}

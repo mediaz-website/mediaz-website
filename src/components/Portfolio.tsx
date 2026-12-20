@@ -4,12 +4,12 @@ import { Reveal } from './Motion'
 import { serviceWhatsappLink } from '../lib/lead'
 
 const formats = [
-  { icon: Clapperboard, title: 'Commercial & Ad Films', text: 'Brand films aur campaign creatives — concept, shoot, final cut.', tag: 'On-ground' },
-  { icon: ShoppingBag, title: 'Product Stories', text: 'Catalogue, ecommerce aur launch visuals jo detail ko hero banayein.', tag: 'Photo + Video' },
-  { icon: Video, title: 'Reels & Social', text: 'Vertical-first series jo feed me rukne par majboor karein.', tag: 'Short-form' },
-  { icon: Sparkles, title: 'AI Media', text: 'AI video, images aur voiceover — duniya bhar ke brands ke liye.', tag: 'AI · Worldwide' },
-  { icon: Mic2, title: 'Podcasts & Interviews', text: 'Multi-camera conversations, saaf audio, polished edit.', tag: 'Studio' },
-  { icon: ImagePlus, title: 'Your project here', text: 'Real work gallery jald aa rahi hai. Tab tak, apna project yahan shuru karo.', tag: 'Next slot' },
+  { icon: Clapperboard, title: 'Commercial & Ad Films', text: 'Brand films and campaign creatives — concept, shoot and final cut.', tag: 'On-ground' },
+  { icon: ShoppingBag, title: 'Product Stories', text: 'Catalogue, e-commerce and launch visuals that make every detail stand out.', tag: 'Photo + Video' },
+  { icon: Video, title: 'Reels & Social', text: 'Vertical-first series designed to stop the scroll.', tag: 'Short-form' },
+  { icon: Sparkles, title: 'AI Media', text: 'AI video, images and voiceover for brands around the world.', tag: 'AI · Worldwide' },
+  { icon: Mic2, title: 'Podcasts & Interviews', text: 'Multi-camera conversations, clean audio and a polished edit.', tag: 'Studio' },
+  { icon: ImagePlus, title: 'Your project here', text: 'Our real-work gallery is coming soon. Until then, start your project here.', tag: 'Next slot' },
 ]
 
 export default function Portfolio() {
@@ -20,12 +20,12 @@ export default function Portfolio() {
           <div>
             <p className="mz-eyebrow">Selected formats</p>
             <h2 className="mt-5 font-display text-5xl font-bold tracking-tight sm:text-6xl">
-              Kaam bolta hai. <span className="text-[var(--mz-accent)]">Photos jald aayengi.</span>
+              Our work speaks for itself. <span className="text-[var(--mz-accent)]">Real photos coming soon.</span>
             </h2>
           </div>
           <p className="max-w-md leading-8 text-[var(--mz-muted)]">
-            Hum demo photos ko apna kaam nahi dikhate. Real project gallery taiyaar ho rahi hai —
-            tab tak ye formats dekho jinme hum 500+ projects deliver kar chuke hain.
+            We never present demo photos as our own work. Our real project gallery is in preparation —
+            until then, explore the formats behind our 500+ delivered projects.
           </p>
         </div>
         <ul className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -47,7 +47,7 @@ export default function Portfolio() {
                     <span className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
                       <a href={serviceWhatsappLink(format.title)} target="_blank" rel="noreferrer"
                         className="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mz-accent)] hover:text-[var(--mz-accent-2)]">
-                        <MessageCircle size={15} aria-hidden="true" /> Aisa kaam chahiye? Baat karo
+                        <MessageCircle size={15} aria-hidden="true" /> Want work like this? Talk to us
                       </a>
                       <Link to="/portfolio" className="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mz-accent-2)]">
                         Portfolio <ArrowUpRight size={15} />

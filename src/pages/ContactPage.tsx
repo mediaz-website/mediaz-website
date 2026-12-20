@@ -295,7 +295,7 @@ export default function ContactPage() {
                   </p>
                   <a href={whatsappLink()} target="_blank" rel="noreferrer"
                     className="mt-7 inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#c5a46d] hover:text-[#e0bd7e]">
-                    <MessageCircle size={17} aria-hidden="true" /> Form nahi bharna? WhatsApp karo
+                    <MessageCircle size={17} aria-hidden="true" /> Prefer not to fill the form? Chat on WhatsApp
                   </a>
                   <p className="mt-3 text-sm text-white/55">WhatsApp · +91 83580 63254</p>
 

@@ -29,6 +29,11 @@ const pages = [
     description: "Explore Mediazz Hub's on-ground productions, AI videos, digital creatives and media automation projects.",
   },
   {
+    path: '/book-a-shoot',
+    title: 'Book a Shoot | Mediazz Hub',
+    description: 'Book a commercial, product, brand, reels, podcast or event shoot with Mediazz Hub, with on-ground production across India.',
+  },
+  {
     path: '/contact',
     title: 'Start a Project | Mediazz Hub',
     description: 'Share your creative production brief with Mediazz Hub.',

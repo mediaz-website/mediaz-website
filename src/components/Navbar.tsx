@@ -6,10 +6,10 @@ import { whatsappLink } from '../lib/lead'
 import { THEMES, useTheme } from '../lib/theme'
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
+  { to: '/portfolio', label: 'Work' },
   { to: '/services', label: 'Services' },
-  { to: '/portfolio', label: 'Portfolio' },
+  { to: '/packages', label: 'Packages' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -29,7 +29,7 @@ export default function Navbar() {
   function handleLogoClick() {
     const next = cycleTheme()
     const nextName = THEMES.find((item) => item.id === next)?.name ?? next
-    setToast(`${nextName} theme on hai — logo phir click karo, theme badlega`)
+    setToast(`${nextName} theme is on — click the logo again to switch`)
   }
 
   return (
@@ -37,8 +37,8 @@ export default function Navbar() {
       <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-14">
         <div className="flex items-center gap-3">
           <button type="button" onClick={handleLogoClick}
-            title={`Theme badlo — abhi ${themeName}, next ${nextThemeName}`}
-            aria-label={`Mediazz Hub logo. Theme badalne ke liye click karo. Abhi ${themeName} theme hai, next ${nextThemeName} hoga.`}
+            title={`Change theme — current: ${themeName}, next: ${nextThemeName}`}
+            aria-label={`Mediazz Hub logo. Click to change the theme. Current theme: ${themeName}. Next: ${nextThemeName}.`}
             className="group flex items-center gap-3 rounded-full pr-2 text-left">
             <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[var(--mz-line)] bg-[var(--mz-surface)] transition-transform duration-500 group-hover:rotate-[20deg] group-active:scale-95">
               <img src="/mediazz-logo.png" alt="" className="size-9 object-contain" />
@@ -64,15 +64,15 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn !min-h-11 !px-5 !py-2.5"><MessageCircle size={16} aria-hidden="true" /> WhatsApp enquiry</a>
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn !min-h-11 !px-5 !py-2.5"><MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp</a>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp par enquiry karo"
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Send a WhatsApp enquiry"
             className="grid size-11 place-items-center rounded-full bg-[var(--mz-accent)] text-[var(--mz-on-accent)]">
             <MessageCircle size={19} aria-hidden="true" />
           </a>
           <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
-          aria-label={open ? 'Menu band karo' : 'Menu kholo'}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           className="grid size-11 place-items-center rounded-full border border-[var(--mz-line)] lg:hidden">
           {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -87,9 +87,9 @@ export default function Navbar() {
                 <Link key={link.to} to={link.to} className="block rounded-xl px-3 py-3 font-display text-2xl font-semibold hover:bg-[var(--mz-surface)]">{link.label}</Link>
               ))}
               <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn mt-3 w-full justify-center">
-                <MessageCircle size={17} aria-hidden="true" /> WhatsApp par baat karo
+                <MessageCircle size={17} aria-hidden="true" /> Chat on WhatsApp
               </a>
-              <p className="px-3 pb-2 pt-3 text-xs text-[var(--mz-muted)]">Theme: <strong>{themeName}</strong> — upar logo par click karke badlo.</p>
+              <p className="px-3 pb-2 pt-3 text-xs text-[var(--mz-muted)]">Theme: <strong>{themeName}</strong> — click the logo above to change it.</p>
             </div>
           </motion.nav>
         )}

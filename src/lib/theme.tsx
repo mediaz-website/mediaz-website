@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
-// Clean light (Ivory) pehle/default hai — Sanjay ki pasand.
+// Clean light (Ivory) is first/default — Sanjay's choice.
 // Logo click cycle: Ivory -> Midnight -> Ember -> Ivory.
 export const THEMES = [
   { id: 'ivory', name: 'Ivory', hint: 'Clean light editorial' },

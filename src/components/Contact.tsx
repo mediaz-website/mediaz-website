@@ -121,7 +121,7 @@ export default function Contact() {
 
             <a href={whatsappLink()} target="_blank" rel="noreferrer"
               className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-white">
-              <MessageCircle size={17} aria-hidden="true" /> Form nahi bharna? WhatsApp karo
+              <MessageCircle size={17} aria-hidden="true" /> Prefer not to fill the form? Chat on WhatsApp
             </a>
             <p className="mt-4 text-sm text-white/55">WhatsApp · +91 83580 63254</p>
           </Reveal>
@@ -140,9 +140,9 @@ export default function Contact() {
                     Thanks for reaching out. We&apos;ll be in touch soon.
                   </p>
 
-                  <a href={whatsappLink('Hi Mediazz Hub, maine website par enquiry bheji hai.')} target="_blank" rel="noreferrer"
+                  <a href={whatsappLink('Hi Mediazz Hub, I have just sent an enquiry through your website.')} target="_blank" rel="noreferrer"
                     className="mt-8 inline-flex w-fit items-center gap-2 text-xs font-semibold tracking-[0.2em] text-white uppercase underline underline-offset-4">
-                    <MessageCircle size={15} aria-hidden="true" /> WhatsApp par bhi baat karo
+                    <MessageCircle size={15} aria-hidden="true" /> Also chat on WhatsApp
                   </a>
                   <button
                     type="button"

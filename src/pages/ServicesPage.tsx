@@ -47,7 +47,7 @@ function CapabilityCard({ item, index, }: { item: typeof aiServices[number] | ty
           </a>
           <Link to={`/contact?service=${encodeURIComponent(item.title)}`}
             className="inline-flex min-h-11 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
-            Form bharo <ArrowUpRight size={15} />
+            Enquiry form <ArrowUpRight size={15} />
           </Link>
         </span>
       </article>

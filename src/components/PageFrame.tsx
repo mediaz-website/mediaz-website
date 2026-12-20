@@ -81,7 +81,7 @@ export function SectionHeading({ eyebrow, title, detail }: { eyebrow: string; ti
   )
 }
 
-/* Real photo ho to photo, warna abstract panel — demo image kabhi real kaam jaisi nahi dikhegi. */
+/* Real photo if available, otherwise an abstract panel — never a demo image. */
 export function PageImage({ src, alt, className = '' }: { src?: string; alt: string; className?: string }) {
   if (!src) {
     return (

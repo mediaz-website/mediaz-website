@@ -17,12 +17,7 @@ import { ThemeProvider } from './lib/theme'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
-import Services from './components/Services'
-import ServicesSlideshow from './components/ServicesSlideshow'
 import CreativeScroll from './components/CreativeScroll'
-import Portfolio from './components/Portfolio'
-import Testimonials from './components/Testimonials'
-import Contact from './components/Contact'
 import LeadBand, { MobileLeadBar } from './components/LeadCTA'
 
 // Public website pages
@@ -32,6 +27,7 @@ import AIVideoProductionPage from './pages/AIVideoProductionPage'
 import PortfolioPage from './pages/PortfolioPage'
 import ProjectDetailsPage from './pages/ProjectDetailsPage'
 import ContactPage from './pages/ContactPage'
+import BookShootPage from './pages/BookShootPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsOfServicePage from './pages/TermsOfServicePage'
 
@@ -50,17 +46,9 @@ const AdminHomepageContentPage = lazy(() => import('./pages/AdminHomepageContent
 
 // HOME PAGE
 function HomePage() {
-  return (
-    <>
-      <Hero />
-      <Services />
-      <LeadBand />
-      <ServicesSlideshow />
-      <Portfolio />
-      <Testimonials />
-      <Contact />
-    </>
-  )
+  // Guided-journey dashboard: headline, intent cards and trust strip only.
+  // Everything else lives on its own page, one tap away.
+  return <Hero />
 }
 
 // PUBLIC WEBSITE LAYOUT
@@ -96,6 +84,8 @@ function PublicWebsite() {
           <Route path="/services/ai-media-production" element={<AIVideoProductionPage />} />
           <Route path="/services/ai-video-production" element={<Navigate to="/services/ai-media-production" replace />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/work" element={<Navigate to="/portfolio" replace />} />
+          <Route path="/book-a-shoot" element={<BookShootPage />} />
           <Route path="/portfolio/:slug" element={<ProjectDetailsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -103,7 +93,7 @@ function PublicWebsite() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>
-      {location.pathname !== '/contact' && <LeadBand final />}
+      {location.pathname !== '/contact' && location.pathname !== '/' && <LeadBand final />}
       <Footer />
       <MobileLeadBar />
     </div>

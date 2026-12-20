@@ -1,11 +1,11 @@
 import { Reveal } from './Motion'
 
 const steps = [
-  ['01', 'Discover', 'Brand, audience aur goal samajhna — story worth telling kya hai.'],
-  ['02', 'Concept', 'Creative direction, visual approach aur production plan.'],
-  ['03', 'Create', 'AI generation ya on-ground shoot — jo format sahi, wahi route.'],
-  ['04', 'Craft', 'Edit, colour, sound aur har platform ke liye finishing.'],
-  ['05', 'Deliver', 'Final files, cutdowns aur launch-ready assets — time par.'],
+  ['01', 'Discover', 'Understanding your brand, audience and goal — and the story worth telling.'],
+  ['02', 'Concept', 'Creative direction, visual approach and production planning.'],
+  ['03', 'Create', 'AI generation or an on-ground shoot — whichever format fits best.'],
+  ['04', 'Craft', 'Editing, colour, sound and finishing for every platform.'],
+  ['05', 'Deliver', 'Final files, cutdowns and launch-ready assets, delivered on time.'],
 ]
 
 const industries = [
@@ -20,7 +20,7 @@ export default function ServicesSlideshow() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         <p className="mz-eyebrow">How we work</p>
         <h2 className="mt-5 font-display text-5xl font-bold tracking-tight sm:text-6xl">
-          Idea se screen tak, <span className="text-[var(--mz-accent)]">paanch steps.</span>
+          From idea to screen in <span className="text-[var(--mz-accent)]">five steps.</span>
         </h2>
         <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-[var(--mz-line)] bg-[var(--mz-line)] md:grid-cols-3 xl:grid-cols-5">
           {steps.map(([number, title, text], index) => (

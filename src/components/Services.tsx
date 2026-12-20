@@ -39,7 +39,7 @@ export default function Services() {
               AI speed. <span className="text-[var(--mz-accent)]">Real-world craft.</span>
             </h2>
             <p className="mt-5 max-w-xl leading-8 text-[var(--mz-muted)]">
-              AI media worldwide, on-ground production across India. Jo format chahiye, ek hi team concept se delivery tak sambhalti hai.
+              AI media worldwide and on-ground production across India — one team handles your chosen format from concept to delivery.
             </p>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Service filter">
@@ -66,9 +66,9 @@ export default function Services() {
                   <span className="mt-3 flex-1 text-sm leading-7 text-[var(--mz-muted)]">{item.description}</span>
                   <span className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[var(--mz-line)] pt-5">
                     <a href={serviceWhatsappLink(item.title)} target="_blank" rel="noreferrer"
-                      aria-label={`${item.title} ke baare me WhatsApp enquiry karo`}
+                      aria-label={`Send a WhatsApp enquiry about ${item.title}`}
                       className="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mz-accent)] hover:text-[var(--mz-accent-2)]">
-                      <MessageCircle size={15} aria-hidden="true" /> Enquiry karo
+                      <MessageCircle size={15} aria-hidden="true" /> Enquire now
                     </a>
                     <Link to="/services" className="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mz-accent-2)]">
                       Details <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

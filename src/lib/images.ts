@@ -1,8 +1,8 @@
-// Website par demo/stock photos real kaam ki tarah nahi dikhayi jayengi.
-// Jab real project photos ready hon, admin panel se project cover/gallery
-// me upload karo — public pages wahi real images dikhayenge.
-// Ye keys sirf purane imports ke liye rakhi hain; sab empty hain taaki
-// koi demo image galti se live na ho jaye.
+// Demo/stock photos are never presented as our own work.
+// When real project photos are ready, upload them via the admin panel
+// (project cover/gallery) and public pages will show them.
+// These keys exist only for legacy imports and stay empty so no demo
+// image can accidentally go live.
 export const images = {
   hero: '',
   camera: '',

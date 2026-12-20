@@ -19,14 +19,16 @@ export default function Footer() {
               AI media worldwide, on-ground shoots across India.
             </p>
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--mz-muted)]">
-              Abhi {themeName} theme · Logo click karke badlo
+              Current theme: {themeName} · Click the logo to change it
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-sm font-semibold">
             <Link className="hover:text-[var(--mz-accent-2)]" to="/">Home</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/about">About</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/services">Services</Link>
-            <Link className="hover:text-[var(--mz-accent-2)]" to="/portfolio">Portfolio</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/portfolio">Work</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/packages">Packages</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/book-a-shoot">Book a Shoot</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/contact">Contact</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/privacy-policy">Privacy</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/terms-of-service">Terms</Link>
