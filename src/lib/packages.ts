@@ -12,6 +12,20 @@
  */
 export const PRICES_ARE_SAMPLE = true
 
+/**
+ * Booking token: visitors pay only this percent of the total on the
+ * website to lock their date; the remaining balance is payable later
+ * as discussed with the team. Change this ONE value (and its mirror
+ * in supabase/functions/_shared/catalog.ts) to switch 20 / 25 / etc.
+ */
+export const BOOKING_TOKEN_PERCENT = 25
+
+/** Split a total into token-to-pay-now and remaining balance (INR). */
+export function tokenSplit(totalInr: number): { tokenInr: number; balanceInr: number } {
+  const tokenInr = Math.round((totalInr * BOOKING_TOKEN_PERCENT) / 100)
+  return { tokenInr, balanceInr: Math.max(0, totalInr - tokenInr) }
+}
+
 export type PackagePlan = {
   id: string
   name: string

@@ -54,6 +54,18 @@ export type PayResult =
   | { status: 'error'; message: string }
   | { status: 'opened' }
 
+export type BookingPayload = {
+  fullName: string
+  whatsapp: string
+  email: string
+  address: string
+  shootLocation: string
+  purpose: string
+  preferredDate: string
+  preferredTime: string
+  notes: string
+}
+
 export async function payWithRazorpay(options: {
   /** Cart items (service id + qty). Amount is recomputed on the server. */
   items?: { id: string; qty: number }[]
@@ -65,6 +77,11 @@ export async function payWithRazorpay(options: {
   customerName?: string
   customerContact?: string
   customerEmail?: string
+  /** Full booking form details; sent to the server for order notes + record. */
+  booking?: BookingPayload
+  /** Estimated total and balance, for the booking record (token is charged). */
+  totalInr?: number
+  balanceInr?: number
   /** Called only after the server verifies the payment signature. */
   onVerified: (paymentId: string) => void
   /** Cancelled, failed, or verification could not confirm the payment. */
@@ -83,6 +100,7 @@ export async function payWithRazorpay(options: {
         package_id: options.packageId ?? '',
         customer_name: options.customerName ?? '',
         customer_phone: options.customerContact ?? '',
+        booking: options.booking ?? null,
       }),
     })
     const order = (await orderResponse.json().catch(() => ({}))) as {
@@ -144,6 +162,9 @@ export async function payWithRazorpay(options: {
               customer_email: options.customerEmail ?? '',
               items_summary: options.itemsSummary,
               amount_inr: options.amountInr,
+              total_inr: options.totalInr ?? null,
+              balance_inr: options.balanceInr ?? null,
+              booking: options.booking ?? null,
             }),
           })
           const result = (await verifyResponse.json().catch(() => ({}))) as { verified?: boolean }

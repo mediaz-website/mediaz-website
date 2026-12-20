@@ -44,6 +44,11 @@ async function recordBooking(body: Record<string, unknown>, orderId: string, pay
   const phone = typeof body.customer_phone === 'string' ? body.customer_phone.trim() : ''
   const items = typeof body.items_summary === 'string' ? body.items_summary.trim() : ''
   const amount = typeof body.amount_inr === 'number' ? body.amount_inr : null
+  const total = typeof body.total_inr === 'number' ? body.total_inr : null
+  const balance = typeof body.balance_inr === 'number' ? body.balance_inr : null
+  const booking = (body.booking ?? {}) as Record<string, unknown>
+  const b = (key: string, max: number) =>
+    typeof booking[key] === 'string' ? (booking[key] as string).trim().slice(0, max) : ''
   try {
     const response = await fetch(`${supabaseUrl}/rest/v1/contact_submissions`, {
       method: 'POST',
@@ -56,12 +61,20 @@ async function recordBooking(body: Record<string, unknown>, orderId: string, pay
       body: JSON.stringify({
         name: name.slice(0, 120),
         email: email.slice(0, 160),
-        service: 'Paid package booking (Razorpay)',
+        service: 'Token booking paid (Razorpay)',
         message: [
-          'Paid booking via Razorpay.',
+          'Token booking paid via Razorpay. Date locked — team to confirm date & time on email and WhatsApp.',
           items ? `Items: ${items.slice(0, 500)}` : '',
-          amount ? `Amount: INR ${amount}` : '',
+          total ? `Estimated total: INR ${total}` : '',
+          amount ? `Token paid: INR ${amount}` : '',
+          balance !== null ? `Balance payable later: INR ${balance}` : '',
           phone ? `Phone/WhatsApp: ${phone.slice(0, 20)}` : '',
+          b('address', 300) ? `Address: ${b('address', 300)}` : '',
+          b('shootLocation', 150) ? `Shoot location: ${b('shootLocation', 150)}` : '',
+          b('purpose', 200) ? `Purpose: ${b('purpose', 200)}` : '',
+          b('preferredDate', 20) ? `Preferred date: ${b('preferredDate', 20)}` : '',
+          b('preferredTime', 20) ? `Preferred time: ${b('preferredTime', 20)}` : '',
+          b('notes', 500) ? `Notes: ${b('notes', 500)}` : '',
           `Order ID: ${orderId}`,
           `Payment ID: ${paymentId}`,
         ]

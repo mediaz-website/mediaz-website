@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowUpRight, CalendarDays, Camera, Check, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Camera, Check, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHero, PageMeta } from '../components/PageFrame'
 import ServicesSlideshow from '../components/ServicesSlideshow'
+import BookingDetailsForm from '../components/BookingDetailsForm'
+import { bookingLines, emptyBooking, validateBooking } from '../lib/booking'
+import type { BookingDetails } from '../lib/booking'
 import { whatsappLink } from '../lib/lead'
+import { BOOKING_TOKEN_PERCENT } from '../lib/packages'
 
 const shootTypes = [
   'Commercial / Ad Film',
@@ -19,41 +23,38 @@ const shootTypes = [
 
 export default function BookShootPage() {
   const [shootType, setShootType] = useState(shootTypes[0])
-  const [name, setName] = useState('')
-  const [city, setCity] = useState('')
-  const [date, setDate] = useState('')
-  const [details, setDetails] = useState('')
+  const [booking, setBooking] = useState<BookingDetails>(emptyBooking)
+  const [formError, setFormError] = useState('')
 
   const message = useMemo(() => {
-    const lines = [
+    return [
       'Hi Mediazz Hub, I would like to book a shoot.',
       `Shoot type: ${shootType}`,
-      name && `Name: ${name}`,
-      city && `City / location: ${city}`,
-      date && `Preferred date: ${date}`,
-      details && `Details: ${details}`,
-    ].filter(Boolean)
-    return lines.join('\n')
-  }, [shootType, name, city, date, details])
+      ...bookingLines({ ...booking, purpose: shootType }),
+      '',
+      `Please share the quote and token payment details. I understand I will pay only a ${BOOKING_TOKEN_PERCENT}% token to lock my date, the remaining balance will be payable later as discussed with your team, and your team will confirm the date and time on my email and WhatsApp.`,
+    ].join('\n')
+  }, [shootType, booking])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const error = validateBooking({ ...booking, purpose: shootType })
+    setFormError(error)
+    if (error) return
     window.open(whatsappLink(message), '_blank', 'noopener,noreferrer')
   }
 
-  const inputClass =
-    'w-full rounded-2xl border border-[var(--mz-line)] bg-[var(--mz-surface)] px-4 py-3.5 text-base text-[var(--mz-text)] outline-none transition-colors placeholder:text-[var(--mz-muted)] focus:border-[var(--mz-accent)]'
 
   return (
     <>
       <PageMeta
         title="Book a Shoot"
-        description="Book a professional shoot with Mediazz Hub: commercial films, product and brand shoots, reels, podcasts and event coverage across India. Send your details on WhatsApp."
+        description="Book a professional shoot with Mediazz Hub across India. Fill a short form and pay only a booking token to lock your date; the balance is payable later."
       />
       <PageHero
         eyebrow="Book a Shoot · Across India"
         title={<>Tell us what<br /><span className="text-[var(--mz-accent)]">we are shooting.</span></>}
-        description="Choose your shoot type, add a few details, and send it to us on WhatsApp. We will reply with the plan, availability and next step."
+        description={`Choose your shoot type and fill the short booking form. You pay only a ${BOOKING_TOKEN_PERCENT}% token to lock your date — never the full amount here. Our team will confirm the date and time on your email and WhatsApp.`}
       />
       <main className="px-5 pb-24 sm:px-8 lg:px-14">
         <form onSubmit={handleSubmit} className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-16" data-mz-book-shoot>
@@ -92,35 +93,22 @@ export default function BookShootPage() {
             <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-tight">
               <CalendarDays size={22} className="text-[var(--mz-accent)]" aria-hidden="true" /> 2. Add your details
             </h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[var(--mz-muted)]">Your name</span>
-                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" className={inputClass} autoComplete="name" />
-              </label>
-              <label className="block">
-                <span className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--mz-muted)]">
-                  <MapPin size={13} aria-hidden="true" /> City / location
-                </span>
-                <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="e.g. Indore" className={inputClass} />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[var(--mz-muted)]">Preferred date (optional)</span>
-                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[var(--mz-muted)]">Tell us about the shoot</span>
-                <textarea
-                  value={details}
-                  onChange={(e) => setDetails(e.target.value)}
-                  rows={4}
-                  placeholder="Brand, location, duration, deliverables — anything you already know."
-                  className={`${inputClass} resize-none`}
-                />
-              </label>
+            <div className="mt-5">
+              <BookingDetailsForm value={booking} onChange={setBooking} showPurpose={false} />
             </div>
+            {formError && (
+              <p className="mt-4 rounded-2xl border border-[var(--mz-line)] bg-[var(--mz-surface)] px-4 py-3 text-sm font-semibold leading-6" role="alert">
+                {formError}
+              </p>
+            )}
             <button type="submit" className="mz-btn mt-6 w-full justify-center sm:w-auto">
               <MessageCircle size={17} aria-hidden="true" /> Send booking on WhatsApp
             </button>
+            <p className="mt-4 text-sm leading-7 text-[var(--mz-muted)]">
+              After you send the form, our team will share the quote and token payment details on WhatsApp.
+              Your date is locked once the {BOOKING_TOKEN_PERCENT}% token is paid; the remaining balance is
+              payable later, as discussed with our team.
+            </p>
             <p className="mt-4 text-sm text-[var(--mz-muted)]">
               Or use the{' '}
               <Link to={`/contact?service=${encodeURIComponent(shootType)}`} className="inline-flex items-center gap-1 font-semibold text-[var(--mz-accent)] underline underline-offset-4">

@@ -26,6 +26,17 @@ export const PACKAGE_PRICES: Record<string, { name: string; price: number }> = {
   'ai-media-monthly': { name: 'AI Media Monthly', price: 19999 },
 }
 
+/**
+ * Booking token percent — MIRROR of BOOKING_TOKEN_PERCENT in
+ * src/lib/packages.ts. Keep both in sync. The Razorpay order amount
+ * is this percent of the server-computed total, never the full amount.
+ */
+export const BOOKING_TOKEN_PERCENT = 25
+
+export function tokenInrFor(totalInr: number): number {
+  return Math.round((totalInr * BOOKING_TOKEN_PERCENT) / 100)
+}
+
 export type OrderItem = { id: string; qty: number }
 
 /** Recompute the total (INR) from item ids. Returns null on any invalid item. */
