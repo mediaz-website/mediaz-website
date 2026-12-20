@@ -1,0 +1,11 @@
+# Supabase Edge Functions for Razorpay payments.
+# Secrets (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are set in the Supabase
+# Dashboard → Edge Functions → Secrets. Never commit secret values here.
+# verify_jwt is off because these are public checkout endpoints; safety
+# comes from server-side amount recomputation + signature verification.
+
+[functions.create-razorpay-order]
+verify_jwt = false
+
+[functions.verify-razorpay-payment]
+verify_jwt = false

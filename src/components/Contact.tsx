@@ -1,12 +1,16 @@
 
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowUpRight, CircleCheck as CheckCircle2, Loader as Loader2 } from 'lucide-react'
+import { ArrowUpRight, CircleCheck as CheckCircle2, Loader as Loader2, MessageCircle } from 'lucide-react'
+import { whatsappLink } from '../lib/lead'
 import { supabase } from '../lib/supabase'
 import { Reveal } from './Motion'
 import { useHomepageSection } from '../hooks/useHomepageSection'
 
 const serviceOptions = [
+  'AI Video Production',
+  'AI Voiceover & Audio',
+  'AI Image & Creative Production',
   'Commercial Shoot',
   'Product Shoot',
   'Photography',
@@ -15,11 +19,14 @@ const serviceOptions = [
   'Brand Shoot',
   'Ad Shoot',
   'Creative Strategy',
+  'Website Development',
+  'SEO & AEO',
+  'Other / Not sure yet',
 ]
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
-const sectionDefaults = { eyebrow: 'Final Enquiry · Let’s work together', headlineLine1: 'Have an', headlineLine2: 'idea?', description: "Bring us the rough version. The half-formed thought. The impossible deadline. We'll bring the right questions.", email: 'mediazhub@gmail.com' }
+const sectionDefaults = { eyebrow: 'Final Enquiry · Let’s work together', headlineLine1: 'Have an', headlineLine2: 'idea?', description: "Bring us the rough version. The half-formed thought. The impossible deadline. We'll bring the right questions.", email: 'mediazzhub@gmail.com' }
 
 export default function Contact() {
   const sectionContent = useHomepageSection('contact_section', sectionDefaults)
@@ -33,34 +40,31 @@ export default function Contact() {
     const data = new FormData(form)
 
     const name = String(data.get('name') ?? '').trim()
+    const whatsapp = String(data.get('whatsapp') ?? '').trim()
     const email = String(data.get('email') ?? '').trim()
     const service = String(data.get('service') ?? '')
     const message = String(data.get('message') ?? '').trim()
 
-    if (!name || !email || !message) {
+    if (!name || !whatsapp || !email || !message) {
       setStatus('error')
-      setErrorMessage('Please fill in your name, email and message.')
+      setErrorMessage('Please fill in your name, WhatsApp number, email and message.')
       return
     }
 
     setStatus('sending')
     setErrorMessage('')
 
-    console.log('CONTACT FORM SUBMIT STARTED')
-
     try {
-      const { data: insertedData, error } = await supabase
+      const { error } = await supabase
         .from('enquiries')
         .insert({
           full_name: name,
+          whatsapp: whatsapp,
           email: email,
           service_required: service || null,
           project_description: message,
         })
         .select()
-
-      console.log('SUPABASE INSERT DATA:', insertedData)
-      console.log('SUPABASE INSERT ERROR:', error)
 
       if (error) {
         console.error('Supabase enquiry error:', error)
@@ -68,8 +72,6 @@ export default function Contact() {
         setErrorMessage(error.message)
         return
       }
-
-      console.log('ENQUIRY SAVED SUCCESSFULLY')
 
       form.reset()
       setStatus('success')
@@ -116,6 +118,12 @@ export default function Contact() {
                 />
               </a>
             </div>
+
+            <a href={whatsappLink()} target="_blank" rel="noreferrer"
+              className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-white">
+              <MessageCircle size={17} aria-hidden="true" /> Prefer not to fill the form? Chat on WhatsApp
+            </a>
+            <p className="mt-4 text-sm text-white/55">WhatsApp · +91 83580 63254</p>
           </Reveal>
 
           <Reveal delay={0.12}>
@@ -132,6 +140,10 @@ export default function Contact() {
                     Thanks for reaching out. We&apos;ll be in touch soon.
                   </p>
 
+                  <a href={whatsappLink('Hi Mediazz Hub, I have just sent an enquiry through your website.')} target="_blank" rel="noreferrer"
+                    className="mt-8 inline-flex w-fit items-center gap-2 text-xs font-semibold tracking-[0.2em] text-white uppercase underline underline-offset-4">
+                    <MessageCircle size={15} aria-hidden="true" /> Also chat on WhatsApp
+                  </a>
                   <button
                     type="button"
                     onClick={() => setStatus('idle')}
@@ -144,8 +156,9 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-7" noValidate>
                   <div className="grid gap-7 sm:grid-cols-2">
                     <Field id="name" label="Your name" type="text" />
-                    <Field id="email" label="Email address" type="email" />
+                    <Field id="whatsapp" label="WhatsApp number" type="tel" />
                   </div>
+                  <Field id="email" label="Email address" type="email" />
 
                   <div>
                     <label
@@ -234,7 +247,7 @@ function Field({
 }: {
   id: string
   label: string
-  type: 'text' | 'email'
+  type: 'text' | 'email' | 'tel'
 }) {
   return (
     <div>
@@ -250,7 +263,9 @@ function Field({
         name={id}
         type={type}
         required
-        placeholder={label}
+        autoComplete={id === 'name' ? 'name' : id === 'email' ? 'email' : 'tel'}
+        inputMode={type === 'tel' ? 'tel' : undefined}
+        placeholder={type === 'tel' ? '+91 ...' : label}
         className="w-full border-b border-white/20 bg-transparent py-3 text-sm text-white placeholder-white/25 outline-none transition-colors focus:border-white"
       />
     </div>

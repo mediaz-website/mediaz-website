@@ -155,7 +155,7 @@ export default function ProjectDetailsPage() {
       />
 
       <main className="min-h-screen bg-[#0b0b0d] text-white">
-        <section className="relative flex min-h-[65vh] items-end overflow-hidden bg-[#0b0b0b] lg:min-h-[78vh]">
+        <section className="mz-abstract relative flex min-h-[65vh] items-end overflow-hidden lg:min-h-[78vh]">
           {project.cover_image_url && (
             <img
               src={project.cover_image_url}

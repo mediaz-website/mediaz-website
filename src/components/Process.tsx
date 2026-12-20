@@ -45,7 +45,7 @@ export default function Process() {
           </Reveal>)}
         </div>
         <Reveal className="mt-14 border-y border-white/12 py-8 sm:mt-20 sm:py-12 lg:mt-28 lg:py-16">
-          <p className="font-display text-center text-[clamp(2.4rem,7vw,7rem)] font-bold leading-[.92] tracking-[-0.07em] text-white">{content.closingLine1}<br /><span className="text-[#c5a46d]">{content.closingLine2}</span></p>
+          <p className="font-display text-center text-[clamp(1.9rem,9vw,7rem)] font-bold leading-[.92] tracking-[-0.07em] text-white">{content.closingLine1}<br /><span className="text-[#c5a46d]">{content.closingLine2}</span></p>
         </Reveal>
       </div>
     </section>

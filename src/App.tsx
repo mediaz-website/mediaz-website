@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -11,17 +11,14 @@ import {
 import { AnimatePresence } from 'framer-motion'
 
 import { supabase } from './lib/supabase'
+import { ThemeProvider } from './lib/theme'
 
 // Public website components
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
-import Services from './components/Services'
-import ServicesSlideshow from './components/ServicesSlideshow'
 import CreativeScroll from './components/CreativeScroll'
-import Portfolio from './components/Portfolio'
-import Testimonials from './components/Testimonials'
-import Contact from './components/Contact'
+import LeadBand, { MobileLeadBar } from './components/LeadCTA'
 
 // Public website pages
 import AboutPage from './pages/AboutPage'
@@ -30,34 +27,29 @@ import AIVideoProductionPage from './pages/AIVideoProductionPage'
 import PortfolioPage from './pages/PortfolioPage'
 import ProjectDetailsPage from './pages/ProjectDetailsPage'
 import ContactPage from './pages/ContactPage'
+import BookShootPage from './pages/BookShootPage'
+import PackagesPage from './pages/PackagesPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsOfServicePage from './pages/TermsOfServicePage'
 
 // Admin pages
-import AdminLoginPage from './pages/AdminLoginPage'
-import AdminRegistrationPage from './pages/AdminRegistrationPage'
-import AdminResetPasswordPage from './pages/AdminResetPasswordPage'
-import AdminDashboardPage from './pages/AdminDashboardPage'
-import AdminEnquiriesPage from './pages/AdminEnquiriesPage'
-import AdminProjectsPage from './pages/AdminProjectsPage'
-import AdminTestimonialsPage from './pages/AdminTestimonialsPage'
-import AdminServicesPage from './pages/AdminServicesPage'
-import AdminTeamPage from './pages/AdminTeamPage'
-import AdminAIAssistantPage from './pages/AdminAIAssistantPage'
-import AdminHomepageContentPage from './pages/AdminHomepageContentPage'
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'))
+const AdminRegistrationPage = lazy(() => import('./pages/AdminRegistrationPage'))
+const AdminResetPasswordPage = lazy(() => import('./pages/AdminResetPasswordPage'))
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'))
+const AdminEnquiriesPage = lazy(() => import('./pages/AdminEnquiriesPage'))
+const AdminProjectsPage = lazy(() => import('./pages/AdminProjectsPage'))
+const AdminTestimonialsPage = lazy(() => import('./pages/AdminTestimonialsPage'))
+const AdminServicesPage = lazy(() => import('./pages/AdminServicesPage'))
+const AdminTeamPage = lazy(() => import('./pages/AdminTeamPage'))
+const AdminAIAssistantPage = lazy(() => import('./pages/AdminAIAssistantPage'))
+const AdminHomepageContentPage = lazy(() => import('./pages/AdminHomepageContentPage'))
 
 // HOME PAGE
 function HomePage() {
-  return (
-    <>
-      <Hero />
-      <Services />
-      <ServicesSlideshow />
-      <Portfolio />
-      <Testimonials />
-      <Contact />
-    </>
-  )
+  // Guided-journey dashboard: headline, intent cards and trust strip only.
+  // Everything else lives on its own page, one tap away.
+  return <Hero />
 }
 
 // PUBLIC WEBSITE LAYOUT
@@ -81,7 +73,8 @@ function PublicWebsite() {
   }, [location.pathname, location.hash])
 
   return (
-    <div className="min-h-screen">
+    <ThemeProvider>
+    <div className="mz-public min-h-screen pb-24 lg:pb-0">
       <CreativeScroll />
       <Navbar />
       <AnimatePresence mode="wait">
@@ -92,6 +85,9 @@ function PublicWebsite() {
           <Route path="/services/ai-media-production" element={<AIVideoProductionPage />} />
           <Route path="/services/ai-video-production" element={<Navigate to="/services/ai-media-production" replace />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/work" element={<Navigate to="/portfolio" replace />} />
+          <Route path="/book-a-shoot" element={<BookShootPage />} />
+          <Route path="/packages" element={<PackagesPage />} />
           <Route path="/portfolio/:slug" element={<ProjectDetailsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -99,8 +95,11 @@ function PublicWebsite() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>
+      {location.pathname !== '/contact' && location.pathname !== '/' && <LeadBand final />}
       <Footer />
+      <MobileLeadBar />
     </div>
+    </ThemeProvider>
   )
 }
 
@@ -206,6 +205,7 @@ function AdminAccessGuard({
 function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<div className="grid min-h-screen place-items-center">Loading…</div>}>
       <Routes>
         {/* Admin authentication pages */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -300,6 +300,7 @@ function App() {
         {/* Public website */}
         <Route path="/*" element={<PublicWebsite />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

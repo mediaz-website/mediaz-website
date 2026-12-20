@@ -1,12 +1,12 @@
 import {
   ArrowDownRight, ArrowUpRight, Bot, Camera, Clapperboard, Code2,
-  Film, Image, Megaphone, Mic2, Search, Share2, Sparkles, Video, Workflow,
+  Film, Image, Megaphone, MessageCircle, Mic2, Search, Share2, Sparkles, Video, Workflow,
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { PageMeta } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
-import { images } from '../lib/images'
+import { serviceWhatsappLink } from '../lib/lead'
 
 const aiServices = [
   { slug: 'ai-video-production', title: 'AI Video Production', text: 'Promotional films, product videos, AI ads, reels, explainers and virtual influencer content.', icon: Clapperboard, tag: 'Video & motion' },
@@ -40,9 +40,16 @@ function CapabilityCard({ item, index, }: { item: typeof aiServices[number] | ty
         <p className="mt-8 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#c5a46d]">{item.tag}</p>
         <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">{item.title}</h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-white/55">{item.text}</p>
-        <Link to="/contact" className="mt-7 flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
-          Discuss this service <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </Link>
+        <span className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4">
+          <a href={serviceWhatsappLink(item.title)} target="_blank" rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
+            <MessageCircle size={15} aria-hidden="true" /> WhatsApp enquiry
+          </a>
+          <Link to={`/contact?service=${encodeURIComponent(item.title)}`}
+            className="inline-flex min-h-11 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-[#e0bd7e]">
+            Enquiry form <ArrowUpRight size={15} />
+          </Link>
+        </span>
       </article>
     </Reveal>
   )
@@ -64,7 +71,7 @@ export default function ServicesPage() {
     <>
       <PageMeta
         title="Services"
-        description="Explore Mediazz Hub's AI media production and on-ground production services, from AI videos and automation to commercial shoots, photography and films."
+        description="Enquire for Mediazz Hub services in Indore: AI video, voiceover, images and automation, plus commercial shoots, photography, reels and films across India."
         schema={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
@@ -87,14 +94,14 @@ export default function ServicesPage() {
       <main className="overflow-hidden bg-[#0b0b0d] text-white">
         <section className="relative flex min-h-[78vh] items-end border-b border-white/10 px-6 pb-14 pt-36 lg:min-h-[82vh] lg:px-12 lg:pb-20">
           <div className="absolute inset-0">
-            <img src={images.creative} alt="" className="h-full w-full object-cover opacity-25" />
+            <div className="mz-abstract h-full w-full" aria-hidden="true" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0d] via-[#0b0b0d]/90 to-[#0b0b0d]/45" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-transparent to-[#0b0b0d]/30" />
           </div>
           <div className="relative mx-auto grid w-full max-w-[1440px] gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
             <Reveal>
               <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.35em] text-[#d0b27c]"><span className="h-px w-9 bg-[#c5a46d]" /> Two production worlds. One creative partner.</p>
-              <h1 className="max-w-4xl font-display text-[clamp(3.5rem,8vw,8.5rem)] font-extrabold leading-[.88] tracking-[-.075em]">Make it <span className="text-[#d8bb87]">real.</span><br />Make it <span className="text-white/45">remarkable.</span></h1>
+              <h1 className="max-w-4xl font-display text-[clamp(2.55rem,12vw,8.5rem)] font-extrabold leading-[.88] tracking-[-.075em]">Make it <span className="text-[#d8bb87]">real.</span><br />Make it <span className="text-white/45">remarkable.</span></h1>
               <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">From AI-powered media and smart automation to real-world shoots and films — explore every way Mediazz Hub can bring your brand to life.</p>
             </Reveal>
             <Reveal delay={0.12} className="grid gap-3 sm:grid-cols-2">

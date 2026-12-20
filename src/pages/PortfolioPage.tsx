@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { images } from '../lib/images'
 import { PageHero, PageMeta, SectionHeading } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
 import { useSiteContent } from '../hooks/useSiteContent'
@@ -21,17 +20,17 @@ type PortfolioProject = {
 }
 
 const demoProjects: PortfolioProject[] = [
-  { id: 'demo-1', title: 'Light / Motion', category: 'Commercial & Advertising', type: 'Demo project · Film study', image: images.camera, isDemo: true },
-  { id: 'demo-2', title: 'Object Study 01', category: 'Product Photography', type: 'Demo project · Still life', image: images.clothing, isDemo: true },
-  { id: 'demo-3', title: 'Color / Form', category: 'Brand Campaigns', type: 'Demo project · Campaign study', image: images.fashion, isDemo: true },
-  { id: 'demo-4', title: 'Vertical Energy', category: 'Reels & Social Media', type: 'Demo project · Social study', image: images.neonFashion, isDemo: true },
-  { id: 'demo-5', title: 'The Working Cut', category: 'Corporate Videos', type: 'Demo project · Studio study', image: images.studio, isDemo: true },
-  { id: 'demo-6', title: 'Table Stories', category: 'Food & Lifestyle', type: 'Demo project · Lifestyle study', image: images.food, isDemo: true },
-  { id: 'demo-7', title: 'The Human Frame', category: 'Brand Campaigns', type: 'Demo project · Portrait study', image: images.photographer, isDemo: true },
-  { id: 'demo-8', title: 'The Quiet Detail', category: 'Product Photography', type: 'Demo project · Detail study', image: images.lifestyle, isDemo: true },
-  { id: 'ai-demo-1', title: 'Anaya Sharma · AI Influencer', category: 'AI & Automation', type: 'AI-generated influencer videos · Showcase link to be added', image: images.creative, isDemo: true, videoUrl: '' },
-  { id: 'ai-demo-2', title: 'AI Video & Creative Production', category: 'AI & Automation', type: 'AI video, image and voiceover production · Showcase link to be added', image: images.studio, isDemo: true, videoUrl: '' },
-  { id: 'ai-demo-3', title: 'AI Production Workflows', category: 'AI & Automation', type: 'Content and media production automation · Showcase link to be added', image: images.lifestyle, isDemo: true, videoUrl: '' },
+  { id: 'demo-1', title: 'Light / Motion', category: 'Commercial & Advertising', type: 'Format preview · Film study', image: '', isDemo: true },
+  { id: 'demo-2', title: 'Object Study 01', category: 'Product Photography', type: 'Format preview · Still life', image: '', isDemo: true },
+  { id: 'demo-3', title: 'Color / Form', category: 'Brand Campaigns', type: 'Format preview · Campaign study', image: '', isDemo: true },
+  { id: 'demo-4', title: 'Vertical Energy', category: 'Reels & Social Media', type: 'Format preview · Social study', image: '', isDemo: true },
+  { id: 'demo-5', title: 'The Working Cut', category: 'Corporate Videos', type: 'Format preview · Studio study', image: '', isDemo: true },
+  { id: 'demo-6', title: 'Table Stories', category: 'Food & Lifestyle', type: 'Format preview · Lifestyle study', image: '', isDemo: true },
+  { id: 'demo-7', title: 'The Human Frame', category: 'Brand Campaigns', type: 'Format preview · Portrait study', image: '', isDemo: true },
+  { id: 'demo-8', title: 'The Quiet Detail', category: 'Product Photography', type: 'Format preview · Detail study', image: '', isDemo: true },
+  { id: 'ai-demo-1', title: 'Anaya Sharma · AI Influencer', category: 'AI & Automation', type: 'AI-generated influencer videos · Showcase link to be added', image: '', isDemo: true, videoUrl: '' },
+  { id: 'ai-demo-2', title: 'AI Video & Creative Production', category: 'AI & Automation', type: 'AI video, image and voiceover production · Showcase link to be added', image: '', isDemo: true, videoUrl: '' },
+  { id: 'ai-demo-3', title: 'AI Production Workflows', category: 'AI & Automation', type: 'Content and media production automation · Showcase link to be added', image: '', isDemo: true, videoUrl: '' },
 ]
 
 export default function PortfolioPage() {
@@ -72,7 +71,7 @@ export default function PortfolioPage() {
             type: project.client_name
               ? `${project.client_name} · ${project.category || 'Project'}`
               : project.category || 'Media Production',
-            image: project.cover_image_url || images.camera,
+            image: project.cover_image_url || '',
             isDemo: false,
           }))
 
@@ -179,7 +178,7 @@ export default function PortfolioPage() {
           </>
         }
         description={pageContent.heroDescription}
-        image={images.fashion}
+        
       />
 
       <main className="bg-[#0b0b0d]">
@@ -242,12 +241,13 @@ export default function PortfolioPage() {
                   className="block w-full text-left"
                 >
                   <div className="relative aspect-[1.15] overflow-hidden bg-[#141416]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
+                    {project.image ? (
+                      <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    ) : (
+                      <div className="mz-abstract flex h-full w-full items-end p-6" role="img" aria-label={`${project.title} — real project photo coming soon`}>
+                        <span className="mz-chip relative z-10">Real photo coming soon</span>
+                      </div>
+                    )}
 
                     <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-500 group-hover:bg-black/25">
                       <div className="flex size-16 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
@@ -256,7 +256,7 @@ export default function PortfolioPage() {
                     </div>
 
                     <span className="absolute left-5 top-5 border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">
-                      {project.category === 'AI & Automation' ? 'AI Showcase · Link Pending' : project.isDemo ? 'Demo Visual' : 'Published Project'}
+                      {project.category === 'AI & Automation' ? 'AI Showcase · Link Pending' : project.isDemo ? 'Format Preview' : 'Published Project'}
                     </span>
                   </div>
 
@@ -300,9 +300,9 @@ export default function PortfolioPage() {
                       }
                     }} aria-label={'View ' + project.title} className="block w-full text-left">
                       <div className="relative aspect-[1.15] overflow-hidden bg-[#141416]">
-                        <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                        {project.image ? <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="mz-abstract flex h-full w-full items-end p-6" role="img" aria-label={`${project.title} — real project photo coming soon`}><span className="mz-chip relative z-10">Real photo coming soon</span></div>}
                         <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-500 group-hover:bg-black/25"><div className="flex size-16 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100"><ArrowUpRight size={23} /></div></div>
-                        <span className="absolute left-5 top-5 border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">{project.isDemo ? 'Demo Visual' : 'Published Project'}</span>
+                        <span className="absolute left-5 top-5 border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">{project.isDemo ? 'Format Preview' : 'Published Project'}</span>
                       </div>
                       <div className="mt-4 flex items-start justify-between border-t border-white/15 pt-4"><div><h3 className="font-display text-xl font-semibold text-white">{project.title}</h3><p className="mt-1 text-[10px] tracking-[0.2em] text-white/45 uppercase">{project.type}</p></div><ArrowUpRight size={17} className="text-[#e0bd7e]" /></div>
                     </button>
@@ -387,11 +387,13 @@ export default function PortfolioPage() {
               onClick={(event) => event.stopPropagation()}
               className="flex max-h-[90vh] w-full max-w-5xl flex-col items-center"
             >
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="max-h-[76vh] w-full object-contain"
-              />
+              {selectedProject.image ? (
+                <img src={selectedProject.image} alt={selectedProject.title} className="max-h-[76vh] w-full object-contain" />
+              ) : (
+                <div className="mz-abstract flex aspect-[16/10] w-full items-end rounded-3xl border border-[var(--mz-line)] p-6" role="img" aria-label={`${selectedProject.title} — real project photo coming soon`}>
+                  <span className="mz-chip relative z-10">Real photo coming soon</span>
+                </div>
+              )}
 
               <div className="mt-5 flex w-full items-center justify-between gap-4">
                 <div>

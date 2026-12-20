@@ -1,59 +1,336 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
   --font-mono: 'DM Mono', monospace;
-  --color-brand-gold: #c5a46d;
-  --color-brand-highlight: #e5c995;
-  --color-brand-cream: #f5f3ef;
-  --color-ink-950: #0b0b0d;
-  --color-ink-900: #141416;
-  --color-ink-800: #1c1c20;
-  --color-ink-700: #29292e;
-  --color-ink-600: #514e49;
-  --color-ink-500: #9d9890;
-  --color-ink-400: #bcb6ad;
-  --color-ink-300: #d5cec3;
-  --color-ink-200: #e8e2d8;
-  --color-ink-100: #f5f3ef;
 }
-:root { color-scheme: dark; font-synthesis: none; }
-html { scroll-behavior: smooth; background: #0b0b0d; scrollbar-color: #8f7449 #111113; }
-body { background: #0b0b0d; color: #f5f3ef; font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; font-weight: 400; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', sans-serif; color: inherit; line-height: 1.05; letter-spacing: -.045em; }
-p { line-height: 1.75; }
+
+/* ---------- Mediazz Hub theme system ----------
+   Logo par click = theme cycle (Ivory -> Midnight -> Ember).
+   Default theme clean light (Ivory) hai — Sanjay ki pasand.
+   Choice localStorage me save hoti hai. Saare public pages
+   in CSS variables se rang lete hain. */
+/* Text hamesha theme background ke opposite/contrasting rang me:
+   dark theme = halka text, light theme = gehra text (WCAG AA). */
+:root[data-theme='midnight'] {
+  color-scheme: dark;
+  --mz-bg: #070812; --mz-surface: #0e1020; --mz-surface-2: #141731;
+  --mz-text: #f4f2ff; --mz-muted: rgba(244,242,255,.80);
+  --mz-accent: #7c6cff; --mz-accent-2: #35e0d0; --mz-on-accent: #0b0620;
+  --mz-danger: #ff8a8a;
+  --mz-line: rgba(244,242,255,.16);
+  --mz-glow-a: rgba(124,108,255,.38); --mz-glow-b: rgba(53,224,208,.22);
+  --mz-shadow: 0 24px 60px -28px rgba(0,0,0,.65);
+}
+:root, :root[data-theme='ivory'] {
+  color-scheme: light;
+  --mz-bg: #faf8f3; --mz-surface: #ffffff; --mz-surface-2: #f1ecdf;
+  --mz-text: #171512; --mz-muted: rgba(23,21,18,.80);
+  --mz-accent: #8a5a1d; --mz-accent-2: #1f5c4d; --mz-on-accent: #fffaf0;
+  --mz-danger: #b42318;
+  --mz-line: rgba(23,21,18,.14);
+  --mz-glow-a: rgba(138,90,29,.16); --mz-glow-b: rgba(31,92,77,.12);
+  --mz-shadow: 0 24px 60px -28px rgba(60,45,20,.28);
+}
+:root[data-theme='ember'] {
+  color-scheme: dark;
+  --mz-bg: #160b08; --mz-surface: #22110c; --mz-surface-2: #2e1710;
+  --mz-text: #fff3e8; --mz-muted: rgba(255,243,232,.80);
+  --mz-accent: #ff6b35; --mz-accent-2: #ffb25e; --mz-on-accent: #241006;
+  --mz-danger: #ffb199;
+  --mz-line: rgba(255,243,232,.18);
+  --mz-glow-a: rgba(255,107,53,.34); --mz-glow-b: rgba(255,178,94,.20);
+  --mz-shadow: 0 24px 60px -28px rgba(0,0,0,.65);
+}
+
+html { scroll-behavior: smooth; background: var(--mz-bg); }
+body {
+  background: var(--mz-bg); color: var(--mz-text);
+  font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background-color .6s ease, color .6s ease;
+}
+h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', sans-serif; line-height: 1.05; letter-spacing: -.03em; }
 button,a,select { cursor: pointer; }
-::selection { background: #c5a46d; color: #0b0b0d; }
-input,textarea,select { font-family: 'DM Sans',sans-serif; font-size: 15px; }
-a,button { transition-duration: 250ms; }
+::selection { background: var(--mz-accent); color: var(--mz-on-accent); }
+:focus-visible { outline: 2px solid var(--mz-accent-2); outline-offset: 3px; }
 #root { isolation: isolate; overflow: clip; }
-.mediazz-grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
-.mediazz-section-line { height: 1px; background: linear-gradient(90deg,transparent,rgba(197,164,109,.55),transparent); }
-.mediazz-outline { -webkit-text-stroke: 1px rgba(245,243,239,.5); color: transparent; }
-.mediazz-image-frame { position: relative; isolation: isolate; }
-.mediazz-image-frame::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(229,201,149,.24); pointer-events: none; transition: border-color .5s ease; }
-.mediazz-image-frame:hover::after { border-color: rgba(229,201,149,.8); }
+.mz-public { background: var(--mz-bg); color: var(--mz-text); transition: background-color .6s ease, color .6s ease; }
+.mz-public main { background: var(--mz-bg); color: var(--mz-text); }
+.mz-public main > section { scroll-margin-top: 5.5rem; }
+
+/* Shared minimal UI pieces */
+.mz-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--mz-accent-2); }
+.mz-muted { color: var(--mz-muted); }
+.mz-accent { color: var(--mz-accent); }
+.mz-btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .8rem 1.6rem; border-radius: 999px; background: var(--mz-accent); color: var(--mz-on-accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: transform .25s ease, box-shadow .25s ease; }
+.mz-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -12px var(--mz-glow-a); }
+.mz-btn-ghost { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .8rem 1.6rem; border-radius: 999px; border: 1px solid var(--mz-line); color: var(--mz-text); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: border-color .25s ease, transform .25s ease; }
+.mz-btn-ghost:hover { border-color: var(--mz-accent-2); transform: translateY(-2px); }
+.mz-card { background: var(--mz-surface); border: 1px solid var(--mz-line); border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(23,21,18,.04); transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease, background-color .6s ease; }
+.mz-card:hover { border-color: color-mix(in srgb, var(--mz-accent) 45%, transparent); transform: translateY(-4px); box-shadow: var(--mz-shadow); }
+.mz-chip { display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .9rem; border-radius: 999px; border: 1px solid var(--mz-line); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mz-muted); }
+.mz-input { width: 100%; border-radius: .85rem; border: 1px solid var(--mz-line); background: var(--mz-surface); color: var(--mz-text); padding: .85rem 1rem; font-size: 15px; }
+.mz-input::placeholder { color: var(--mz-muted); }
+.mz-input:focus { border-color: var(--mz-accent); outline: none; }
+
+/* Immersive abstract visual (demo photo ki jagah) */
+.mz-abstract { position: relative; overflow: hidden; background:
+  radial-gradient(60rem 34rem at 85% -10%, var(--mz-glow-a), transparent 60%),
+  radial-gradient(44rem 28rem at -10% 110%, var(--mz-glow-b), transparent 60%),
+  linear-gradient(160deg, var(--mz-surface-2), var(--mz-bg) 70%); }
+.mz-abstract::before { content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--mz-line) 1px, transparent 1px), linear-gradient(90deg, var(--mz-line) 1px, transparent 1px);
+  background-size: 72px 72px; opacity: .35;
+  mask-image: radial-gradient(70% 60% at 50% 40%, black, transparent); }
+.mz-orb { position: absolute; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--mz-accent-2) 45%, transparent); animation: mz-spin 46s linear infinite; }
+.mz-orb::after { content: ''; position: absolute; top: 8%; left: 14%; width: 10px; height: 10px; border-radius: 999px; background: var(--mz-accent-2); box-shadow: 0 0 24px 6px var(--mz-glow-b); }
+@keyframes mz-spin { to { transform: rotate(360deg); } }
+@keyframes mz-marquee { to { transform: translateX(-50%); } }
+.mz-marquee { display: flex; width: max-content; animation: mz-marquee 36s linear infinite; }
+.mz-marquee:hover { animation-play-state: paused; }
+.mz-outline-text { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--mz-text) 72%, transparent); }
+
+/* ---------- Hero code-only 3D scene ----------
+   Koi image/asset nahi: CSS perspective + preserve-3d layers,
+   mouse parallax (Hero.tsx --mz-tilt-x/y set karta hai), slow float.
+   Rang theme variables se aate hain, isliye har theme me opposite/
+   contrasting rehte hain. pointer-events none = CTA kabhi block nahi. */
+.mz-3d-scene { position: absolute; pointer-events: none; perspective: 1200px; }
+.mz-3d-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  transform: rotateX(var(--mz-tilt-x, -8deg)) rotateY(var(--mz-tilt-y, -14deg));
+  transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.mz-3d-card { position: absolute; inset: 16% 12%; border-radius: 1.6rem; transform: translateZ(0);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--mz-surface) 82%, transparent), color-mix(in srgb, var(--mz-surface-2) 55%, transparent));
+  border: 1px solid color-mix(in srgb, var(--mz-text) 26%, transparent);
+  box-shadow: 0 40px 90px -30px var(--mz-glow-a), inset 0 1px 0 color-mix(in srgb, var(--mz-text) 22%, transparent);
+  backdrop-filter: blur(10px); animation: mz-3d-float 7s ease-in-out infinite; }
+.mz-3d-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(24rem 16rem at 78% 8%, var(--mz-glow-a), transparent 62%),
+              radial-gradient(20rem 14rem at 8% 96%, var(--mz-glow-b), transparent 62%); }
+.mz-3d-ring { position: absolute; inset: 2% -4%; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mz-accent-2) 55%, transparent);
+  transform: rotateX(74deg) translateZ(-70px); }
+.mz-3d-ring-2 { inset: 10% 4%; border-color: color-mix(in srgb, var(--mz-accent) 60%, transparent);
+  transform: rotateX(74deg) rotateZ(18deg) translateZ(-30px); }
+.mz-3d-orbit { position: absolute; inset: -3% -8%; border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--mz-text) 30%, transparent);
+  transform: rotateX(68deg) translateZ(50px); animation: mz-3d-orbit 22s linear infinite; }
+.mz-3d-orbit::after { content: ''; position: absolute; top: -5px; left: 50%; width: 11px; height: 11px;
+  border-radius: 999px; background: var(--mz-accent-2); box-shadow: 0 0 22px 5px var(--mz-glow-b); }
+.mz-3d-chip { position: absolute; display: flex; align-items: center; gap: .55rem; padding: .65rem 1rem;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mz-text); background: color-mix(in srgb, var(--mz-surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mz-text) 30%, transparent);
+  box-shadow: 0 24px 50px -18px var(--mz-glow-a); backdrop-filter: blur(8px); white-space: nowrap; }
+.mz-3d-chip svg { color: var(--mz-accent-2); }
+.mz-3d-chip-a { top: 6%; left: -2%; transform: translateZ(110px); animation: mz-3d-float 6s ease-in-out infinite; }
+.mz-3d-chip-b { bottom: 14%; right: -4%; transform: translateZ(85px); animation: mz-3d-float 7.5s ease-in-out -2s infinite; }
+.mz-3d-chip-c { bottom: -2%; left: 12%; transform: translateZ(60px); animation: mz-3d-float 8.5s ease-in-out -4s infinite; }
+.mz-3d-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+  width: 4.6rem; height: 4.6rem; border-radius: 999px; color: var(--mz-on-accent);
+  background: var(--mz-accent); box-shadow: 0 26px 60px -14px var(--mz-glow-a);
+  transform: translate(-50%,-50%) translateZ(70px); animation: mz-3d-float 7s ease-in-out -1s infinite; }
+.mz-3d-floor { position: absolute; left: -14%; right: -14%; bottom: -16%; height: 46%;
+  background-image: linear-gradient(color-mix(in srgb, var(--mz-text) 20%, transparent) 1px, transparent 1px),
+                    linear-gradient(90deg, color-mix(in srgb, var(--mz-text) 20%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px; transform: rotateX(76deg) translateZ(-90px);
+  mask-image: radial-gradient(62% 90% at 50% 20%, black, transparent); }
+@keyframes mz-3d-float { 0%,100% { margin-top: 0; } 50% { margin-top: -14px; } }
+@keyframes mz-3d-orbit { to { transform: rotateX(68deg) rotateZ(360deg) translateZ(50px); } }
+.mz-3d-paused .mz-3d-card, .mz-3d-paused .mz-3d-chip, .mz-3d-paused .mz-3d-play, .mz-3d-paused .mz-3d-orbit { animation-play-state: paused; }
+@media (max-width: 1023px) { .mz-3d-scene { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) {
- html { scroll-behavior: auto; }
- *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-}
-@media (max-width: 640px) {
-  body { font-size: 15px; }
-  .mediazz-grain { opacity: .018; }
-  .mediazz-image-frame::after { border-color: rgba(229,201,149,.16); }
-  button, a { -webkit-tap-highlight-color: transparent; }
+  .mz-3d-stage { transform: rotateX(-8deg) rotateY(-14deg); transition: none; }
+  .mz-3d-card, .mz-3d-chip, .mz-3d-play, .mz-3d-orbit { animation: none; }
 }
 
-
-/* Public experience refinements */
-:root { --mediazz-gold: #c5a46d; }
-body { background: #0b0b0d; }
-main { background-color: #0b0b0d; }
-main > section { scroll-margin-top: 5.5rem; }
-@media (max-width: 640px) {
-  main { overflow-x: clip; }
-  main h1 { text-wrap: balance; }
-  main h2 { text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+@media (max-width: 640px) { body { font-size: 15px; } }
+
+/* Mobile hero: 3D chips text ke upar na aayein — chhote screen par
+   chips hide, scene halka aur kinare par; eyebrow ki spacing kam. */
+.mz-btn, .mz-btn-ghost { justify-content: center; text-align: center; }
+@media (max-width: 639px) {
+  .mz-3d-scene { opacity: .38 !important; }
+  .mz-3d-chip { display: none; }
+  .mz-3d-play { width: 3rem; height: 3rem; }
+  .mz-eyebrow { letter-spacing: .18em; }
+}
+
+/* Legacy public-page colour tokens -> theme variables.
+   Admin pages .mz-public ke bahar hain, isliye untouched rehte hain. */
+.mz-public .bg-\[\#090807\]\/95 { background-color: color-mix(in srgb, var(--mz-bg) 95%, transparent) !important; }
+.mz-public .bg-\[\#0b0b0b\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#0b0b0d\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#0b0b0d\]\/45 { background-color: color-mix(in srgb, var(--mz-bg) 45%, transparent) !important; }
+.mz-public .bg-\[\#0b0b0d\]\/90 { background-color: color-mix(in srgb, var(--mz-bg) 90%, transparent) !important; }
+.mz-public .bg-\[\#0d0c0a\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#111113\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#12110f\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#141416\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#141416\]\/50 { background-color: color-mix(in srgb, var(--mz-bg) 50%, transparent) !important; }
+.mz-public .bg-\[\#171512\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#191714\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#191714\]\/50 { background-color: color-mix(in srgb, var(--mz-bg) 50%, transparent) !important; }
+.mz-public .bg-\[\#1c1c20\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#1d1a16\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#201e1a\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#211e19\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#29251e\] { background-color: var(--mz-bg) !important; }
+.mz-public .bg-\[\#c5a46d\] { background-color: var(--mz-accent) !important; }
+.mz-public .bg-\[\#c5a46d\]\/10 { background-color: color-mix(in srgb, var(--mz-accent) 10%, transparent) !important; }
+.mz-public .bg-\[\#c5a46d\]\/5 { background-color: color-mix(in srgb, var(--mz-accent) 5%, transparent) !important; }
+.mz-public .bg-\[\#d5b477\] { background-color: var(--mz-accent-2) !important; }
+.mz-public .bg-\[\#e0bd7e\] { background-color: var(--mz-accent-2) !important; }
+.mz-public .bg-\[\#e5c995\] { background-color: var(--mz-accent-2) !important; }
+.mz-public .border-\[\#c5a46d\] { border-color: var(--mz-accent) !important; }
+.mz-public .border-\[\#c5a46d\]\/10 { border-color: color-mix(in srgb, var(--mz-accent) 10%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/20 { border-color: color-mix(in srgb, var(--mz-accent) 20%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/25 { border-color: color-mix(in srgb, var(--mz-accent) 25%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/30 { border-color: color-mix(in srgb, var(--mz-accent) 30%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/35 { border-color: color-mix(in srgb, var(--mz-accent) 35%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/50 { border-color: color-mix(in srgb, var(--mz-accent) 50%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/55 { border-color: color-mix(in srgb, var(--mz-accent) 55%, transparent) !important; }
+.mz-public .border-\[\#c5a46d\]\/60 { border-color: var(--mz-accent) !important; }
+.mz-public .border-\[\#e0bd7e\]\/60 { border-color: color-mix(in srgb, var(--mz-accent-2) 60%, transparent) !important; }
+.mz-public .border-\[\#e5c995\]\/20 { border-color: color-mix(in srgb, var(--mz-accent-2) 20%, transparent) !important; }
+.mz-public .focus\:border-\[\#c5a46d\]:focus { border-color: var(--mz-accent) !important; }
+.mz-public .group:hover .group-hover\:bg-\[\#c5a46d\]:hover { background-color: var(--mz-accent) !important; }
+.mz-public .group:hover .group-hover\:border-\[\#c5a46d\]:hover { border-color: var(--mz-accent) !important; }
+.mz-public .group:hover .group-hover\:border-\[\#c5a46d\]\/70:hover { border-color: color-mix(in srgb, var(--mz-accent) 70%, transparent) !important; }
+.mz-public .group:hover .group-hover\:border-\[\#e0bd7e\]:hover { border-color: var(--mz-accent-2) !important; }
+.mz-public .group:hover .group-hover\:text-\[\#0b0b0d\]:hover { color: var(--mz-on-accent) !important; }
+.mz-public .group:hover .group-hover\:text-\[\#171512\]:hover { color: var(--mz-on-accent) !important; }
+.mz-public .group:hover .group-hover\:text-\[\#e0bd7e\]:hover { color: var(--mz-accent-2) !important; }
+.mz-public .group:hover .group-hover\:text-\[\#e5c995\]:hover { color: var(--mz-accent-2) !important; }
+.mz-public .hover\:bg-\[\#28241e\]:hover { background-color: var(--mz-bg) !important; }
+.mz-public .hover\:bg-\[\#c5a46d\]:hover { background-color: var(--mz-accent) !important; }
+.mz-public .hover\:bg-\[\#c5a46d\]\/20:hover { background-color: color-mix(in srgb, var(--mz-accent) 20%, transparent) !important; }
+.mz-public .hover\:bg-\[\#e0bd7e\]:hover { background-color: var(--mz-accent-2) !important; }
+.mz-public .hover\:bg-\[\#e6cb99\]:hover { background-color: var(--mz-accent-2) !important; }
+.mz-public .hover\:border-\[\#c5a46d\]:hover { border-color: var(--mz-accent) !important; }
+.mz-public .hover\:border-\[\#c5a46d\]\/40:hover { border-color: color-mix(in srgb, var(--mz-accent) 40%, transparent) !important; }
+.mz-public .hover\:border-\[\#c5a46d\]\/55:hover { border-color: color-mix(in srgb, var(--mz-accent) 55%, transparent) !important; }
+.mz-public .hover\:border-\[\#c5a46d\]\/60:hover { border-color: var(--mz-accent) !important; }
+.mz-public .hover\:border-\[\#c5a46d\]\/65:hover { border-color: color-mix(in srgb, var(--mz-accent) 65%, transparent) !important; }
+.mz-public .hover\:text-\[\#0b0b0d\]:hover { color: var(--mz-on-accent) !important; }
+.mz-public .hover\:text-\[\#171512\]:hover { color: var(--mz-on-accent) !important; }
+.mz-public .hover\:text-\[\#e0bd7e\]:hover { color: var(--mz-accent-2) !important; }
+.mz-public .text-\[\#0b0b0d\] { color: var(--mz-on-accent) !important; }
+.mz-public .text-\[\#171512\] { color: var(--mz-on-accent) !important; }
+.mz-public .text-\[\#c5a46d\] { color: var(--mz-accent) !important; }
+.mz-public .text-\[\#c5a46d\]\/60 { color: var(--mz-accent) !important; }
+.mz-public .text-\[\#d0b27c\] { color: var(--mz-accent) !important; }
+.mz-public .text-\[\#d5b77e\] { color: var(--mz-accent-2) !important; }
+.mz-public .text-\[\#d8bb87\] { color: var(--mz-accent-2) !important; }
+.mz-public .text-\[\#e0bd7e\] { color: var(--mz-accent-2) !important; }
+.mz-public .text-\[\#e0bd7e\]\/80 { color: var(--mz-accent-2) !important; }
+.mz-public .text-\[\#e4c68d\] { color: var(--mz-accent-2) !important; }
+.mz-public .text-\[\#e5c995\] { color: var(--mz-accent-2) !important; }
+.mz-public .bg-black { background-color: var(--mz-bg) !important; }
+.mz-public .bg-black\/0 { background-color: color-mix(in srgb, var(--mz-bg) 0%, transparent) !important; }
+.mz-public .bg-black\/10 { background-color: color-mix(in srgb, var(--mz-bg) 10%, transparent) !important; }
+.mz-public .bg-black\/20 { background-color: color-mix(in srgb, var(--mz-bg) 20%, transparent) !important; }
+.mz-public .bg-black\/25 { background-color: color-mix(in srgb, var(--mz-bg) 25%, transparent) !important; }
+.mz-public .bg-black\/30 { background-color: color-mix(in srgb, var(--mz-bg) 30%, transparent) !important; }
+.mz-public .bg-black\/40 { background-color: color-mix(in srgb, var(--mz-bg) 40%, transparent) !important; }
+.mz-public .bg-black\/50 { background-color: color-mix(in srgb, var(--mz-bg) 50%, transparent) !important; }
+.mz-public .bg-black\/55 { background-color: color-mix(in srgb, var(--mz-bg) 55%, transparent) !important; }
+.mz-public .bg-black\/65 { background-color: color-mix(in srgb, var(--mz-bg) 65%, transparent) !important; }
+.mz-public .bg-black\/95 { background-color: color-mix(in srgb, var(--mz-bg) 95%, transparent) !important; }
+.mz-public .bg-white { background-color: var(--mz-text) !important; }
+.mz-public .bg-white\/10 { background-color: color-mix(in srgb, var(--mz-text) 10%, transparent) !important; }
+.mz-public .bg-white\/15 { background-color: color-mix(in srgb, var(--mz-text) 15%, transparent) !important; }
+.mz-public .border-white\/10 { border-color: color-mix(in srgb, var(--mz-text) 10%, transparent) !important; }
+.mz-public .border-white\/12 { border-color: color-mix(in srgb, var(--mz-text) 12%, transparent) !important; }
+.mz-public .border-white\/15 { border-color: color-mix(in srgb, var(--mz-text) 15%, transparent) !important; }
+.mz-public .border-white\/20 { border-color: color-mix(in srgb, var(--mz-text) 20%, transparent) !important; }
+.mz-public .border-white\/25 { border-color: color-mix(in srgb, var(--mz-text) 25%, transparent) !important; }
+.mz-public .border-white\/30 { border-color: color-mix(in srgb, var(--mz-text) 30%, transparent) !important; }
+.mz-public .border-white\/50 { border-color: color-mix(in srgb, var(--mz-text) 50%, transparent) !important; }
+.mz-public .border-white\/70 { border-color: color-mix(in srgb, var(--mz-text) 70%, transparent) !important; }
+.mz-public .focus\:border-white:focus { border-color: var(--mz-text) !important; }
+.mz-public .group:hover .group-hover\:bg-black\/25:hover { background-color: color-mix(in srgb, var(--mz-bg) 25%, transparent) !important; }
+.mz-public .group:hover .group-hover\:bg-black\/30:hover { background-color: color-mix(in srgb, var(--mz-bg) 30%, transparent) !important; }
+.mz-public .group:hover .group-hover\:text-white:hover { color: var(--mz-text) !important; }
+.mz-public .hover\:bg-white:hover { background-color: var(--mz-text) !important; }
+.mz-public .hover\:bg-white\/5:hover { background-color: color-mix(in srgb, var(--mz-text) 5%, transparent) !important; }
+.mz-public .hover\:text-black:hover { color: var(--mz-on-accent) !important; }
+.mz-public .hover\:text-white:hover { color: var(--mz-text) !important; }
+.mz-public .text-black { color: var(--mz-on-accent) !important; }
+.mz-public .text-white { color: var(--mz-text) !important; }
+.mz-public .text-white\/15 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/35 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/40 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/45 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/50 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/55 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/60 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/65 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/70 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/75 { color: color-mix(in srgb, var(--mz-text) 90%, transparent) !important; }
+.mz-public .text-white\/80 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/85 { color: color-mix(in srgb, var(--mz-text) 85%, transparent) !important; }
+.mz-public .text-white\/95 { color: color-mix(in srgb, var(--mz-text) 95%, transparent) !important; }
+
+/* Contrast fixes: gradient/placeholder/status tokens bhi theme-opposite */
+.mz-public .from-black\/80 { --tw-gradient-from: color-mix(in srgb, var(--mz-bg) 88%, transparent) !important; --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mz-public .from-black\/55 { --tw-gradient-from: color-mix(in srgb, var(--mz-bg) 72%, transparent) !important; --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mz-public .via-black\/35 { --tw-gradient-via: color-mix(in srgb, var(--mz-bg) 45%, transparent) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important; }
+.mz-public .to-black\/20 { --tw-gradient-to: color-mix(in srgb, var(--mz-bg) 30%, transparent) !important; }
+.mz-public .from-\[\#0b0b0d\] { --tw-gradient-from: var(--mz-bg) !important; --tw-gradient-to: transparent !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.mz-public .placeholder-white\/25::placeholder { color: color-mix(in srgb, var(--mz-text) 72%, transparent) !important; }
+.mz-public .text-red-300, .mz-public .text-red-400 { color: var(--mz-danger) !important; }
+.mz-public .bg-ink-800, .mz-public .bg-ink-900 { background-color: var(--mz-surface) !important; color: var(--mz-text) !important; }
+.mz-public .bg-ink-950 { background-color: var(--mz-bg) !important; }
+.mz-public .bg-white\/5 { background-color: color-mix(in srgb, var(--mz-text) 6%, transparent) !important; }
+.mz-public .bg-black\/80 { background-color: color-mix(in srgb, var(--mz-bg) 88%, transparent) !important; }
+.mz-public .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: var(--mz-line) !important; }
+.mz-public .border-white { border-color: color-mix(in srgb, var(--mz-text) 55%, transparent) !important; }
+.mz-public .fill-\[\#c5a46d\] { fill: var(--mz-accent) !important; }
+.mz-public option { background-color: var(--mz-surface); color: var(--mz-text); }
+.mz-public .text-white\/20 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+.mz-public .text-white\/30 { color: color-mix(in srgb, var(--mz-text) 80%, transparent) !important; }
+
+/* ---------- Clean light (Ivory) editorial polish ----------
+   Default experience: zyada white space ka ehsaas, soft shadows,
+   halki borders, ek accent ka kam istemal. Dark themes unaffected. */
+:root[data-theme='ivory'] body { letter-spacing: -.005em; }
+:root[data-theme='ivory'] h1 { letter-spacing: -.04em; }
+:root[data-theme='ivory'] .mz-abstract {
+  background:
+    radial-gradient(58rem 32rem at 88% -12%, var(--mz-glow-a), transparent 62%),
+    radial-gradient(42rem 26rem at -12% 112%, var(--mz-glow-b), transparent 62%),
+    linear-gradient(165deg, #fffdf8, var(--mz-bg) 58%, #f3eee1);
+}
+:root[data-theme='ivory'] .mz-abstract::before { opacity: .16; }
+:root[data-theme='ivory'] .mz-3d-card {
+  background: linear-gradient(150deg, rgba(255,255,255,.92), rgba(255,253,247,.72));
+  border-color: rgba(23,21,18,.12);
+  box-shadow: 0 44px 90px -34px rgba(90,66,28,.38), inset 0 1px 0 rgba(255,255,255,.9);
+}
+:root[data-theme='ivory'] .mz-3d-chip {
+  background: rgba(255,255,255,.92); border-color: rgba(23,21,18,.12);
+  box-shadow: 0 20px 44px -18px rgba(90,66,28,.35);
+}
+:root[data-theme='ivory'] .mz-3d-ring { border-color: rgba(31,92,77,.35); }
+:root[data-theme='ivory'] .mz-3d-ring-2 { border-color: rgba(138,90,29,.42); }
+:root[data-theme='ivory'] .mz-3d-orbit { border-color: rgba(23,21,18,.22); }
+:root[data-theme='ivory'] .mz-3d-floor {
+  background-image: linear-gradient(rgba(23,21,18,.10) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(23,21,18,.10) 1px, transparent 1px);
+}
+:root[data-theme='ivory'] .mz-btn { box-shadow: 0 16px 34px -16px rgba(138,90,29,.55); }
+:root[data-theme='ivory'] .mz-btn-ghost { background: rgba(255,255,255,.65); }
+:root[data-theme='ivory'] .mz-chip { background: rgba(255,255,255,.7); }
+:root[data-theme='ivory'] .mz-input { box-shadow: 0 1px 2px rgba(23,21,18,.05); }
+:root[data-theme='ivory'] .mz-public main > section:nth-of-type(even) {
+  background: linear-gradient(180deg, transparent, rgba(241,236,223,.55) 12%, rgba(241,236,223,.55) 88%, transparent);
+}
+@media (max-width: 1023px) { :root[data-theme='ivory'] .mz-3d-scene { opacity: .45; } }

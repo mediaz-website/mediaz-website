@@ -1,20 +1,39 @@
 <!doctype html>
-<html lang="en" class="bg-black">
+<html lang="en" data-theme="ivory">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mediazz Hub is a creative media production house in Indore, offering commercial shoots, product photography, video production, reels and ad films for brands." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf8f3" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Mediazz" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      // Pre-paint theme: saved choice, otherwise clean light (Ivory) by default.
+      // This prevents a dark flash on first load.
+      (function () {
+        var saved = null
+        try { saved = window.localStorage.getItem('mediazz-theme') } catch (e) {}
+        var theme = saved === 'midnight' || saved === 'ember' || saved === 'ivory' ? saved : 'ivory'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme === 'ivory' ? 'light' : 'dark'
+        document.documentElement.style.background = theme === 'ivory' ? '#faf8f3' : theme === 'ember' ? '#160b08' : '#070812'
+      })()
+    </script>
+    <meta name="description" content="Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry." />
     <link rel="canonical" href="https://mediazhub.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mediazz Hub" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="Creative Media Production House in Indore | Mediazz Hub" />
-    <meta property="og:description" content="Mediazz Hub is a creative media production house in Indore, offering commercial shoots, product photography, video production, reels and ad films for brands." />
+    <meta property="og:description" content="Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry." />
     <meta property="og:url" content="https://mediazhub.com/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Creative Media Production House in Indore | Mediazz Hub" />
-    <meta name="twitter:description" content="Mediazz Hub is a creative media production house in Indore, offering commercial shoots, product photography, video production, reels and ad films for brands." />
+    <meta name="twitter:description" content="Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry." />
     <title>Creative Media Production House in Indore | Mediazz Hub</title>
     <!-- Google Tag Manager -->
     <script>
@@ -34,7 +53,7 @@
             "@id": "https://mediazhub.com/#organization",
             "name": "Mediazz Hub",
             "url": "https://mediazhub.com/",
-            "description": "Mediazz Hub is a creative media production house in Indore, offering commercial shoots, product photography, video production, reels and ad films for brands.",
+            "description": "Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry.",
             "foundingDate": "2023",
             "areaServed": [
               {
@@ -70,7 +89,7 @@
       }
     </script>
   </head>
-  <body class="bg-black">
+  <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBCQW8WC"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
