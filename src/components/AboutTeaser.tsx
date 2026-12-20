@@ -15,7 +15,7 @@ export default function AboutTeaser() {
         </Reveal>
         <Reveal delay={0.12} className="lg:col-span-5 lg:col-start-8">
           <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#c5a46d]">About Mediazz Hub</p>
-          <h2 className="mt-5 font-display text-[clamp(2.5rem,6vw,5.4rem)] font-bold leading-[.94] tracking-[-.07em] text-white">Your vision.<br /><span className="text-[#c5a46d]">Our production.</span></h2>
+          <h2 className="mt-5 font-display text-[clamp(2.1rem,10vw,5.4rem)] font-bold leading-[.94] tracking-[-.07em] text-white">Your vision.<br /><span className="text-[#c5a46d]">Our production.</span></h2>
           <p className="mt-6 max-w-xl text-sm leading-7 text-white/60 sm:text-base sm:leading-8">We are an Indore-based creative media production house helping brands and businesses turn ideas into powerful visual stories — from concept planning and creative direction to professional shoots, editing and final delivery.</p>
           <div className="mt-8 grid grid-cols-2 gap-4 border-y border-white/10 py-5">
             <div><p className="font-display text-3xl font-bold text-[#e5c995]">Concept</p><p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/45">Creative planning</p></div>

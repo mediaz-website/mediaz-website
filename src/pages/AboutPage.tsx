@@ -99,7 +99,7 @@ export default function AboutPage() {
                 {content.heroEyebrow}
               </p>
 
-              <h1 className="max-w-5xl font-display text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.96] tracking-[-0.045em] text-white">
+              <h1 className="max-w-5xl font-display text-[clamp(2.55rem,12vw,7.5rem)] leading-[0.96] tracking-[-0.045em] text-white">
                 {content.heroLine1}
                 <br />
                 {content.heroLine2}

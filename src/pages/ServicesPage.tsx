@@ -101,7 +101,7 @@ export default function ServicesPage() {
           <div className="relative mx-auto grid w-full max-w-[1440px] gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
             <Reveal>
               <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.35em] text-[#d0b27c]"><span className="h-px w-9 bg-[#c5a46d]" /> Two production worlds. One creative partner.</p>
-              <h1 className="max-w-4xl font-display text-[clamp(3.5rem,8vw,8.5rem)] font-extrabold leading-[.88] tracking-[-.075em]">Make it <span className="text-[#d8bb87]">real.</span><br />Make it <span className="text-white/45">remarkable.</span></h1>
+              <h1 className="max-w-4xl font-display text-[clamp(2.55rem,12vw,8.5rem)] font-extrabold leading-[.88] tracking-[-.075em]">Make it <span className="text-[#d8bb87]">real.</span><br />Make it <span className="text-white/45">remarkable.</span></h1>
               <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">From AI-powered media and smart automation to real-world shoots and films — explore every way Mediazz Hub can bring your brand to life.</p>
             </Reveal>
             <Reveal delay={0.12} className="grid gap-3 sm:grid-cols-2">

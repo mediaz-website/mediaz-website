@@ -57,7 +57,7 @@ export function PageHero({ eyebrow, title, description }: { eyebrow: string; tit
       <div className="relative z-10 mx-auto max-w-[1440px]">
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="mz-eyebrow">{eyebrow}</motion.p>
         <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .12 }}
-          className="mt-6 max-w-4xl font-display text-[clamp(2.9rem,8vw,6.5rem)] font-bold leading-[.92] tracking-[-0.04em]">
+          className="mt-6 max-w-4xl font-display text-[clamp(2.3rem,11vw,6.5rem)] font-bold leading-[.92] tracking-[-0.04em]">
           {title}
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .26 }}

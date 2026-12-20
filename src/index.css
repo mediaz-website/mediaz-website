@@ -153,6 +153,16 @@ button,a,select { cursor: pointer; }
 }
 @media (max-width: 640px) { body { font-size: 15px; } }
 
+/* Mobile hero: 3D chips text ke upar na aayein — chhote screen par
+   chips hide, scene halka aur kinare par; eyebrow ki spacing kam. */
+.mz-btn, .mz-btn-ghost { justify-content: center; text-align: center; }
+@media (max-width: 639px) {
+  .mz-3d-scene { opacity: .38 !important; }
+  .mz-3d-chip { display: none; }
+  .mz-3d-play { width: 3rem; height: 3rem; }
+  .mz-eyebrow { letter-spacing: .18em; }
+}
+
 /* Legacy public-page colour tokens -> theme variables.
    Admin pages .mz-public ke bahar hain, isliye untouched rehte hain. */
 .mz-public .bg-\[\#090807\]\/95 { background-color: color-mix(in srgb, var(--mz-bg) 95%, transparent) !important; }
