@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Camera, Play, Sparkles, Clapperboard } from 'lucide-react'
 import IntentCards from './IntentCards'
-import { StudioStrip } from './StudioVisual'
+import { photos } from '../lib/photos'
 
 const stats = [
   ['500+', 'Projects completed'],
@@ -75,15 +75,21 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .62 }}
           className="mt-7 flex flex-col gap-6 sm:mt-9 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-base leading-7 text-[var(--mz-muted)] sm:text-lg sm:leading-8">
-            AI media production and editing for the world, professional on-ground shoots across India —
-            one minimal, professional team from concept to final frame.
+            From concept to shoot to final editing — commercial videos, product photography, brand shoots and reels for SMBs, startups, D2C brands and manufacturers, plus AI media delivered worldwide.
           </p>
           <p className="text-sm font-semibold leading-6 text-[var(--mz-muted)]">
             500+ projects · Since 2023 · Indore based, shoots across India
           </p>
         </motion.div>
         <IntentCards />
-        <StudioStrip className="mt-10 sm:mt-12" />
+        <ul className="mt-10 grid grid-cols-3 gap-3 sm:mt-12 sm:gap-4" aria-label="Recent shoot photography">
+          {[photos.foodFlatlay, photos.restaurantInterior, photos.fashionRed].map((photo) => (
+            <li key={photo.src} className="group relative overflow-hidden rounded-3xl border border-[var(--mz-line)]">
+              <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <span className="mz-chip absolute bottom-3 left-3 !bg-[var(--mz-surface)]">{photo.label}</span>
+            </li>
+          ))}
+        </ul>
         <dl className="mt-10 grid sm:mt-14 grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[var(--mz-line)] bg-[var(--mz-line)] lg:grid-cols-4">
           {stats.map(([value, label]) => (
             <div key={label} className="bg-[color-mix(in_srgb,var(--mz-surface)_88%,transparent)] px-4 py-5 backdrop-blur sm:px-6 sm:py-6">

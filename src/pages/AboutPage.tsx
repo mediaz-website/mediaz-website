@@ -1,483 +1,118 @@
-
-import { useState } from 'react'
-import {
-  ArrowUpRight,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Clapperboard,
-  Camera,
-  Video,
-  Mic2,
-  Megaphone,
-  Film,
-  Building2,
-  Sparkles,
-} from 'lucide-react'
+import { ArrowUpRight, Camera, Clapperboard, Globe2, MessageCircle, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { images } from '../lib/images'
-import { PageMeta } from '../components/PageFrame'
-import { Reveal } from '../components/Motion'
-import { useSiteContent } from '../hooks/useSiteContent'
+import { PageHero, PageMeta } from '../components/PageFrame'
+import { whatsappLink } from '../lib/lead'
+import { photos } from '../lib/photos'
 
-const services = [
-  { icon: Clapperboard, title: 'Commercial & Ad Films', description: 'Brand commercials, promotional films, campaign shoots and advertising creatives.' },
-  { icon: Camera, title: 'Product Photography', description: 'Product photography, catalogue shoots, ecommerce visuals and creative product campaigns.' },
-  { icon: Video, title: 'Reels & Video Production', description: 'Social media reels, short-form videos, brand films and corporate videos.' },
-  { icon: Mic2, title: 'Podcast & Interviews', description: 'Podcast production, celebrity interviews, conversations and studio shoots.' },
-  { icon: Film, title: 'Short Films & Documentaries', description: 'Short films, school documentaries, event films and visual storytelling.' },
-  { icon: Megaphone, title: 'Creative & Campaign Production', description: 'Creative concepts, campaign planning, digital advertisements and production execution.' },
-  { icon: Sparkles, title: 'AI Media & Technology', description: 'AI videos, voiceovers, images, production automation, social media management, website development, SEO and AEO.' },
+const stats: Array<[string, string]> = [
+  ['500+', 'Projects completed'],
+  ['2023', 'Journey began'],
+  ['14', 'Capabilities'],
+  ['Indore', 'Based in Madhya Pradesh'],
 ]
-
-const gallery = [
-  { src: images.studio, title: 'Creative Production', category: 'Behind The Scenes' },
-  { src: images.photographer, title: 'The Art of Shooting', category: 'Production' },
+const pillars = [
+  { icon: Camera, title: 'On-ground shoots across India', text: 'Commercial films, brand shoots, reels, product photography, podcasts and event coverage — planned, shot and edited by one team.' },
+  { icon: Sparkles, title: 'AI media, delivered worldwide', text: 'AI video, AI images, AI voiceover and automation workflows for brands anywhere in the world, delivered remotely.' },
+  { icon: Clapperboard, title: 'Concept to final cut', text: 'Creative direction, production planning, shooting, editing and delivery stay under one roof, so nothing is lost between teams.' },
+  { icon: Globe2, title: 'Built for leads, not just looks', text: 'Every frame is made to help your brand get enquiries — content your customers actually respond to.' },
 ]
 
 export default function AboutPage() {
-  const content = useSiteContent('about', 'main', {
-    seoTitle: 'About Mediazz Hub', seoDescription: 'Discover Mediazz Hub, an Indore-based creative media production house with 500+ completed projects since 2023.', heroEyebrow: 'About Mediazz Hub · Est. 2023', heroLine1: 'We turn ideas', heroLine2: 'into experiences.',
-    heroDescription: 'An AI-powered and on-ground media production partner bringing ideas to life through creative production, digital solutions and smart automation.', heroCta: 'Explore Our Work',
-    introEyebrow: 'Who We Are', introHeading1: 'More than', introHeading2: 'just production.',
-    introLead: 'Mediazz Hub is a creative media production house based in Indore, Madhya Pradesh, working with brands and businesses across India.',
-    introText1: 'Our core work is end-to-end creative production: commercial shoots, product photography, brand films, reels, podcasts and campaign content. AI-powered media and digital capabilities support the production process where they add value. Our capabilities include AI videos, voiceovers, images, workflow automation, social media and profile management, website development, SEO and AEO — as well as advertising campaigns, product shoots, podcasts, short films and event productions.',
-    introText2: 'We also build automations for media production and business workflows, helping teams reduce repetitive work and manage content more efficiently. From concept planning and creative direction to AI generation, real-world shoots, development, editing and final delivery, we bring the right mix of people and technology to every project.',
-    statsProjects: '500+', statsYear: '2023', statsIndustries: 'Multiple', statsReach: 'India',
-    servicesEyebrow: 'What We Create', servicesHeading1: 'One creative vision.', servicesHeading2: 'Many possibilities.', servicesDescription: 'From AI-powered content and automation to real-world shoots and complete campaigns, our capabilities combine creativity, technology and execution.',
-    industriesEyebrow: 'Industries & Experiences', industriesHeading1: 'Different worlds.', industriesHeading2: 'One vision.', industriesDescription: 'Our projects have taken us across industries, audiences and creative environments. Every business has a different story, and every production needs its own approach.',
-    industriesList: 'Automotive & Car Showrooms | Fashion & Clothing Manufacturers | D2C & Ecommerce Brands | Food, Cafes & Hospitality | Events & Entertainment | Real Estate & Architecture | Education & Institutions | Beauty, Salon & Lifestyle | Sports & Fitness | Devotional & Cultural Events | Music & Performing Arts | Travel, Airbnb & Experiences | Digital Marketing Agencies | Corporate & Professional Brands', collaborationsList: 'REAL ESTATE | JEEP | TATA IPL FANPARK | MG / Morris Garages', processEyebrow: 'How We Work', processHeading1: 'From concept', processHeading2: 'to final frame.', process1Title: 'Discover', process1Text: 'Understanding your brand, audience, goals and the story worth telling.', process2Title: 'Concept', process2Text: 'Developing the creative direction, visual approach and production plan.', process3Title: 'Shoot', process3Text: 'Bringing the concept to life with the right team, equipment and execution.', process4Title: 'Post-Production', process4Text: 'Editing, colour grading, sound and final delivery across formats.', closingEyebrow: 'Have A Story To Tell?', closingHeading1: "Let's create something", closingHeading2: 'worth remembering.', closingDescription: 'Tell us about your brand, your vision and the story you want to bring to life.', closingCta: 'Start A Project',
-  })
-  const stats = [[content.statsProjects, 'Projects Completed'], [content.statsYear, 'Our Journey Began'], [content.statsIndustries, 'Industries Served'], [content.statsReach, 'Our Reach']]
-  const industries = content.industriesList.split('|').map((item) => item.trim()).filter(Boolean)
-  const collaborations = content.collaborationsList.split('|').map((item) => item.trim()).filter(Boolean)
-  const process = [['01', content.process1Title, content.process1Text], ['02', content.process2Title, content.process2Text], ['03', content.process3Title, content.process3Text], ['04', content.process4Title, content.process4Text]]
-  const [activeImage, setActiveImage] = useState<number | null>(null)
-
-  const nextImage = () => {
-    if (activeImage !== null) {
-      setActiveImage((activeImage + 1) % gallery.length)
-    }
-  }
-
-  const previousImage = () => {
-    if (activeImage !== null) {
-      setActiveImage((activeImage - 1 + gallery.length) % gallery.length)
-    }
-  }
-
   return (
     <>
-      <PageMeta
-        title={content.seoTitle}
-        description={content.seoDescription}
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          "@id": "https://mediazhub.com/about#webpage",
-          "url": "https://mediazhub.com/about",
-          "name": "About Mediazz Hub",
-          "description": content.seoDescription,
-          "about": { "@id": "https://mediazhub.com/#organization" },
-          "publisher": { "@id": "https://mediazhub.com/#organization" },
-          "inLanguage": "en-IN"
-        }}
-      />
-
-      <main className="overflow-hidden bg-[#0b0b0d] text-white">
-
-        {/* ABOUT HERO */}
-        <section className="relative flex min-h-[85vh] items-end overflow-hidden bg-[#0b0b0d] pt-36">
-          <div className="mz-abstract absolute inset-0" aria-hidden="true">
-            <div className="mz-orb -right-24 top-16 hidden size-[26rem] lg:block" />
-          </div>
-
-          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-20 lg:px-16 lg:pb-28">
-            <Reveal>
-              <p className="mb-8 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e0bd7e]" />
-                {content.heroEyebrow}
-              </p>
-
-              <h1 className="max-w-5xl font-display text-[clamp(2.55rem,12vw,7.5rem)] leading-[0.96] tracking-[-0.045em] text-white">
-                {content.heroLine1}
-                <br />
-                {content.heroLine2}
-              </h1>
-
-              <p className="mt-9 max-w-xl text-sm leading-8 text-white/95 sm:text-base">
-                {content.heroDescription}
-              </p>
-
-              <Link
-                to="/portfolio"
-                className="group mt-9 inline-flex items-center gap-4 bg-[#c5a46d] px-7 py-4 text-xs font-bold uppercase tracking-wider text-[#0b0b0d] transition-all hover:bg-[#e0bd7e]"
-              >
-                {content.heroCta}
-                <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
-            </Reveal>
-          </div>
-
-          <div className="absolute bottom-7 right-8 hidden text-[10px] uppercase tracking-[0.25em] text-white/85 lg:block">
-            Indore · India · Worldwide
-          </div>
-        </section>
-
-        {/* INTRODUCTION */}
-        <section className="bg-[#0b0b0d] py-24 lg:py-36">
-          <div className="mx-auto grid max-w-[1440px] gap-14 px-6 lg:grid-cols-12 lg:gap-20 lg:px-16">
-            <Reveal className="lg:col-span-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                {content.introEyebrow}
-              </p>
-
-              <h2 className="mt-7 font-display text-5xl leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl">
-                {content.introHeading1}
-                <br />
-                <span className="italic text-[#e0bd7e]">{content.introHeading2}</span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.15} className="lg:col-span-6 lg:col-start-7">
-              <p className="text-xl leading-relaxed text-white sm:text-2xl">
-                {content.introLead}
-              </p>
-
-              <p className="mt-7 text-sm leading-8 text-white/85">
-                {content.introText1}
-              </p>
-
-              <p className="mt-5 text-sm leading-8 text-white/85">
-                {content.introText2}
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* NUMBERS */}
-        <section className="border-y border-white/10 bg-[#141416] py-16 lg:py-20">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-12 px-6 md:grid-cols-4 lg:px-16">
-            {stats.map(([number, label], index) => (
-              <Reveal key={label} delay={index * 0.08} className="text-center md:border-r md:border-white/10 last:border-0">
-                <p className="font-display text-5xl tracking-tight text-[#e0bd7e] sm:text-6xl">
-                  {number}
-                </p>
-                <p className="mt-3 text-[9px] font-bold uppercase tracking-[0.22em] text-white/85 sm:text-[10px]">
-                  {label}
-                </p>
-              </Reveal>
+      <PageMeta title="About" description="Mediazz Hub is an Indore-based creative media production house, established 2023, with 500+ projects: AI media worldwide and on-ground shoots across India." />
+      <PageHero eyebrow="About Mediazz Hub · Est. 2023"
+        title={<>Create. Capture.<br /><span className="text-[var(--mz-accent)]">Connect.</span></>}
+        description="Mediazz Hub is an Indore-based creative media production house. We produce AI media for clients worldwide and run professional on-ground shoots across India — one minimal, professional team from concept to final frame." />
+      <main className="px-5 pb-24 sm:px-8 lg:px-14" data-mz-about>
+        <div className="mx-auto max-w-[1440px]">
+          <ul className="grid grid-cols-3 gap-3 sm:gap-4" aria-label="Our shoot photography">
+            {[photos.eventStage, photos.cafeOutdoor, photos.fashionProfile].map((photo) => (
+              <li key={photo.src} className="group relative overflow-hidden rounded-3xl border border-[var(--mz-line)]">
+                <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+                <span className="mz-chip absolute bottom-3 left-3 !bg-[var(--mz-surface)]">{photo.label}</span>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
 
-        {/* SERVICES */}
-        <section className="bg-[#0b0b0d] py-24 lg:py-36">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-16">
-            <Reveal className="mb-16 max-w-3xl">
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                {content.servicesEyebrow}
-              </p>
-
-              <h2 className="mt-6 font-display text-5xl leading-[1.02] tracking-[-0.045em] text-white sm:text-7xl">
-                {content.servicesHeading1}
-                <br />
-                <span className="italic text-[#e0bd7e]">{content.servicesHeading2}</span>
-              </h2>
-
-              <p className="mt-7 max-w-xl text-sm leading-8 text-white/85">
-                {content.servicesDescription}
-              </p>
-            </Reveal>
-
-            <div className="grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(({ icon: Icon, title, description }, index) => (
-                <Reveal
-                  key={title}
-                  delay={index * 0.07}
-                  className="group border-b border-white/20 p-7 transition-colors duration-300 hover:bg-white/[0.045] sm:border-r lg:min-h-[280px] lg:p-9"
-                >
-                  <Icon
-                    size={27}
-                    strokeWidth={1.5}
-                    className="text-[#e0bd7e] transition-transform duration-300 group-hover:scale-110"
-                  />
-
-                  <h3 className="mt-12 font-display text-2xl font-semibold text-white transition-colors group-hover:text-[#e0bd7e]">
-                    {title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-white/85">
-                    {description}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* INDUSTRIES */}
-        <section className="bg-[#141416] py-24 lg:py-36">
-          <div className="mx-auto grid max-w-[1440px] gap-14 px-6 lg:grid-cols-5 lg:gap-20 lg:px-16">
-            <Reveal className="lg:col-span-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                {content.industriesEyebrow}
-              </p>
-
-              <h2 className="mt-6 font-display text-5xl leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl">
-                {content.industriesHeading1}
-                <br />
-                <span className="italic text-[#e0bd7e]">{content.industriesHeading2}</span>
-              </h2>
-
-              <p className="mt-7 text-sm leading-8 text-white/85">
-                {content.industriesDescription}
-              </p>
-
-              <div className="mt-9 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#e0bd7e]">
-                <Building2 size={17} />
-                Multi-industry experience
+          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[var(--mz-line)] bg-[var(--mz-line)] lg:grid-cols-4">
+            {stats.map(([value, label]) => (
+              <div key={label} className="bg-[var(--mz-surface)] px-5 py-6">
+                <dd className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{value}</dd>
+                <dt className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--mz-muted)]">{label}</dt>
               </div>
-            </Reveal>
+            ))}
+          </dl>
 
-            <div className="lg:col-span-3">
-              <div className="grid grid-cols-1 border-t border-white/20 sm:grid-cols-2">
-                {industries.map((industry, index) => (
-                  <Reveal
-                    key={industry}
-                    delay={index * 0.035}
-                    className="flex items-center gap-4 border-b border-white/20 py-5 pr-3"
-                  >
-                    <span className="font-mono text-[10px] text-[#e0bd7e]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <p className="text-sm font-medium text-white/95 transition-colors hover:text-[#e0bd7e]">
-                      {industry}
-                    </p>
-                  </Reveal>
+          <section className="mt-16 grid items-start gap-10 lg:grid-cols-2" aria-labelledby="story-heading">
+            <div>
+              <p className="mz-eyebrow">Our story</p>
+              <h2 id="story-heading" className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">A production house built for how brands grow today.</h2>
+              <p className="mt-5 leading-8 text-[var(--mz-muted)]">
+                We started in Indore in 2023 with a simple belief: good content should bring business, not just
+                look good. Since then we have completed 500+ projects across cafes, restaurants, hotels, salons,
+                fashion, events and growing brands — combining real on-ground production with AI media workflows
+                that keep quality high and turnaround fast.
+              </p>
+              <p className="mt-4 leading-8 text-[var(--mz-muted)]">
+                Whether you need a one-day shoot in your city or a month of AI-powered content delivered remotely,
+                you work with one team that plans, shoots, edits and delivers.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/packages" className="mz-btn">View packages <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <a href={whatsappLink('Hi Mediazz Hub, I would like to discuss my project.')} target="_blank" rel="noreferrer" className="mz-btn-ghost"><MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp</a>
+              </div>
+            </div>
+            <img src={photos.restaurantInterior.src} alt={photos.restaurantInterior.alt} loading="lazy" className="aspect-[4/3] w-full rounded-3xl border border-[var(--mz-line)] object-cover" />
+          </section>
+
+          <section className="mt-16" aria-labelledby="what-heading">
+            <p className="mz-eyebrow">What we do</p>
+            <h2 id="what-heading" className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">Two production worlds, one team.</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {pillars.map((pillar) => (
+                <li key={pillar.title} className="mz-card p-7">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--mz-accent)_14%,transparent)] text-[var(--mz-accent)]">
+                    <pillar.icon size={21} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl font-bold tracking-tight">{pillar.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-[var(--mz-muted)]">{pillar.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-14 grid gap-4 lg:grid-cols-2">
+              <article className="mz-card p-7 sm:p-8">
+                <p className="mz-eyebrow">Our vision</p>
+                <p className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight">To become a recognised creative media production partner for businesses across India.</p>
+                <p className="mt-3 leading-7 text-[var(--mz-muted)]">Helping brands communicate their value through strong visual storytelling and professional media — from concept and planning to shooting and final editing, under one roof.</p>
+              </article>
+              <article className="mz-card p-7 sm:p-8">
+                <p className="mz-eyebrow">Who we help</p>
+                <p className="mt-4 leading-7 text-[var(--mz-muted)]">Small and medium businesses, startups, D2C and e-commerce brands, product manufacturers and established brands that need professional visual content for branding, advertising, marketing and product presentation.</p>
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Industries we create for">
+                  {['Fashion & apparel','Food, restaurants & cafes','Beauty & personal care','Jewellery & accessories','Furniture & home decor','Fitness & lifestyle','Manufacturing & retail','Real estate & hospitality','Healthcare & education','Automotive'].map((industry) => (
+                    <li key={industry} className="mz-chip">{industry}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+            <div className="mt-4 mz-card p-7 sm:p-8">
+              <p className="mz-eyebrow">Core services</p>
+              <ul className="mt-5 grid gap-x-8 gap-y-3 text-sm leading-6 sm:grid-cols-2 lg:grid-cols-4">
+                {['Commercial video production','Product photography','Product videography','Brand shoots','Social media reels','Commercial photography','Creative strategy & pre-production','Editing & post-production'].map((service) => (
+                  <li key={service} className="border-t border-[var(--mz-line)] pt-3 font-semibold">{service}</li>
                 ))}
-              </div>
+              </ul>
+              <p className="mt-5 text-sm leading-7 text-[var(--mz-muted)]">We work as a production partner, not just a camera or editing vendor: every production choice considers your product, audience and marketing objective.</p>
             </div>
-          </div>
-        </section>
-
-        {/* BRAND COLLABORATIONS */}
-        <section className="bg-[#0b0b0d] py-24 lg:py-32">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-16">
-            <Reveal className="text-center">
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                Selected Brand Collaborations
-              </p>
-
-              <h2 className="mt-6 font-display text-5xl tracking-[-0.045em] text-white sm:text-6xl">
-                Brands & <span className="italic text-[#e0bd7e]">businesses.</span>
-              </h2>
-
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/85">
-                We have had the opportunity to work on projects connected with established names, automotive showrooms, events and growing businesses.
-              </p>
-            </Reveal>
-
-            <div className="mt-16 grid grid-cols-2 border-y border-white/20 md:grid-cols-4">
-              {collaborations.map((brand, index) => (
-                <Reveal
-                  key={brand}
-                  delay={index * 0.08}
-                  className="flex min-h-36 items-center justify-center border-b border-white/20 p-6 text-center transition-colors duration-300 hover:bg-white/[0.04] md:border-b-0 md:border-r last:border-0"
-                >
-                  <span className="font-display text-xl font-semibold tracking-wide text-white transition-colors hover:text-[#e0bd7e] sm:text-2xl">
-                    {brand}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
-
-            <p className="mt-7 text-center text-[10px] leading-6 text-white/75">
-              Selected project and production associations. Brand names are used for portfolio identification only.
+            <p className="mt-8 text-sm leading-7 text-[var(--mz-muted)]">
+              Explore <Link to="/services" className="font-semibold text-[var(--mz-accent)] underline underline-offset-4">all services</Link>, see{' '}
+              <Link to="/portfolio" className="font-semibold text-[var(--mz-accent)] underline underline-offset-4">our work</Link>, or send a{' '}
+              <Link to="/contact" className="font-semibold text-[var(--mz-accent)] underline underline-offset-4">short enquiry</Link>.
             </p>
-          </div>
-        </section>
-
-        {/* VISUAL GALLERY */}
-        <section className="bg-[#141416] py-24 lg:py-32">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-16">
-            <Reveal className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                  Behind The Creative
-                </p>
-
-                <h2 className="mt-5 font-display text-5xl tracking-[-0.045em] text-white sm:text-6xl">
-                  The art of <span className="italic text-[#e0bd7e]">making.</span>
-                </h2>
-              </div>
-
-              <p className="max-w-sm text-sm leading-7 text-white/85">
-                Every frame has a thought behind it. Every detail has a purpose.
-              </p>
-            </Reveal>
-
-            <div className="grid gap-7 md:grid-cols-2">
-              {gallery.map((item, index) => (
-                <Reveal key={item.title} delay={index * 0.12}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveImage(index)}
-                    className="group block w-full cursor-pointer text-left"
-                    aria-label={`View ${item.title}`}
-                  >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#29251e]">
-                      <div className="mz-abstract flex h-full w-full items-end p-6" role="img" aria-label={`${item.title} — real studio photo coming soon`}>
-                        <span className="mz-chip relative z-10">Real studio photo coming soon</span>
-                      </div>
-
-                      <span className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#c5a46d] text-[#0b0b0d] opacity-0 transition-all duration-300 group-hover:opacity-100">
-                        <ArrowUpRight size={20} />
-                      </span>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-b border-white/20 pb-5">
-                      <div>
-                        <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#e0bd7e]">
-                          {item.category}
-                        </p>
-                        <h3 className="mt-2 font-display text-2xl text-white">
-                          {item.title}
-                        </h3>
-                      </div>
-
-                      <ArrowUpRight size={19} className="text-[#e0bd7e]" />
-                    </div>
-                  </button>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* OUR PROCESS */}
-        <section className="bg-[#0b0b0d] py-24 lg:py-36">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-16">
-            <Reveal className="mb-16">
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-                {content.processEyebrow}
-              </p>
-
-              <h2 className="mt-6 font-display text-5xl leading-[1.02] tracking-[-0.045em] text-white sm:text-7xl">
-                {content.processHeading1}
-                <br />
-                <span className="italic text-[#e0bd7e]">{content.processHeading2}</span>
-              </h2>
-            </Reveal>
-
-            <div className="grid border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
-              {process.map(([number, title, description], index) => (
-                <Reveal
-                  key={number}
-                  delay={index * 0.1}
-                  className="border-b border-white/20 p-7 transition-colors duration-300 hover:bg-white/[0.045] sm:border-r lg:min-h-[270px] lg:p-8"
-                >
-                  <span className="font-mono text-[11px] text-[#e0bd7e]">
-                    {number}
-                  </span>
-
-                  <h3 className="mt-16 font-display text-3xl font-semibold text-white">
-                    {title}
-                  </h3>
-
-                  <p className="mt-5 text-sm leading-7 text-white/85">
-                    {description}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FINAL CTA */}
-        <section className="border-t border-white/10 bg-[#141416] px-6 py-28 text-center lg:py-40">
-          <Reveal className="mx-auto max-w-4xl">
-            <Sparkles size={25} className="mx-auto text-[#e0bd7e]" />
-
-            <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.35em] text-[#e0bd7e]">
-              {content.closingEyebrow}
-            </p>
-
-            <h2 className="mt-7 font-display text-5xl leading-[1.02] tracking-[-0.05em] text-white sm:text-7xl">
-              {content.closingHeading1}
-              <br />
-              <span className="italic text-[#e0bd7e]">{content.closingHeading2}</span>
-            </h2>
-
-            <p className="mx-auto mt-7 max-w-lg text-sm leading-8 text-white/85">
-              {content.closingDescription}
-            </p>
-
-            <Link
-              to="/contact"
-              className="group mt-10 inline-flex items-center gap-5 bg-[#c5a46d] px-8 py-5 text-xs font-bold uppercase tracking-[0.18em] text-[#0b0b0d] transition-all duration-300 hover:bg-[#e0bd7e]"
-            >
-              {content.closingCta}
-              <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
-          </Reveal>
-        </section>
-
-      </main>
-
-      {/* IMAGE POPUP */}
-      {activeImage !== null && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090807]/95 p-5 backdrop-blur-md"
-          onClick={() => setActiveImage(null)}
-        >
-          <button
-            type="button"
-            aria-label="Close image"
-            onClick={() => setActiveImage(null)}
-            className="absolute right-6 top-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#c5a46d] hover:text-black"
-          >
-            <X size={23} />
-          </button>
-
-          <button
-            type="button"
-            aria-label="Previous image"
-            onClick={(event) => {
-              event.stopPropagation()
-              previousImage()
-            }}
-            className="absolute left-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#c5a46d] hover:text-black sm:left-8"
-          >
-            <ChevronLeft size={24} />
-          </button>
-
-          <div
-            className="max-h-[85vh] max-w-6xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="mz-abstract flex aspect-[4/3] w-[min(88vw,56rem)] items-end rounded-3xl border border-[var(--mz-line)] p-6" role="img" aria-label={`${gallery[activeImage].title} — real studio photo coming soon`}>
-              <span className="mz-chip relative z-10">Real studio photo coming soon</span>
-            </div>
-
-            <p className="mt-5 text-center font-display text-2xl text-white">
-              {gallery[activeImage].title}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            aria-label="Next image"
-            onClick={(event) => {
-              event.stopPropagation()
-              nextImage()
-            }}
-            className="absolute right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#c5a46d] hover:text-black sm:right-8"
-          >
-            <ChevronRight size={24} />
-          </button>
+          </section>
         </div>
-      )}
+      </main>
     </>
   )
 }

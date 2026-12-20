@@ -5,9 +5,10 @@ import { whatsappLink } from '../lib/lead'
 import BookingDetailsForm from '../components/BookingDetailsForm'
 import { bookingLines, emptyBooking, validateBooking } from '../lib/booking'
 import type { BookingDetails } from '../lib/booking'
-import { BOOKING_TOKEN_PERCENT, builderServices, formatINR, packages, PRICES_ARE_SAMPLE, tokenSplit } from '../lib/packages'
+import { BOOKING_TOKEN_PERCENT, builderServices, formatINR, packages, tokenSplit } from '../lib/packages'
 import { payWithRazorpay, razorpayConfigured } from '../lib/razorpay'
-import StudioVisual, { StudioStrip, studioVariantFor } from '../components/StudioVisual'
+import { Camera, Clapperboard, Crown } from 'lucide-react'
+const planIcons = [Camera, Clapperboard, Crown]
 
 const CART_KEY = 'mediazz-package-cart'
 
@@ -77,13 +78,13 @@ export default function PackagesPage() {
     return [
       'Hi Mediazz Hub, I would like to book this shoot:',
       ...items,
-      `Estimated total: ${formatINR(grandTotal)}${PRICES_ARE_SAMPLE ? ' (sample prices from the website)' : ''}`,
+      `Estimated total: ${formatINR(grandTotal)}`,
       `Token to pay now (${BOOKING_TOKEN_PERCENT}%): ${formatINR(tokenInr)}`,
       `Remaining balance (payable later): ${formatINR(balanceInr)}`,
       '',
       ...bookingLines(booking),
       '',
-      'Please share the token payment details. I understand my date will be locked after the token payment, and your team will confirm the date and time on my email and WhatsApp.',
+      'Please share the token payment details. I understand my date will be locked after the token payment, your team will confirm the date and time on my email and WhatsApp, and the shoot may be rescheduled once to a mutually convenient time if needed.',
     ].join('\n')
   }, [lines, grandTotal, tokenInr, balanceInr, booking, selectedPackage])
 
@@ -143,19 +144,18 @@ export default function PackagesPage() {
       />
       <main className="px-5 pb-24 sm:px-8 lg:px-14" data-mz-packages>
         <div className="mx-auto max-w-[1440px]">
-          {PRICES_ARE_SAMPLE && (
-            <p className="mb-8 rounded-2xl border border-[var(--mz-line)] bg-[var(--mz-surface)] px-5 py-4 text-sm font-semibold leading-6 text-[var(--mz-muted)]" role="note">
-              Sample prices are shown so you can see how booking works. Final prices will be updated shortly —
-              please confirm the exact quote on WhatsApp before paying.
-            </p>
-          )}
-
-          <StudioStrip className="mb-10" />
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          
+          <ul className="grid gap-4 md:grid-cols-3">
             {packages.map((plan, planIndex) => (
               <li key={plan.id}>
                 <article className={`mz-card flex h-full flex-col p-7 ${plan.popular ? 'outline outline-2 outline-[var(--mz-accent)]' : ''}`}>
-                  <StudioVisual variant={studioVariantFor(planIndex)} className="relative mx-auto mb-5 aspect-square w-32 sm:w-36" />
+                  <span className="relative -mx-7 -mt-7 mb-6 block overflow-hidden">
+                    <img src={plan.image} alt={plan.imageAlt} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                    <span className="absolute bottom-3 left-3 grid size-10 place-items-center rounded-full bg-[var(--mz-surface)] text-[var(--mz-accent)] shadow">
+                      {(() => { const PlanIcon = planIcons[planIndex] ?? Camera; return <PlanIcon size={18} aria-hidden="true" /> })()}
+                    </span>
+                  </span>
+                  <p className="mz-eyebrow mb-2">{plan.category}</p>
                   <span className="flex items-start justify-between gap-3">
                     <h2 className="font-display text-2xl font-bold tracking-tight">{plan.name}</h2>
                     {plan.popular && <span className="mz-chip shrink-0">Most popular</span>}
@@ -166,7 +166,7 @@ export default function PackagesPage() {
                     <span className="block font-display text-4xl font-bold tracking-tight">{formatINR(plan.startingPrice)}</span>
                     <span className="text-sm text-[var(--mz-muted)]">
                       {plan.unit}
-                      {PRICES_ARE_SAMPLE ? ' · sample price' : ''}
+                      
                     </span>
                     <span className="mt-2 block text-sm font-semibold">
                       Book with {formatINR(tokenSplit(plan.startingPrice).tokenInr)} token ({BOOKING_TOKEN_PERCENT}%)
@@ -218,7 +218,7 @@ export default function PackagesPage() {
                           <strong className="font-display text-xl">{formatINR(service.charge)}</strong>{' '}
                           <span className="text-[var(--mz-muted)]">
                             / {service.unit}
-                            {PRICES_ARE_SAMPLE ? ' · sample' : ''}
+                            
                           </span>
                         </p>
                         <div className="mt-4 flex items-center justify-between border-t border-[var(--mz-line)] pt-4">
@@ -320,7 +320,7 @@ export default function PackagesPage() {
                     </ul>
                     <div className="mt-6 space-y-2.5 border-t border-[var(--mz-line)] pt-5 text-sm" data-mz-token-summary>
                       <p className="flex items-center justify-between">
-                        <span className="text-[var(--mz-muted)]">Estimated total{PRICES_ARE_SAMPLE ? ' (sample prices)' : ''}</span>
+                        <span className="text-[var(--mz-muted)]">Estimated total</span>
                         <strong className="font-display text-xl">{formatINR(grandTotal)}</strong>
                       </p>
                       <p className="flex items-center justify-between">
@@ -333,8 +333,7 @@ export default function PackagesPage() {
                       </p>
                       <p className="rounded-2xl border border-[var(--mz-line)] bg-[var(--mz-bg)] px-4 py-3 leading-6">
                         Pay only the {BOOKING_TOKEN_PERCENT}% token to lock your date. The remaining amount is
-                        payable later, as discussed with our team. Our team will confirm your date and time on
-                        your email and WhatsApp.
+                        payable later, as discussed with our team. Our team will confirm your date and time on your email and WhatsApp. If needed, our team may reschedule the shoot once to a mutually convenient time.
                       </p>
                     </div>
                     <div className="mt-6 border-t border-[var(--mz-line)] pt-5">
@@ -376,7 +375,7 @@ export default function PackagesPage() {
                     )}
                     {paidId && (
                       <p className="mt-4 rounded-2xl border border-[var(--mz-line)] bg-[var(--mz-bg)] px-4 py-3 text-sm font-semibold leading-6" role="status">
-                        Your date is locked. Token paid: {formatINR(tokenInr)}. Remaining balance:{' '}
+                        Your date is locked. Our team will confirm on your email and WhatsApp, and may reschedule once to a mutually convenient time if needed. Token paid: {formatINR(tokenInr)}. Remaining balance:{' '}
                         {formatINR(balanceInr)}, payable later as discussed with our team. Our team will confirm
                         your date and time on your email and WhatsApp shortly. Payment reference: {paidId}.
                       </p>

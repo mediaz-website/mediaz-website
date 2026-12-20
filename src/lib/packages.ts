@@ -1,25 +1,12 @@
 /**
- * PACKAGES & CHARGES — EDIT THIS FILE ONLY to update prices.
- *
- * Sanjay approved keeping these packages/prices for now (2026-12-20)
- * and removing the "sample" labels; changes come later. To update
- * prices, edit this file only — the Packages page, custom builder,
- * cart total and WhatsApp booking all read from here.
- *
- * While `PRICES_ARE_SAMPLE` is true, the website labels every price as a
- * sample price. It is false per Sanjay's instruction above.
+ * PACKAGES & CHARGES — edit this file to update prices.
+ * Three packages, revised 2026-12-20 per Sanjay: fewer packages,
+ * lower rates, clear categories. Keep supabase/functions/_shared/
+ * catalog.ts in sync (server recomputes the token from there).
  */
 export const PRICES_ARE_SAMPLE = false
-
-/**
- * Booking token: visitors pay only this percent of the total on the
- * website to lock their date; the remaining balance is payable later
- * as discussed with the team. Change this ONE value (and its mirror
- * in supabase/functions/_shared/catalog.ts) to switch 20 / 25 / etc.
- */
 export const BOOKING_TOKEN_PERCENT = 25
 
-/** Split a total into token-to-pay-now and remaining balance (INR). */
 export function tokenSplit(totalInr: number): { tokenInr: number; balanceInr: number } {
   const tokenInr = Math.round((totalInr * BOOKING_TOKEN_PERCENT) / 100)
   return { tokenInr, balanceInr: Math.max(0, totalInr - tokenInr) }
@@ -28,10 +15,12 @@ export function tokenSplit(totalInr: number): { tokenInr: number; balanceInr: nu
 export type PackagePlan = {
   id: string
   name: string
+  category: string
   tagline: string
-  /** Starting price in INR. SAMPLE until Sanjay confirms real charges. */
   startingPrice: number
   unit: string
+  image: string
+  imageAlt: string
   includes: string[]
   popular?: boolean
 }
@@ -39,36 +28,37 @@ export type PackagePlan = {
 export const packages: PackagePlan[] = [
   {
     id: 'starter-content',
-    name: 'Starter Content',
-    tagline: 'For cafes, salons and small brands starting with reels.',
-    startingPrice: 14999,
-    unit: 'per shoot day',
-    includes: ['Half-day on-ground shoot', '8–10 edited reels', '20 edited photos', 'Basic colour grade', 'Delivery in 5–7 days'],
+    name: 'Starter',
+    category: 'For cafes, salons & small brands',
+    tagline: 'Start posting professional content without a big budget.',
+    startingPrice: 9999,
+    unit: 'per shoot',
+    image: '/images/burger.webp',
+    imageAlt: 'Burger and fries photographed from above during a cafe food shoot',
+    includes: ['Half-day on-ground shoot', '6–8 edited reels', '15 edited photos', 'Basic colour grade', 'Delivery in 4–5 days'],
   },
   {
     id: 'brand-growth',
-    name: 'Brand Growth',
-    tagline: 'A full content day for growing brands and properties.',
-    startingPrice: 29999,
+    name: 'Growth',
+    category: 'For growing brands & properties',
+    tagline: 'A full content day that covers your month of posting.',
+    startingPrice: 19999,
     unit: 'per shoot day',
-    includes: ['Full-day on-ground shoot', '15–20 edited reels', '50 edited photos', '1 brand film (60–90 sec)', 'Delivery in 7–10 days'],
+    image: '/images/restaurant-interior.webp',
+    imageAlt: 'Wide interior of a restaurant photographed during a brand shoot',
+    includes: ['Full-day on-ground shoot', '12–15 edited reels', '40 edited photos', '1 brand film (60 sec)', 'Delivery in 6–8 days'],
     popular: true,
   },
   {
     id: 'premium-campaign',
-    name: 'Premium Campaign',
-    tagline: 'Campaign-level production for launches and ad films.',
-    startingPrice: 74999,
+    name: 'Premium',
+    category: 'For launches & ad campaigns',
+    tagline: 'Campaign-level production with concept, crew and film.',
+    startingPrice: 39999,
     unit: 'per production',
-    includes: ['Creative concept and script', 'Full crew and production planning', 'Ad film + cutdowns', 'Campaign photography', 'Priority delivery'],
-  },
-  {
-    id: 'ai-media-monthly',
-    name: 'AI Media Monthly',
-    tagline: 'AI video, images and voiceover, delivered remotely.',
-    startingPrice: 19999,
-    unit: 'per month',
-    includes: ['12 AI videos / reels', '20 AI campaign images', 'AI voiceover included', 'Monthly content calendar', 'Worldwide remote delivery'],
+    image: '/images/event-stage.webp',
+    imageAlt: 'Large event stage with lights photographed at night',
+    includes: ['Creative concept and script', 'Full crew and production planning', 'Ad film + social cutdowns', 'Campaign photography', 'Priority delivery'],
   },
 ]
 
@@ -76,23 +66,22 @@ export type BuilderService = {
   id: string
   name: string
   detail: string
-  /** Charge in INR per unit. SAMPLE until Sanjay confirms real charges. */
   charge: number
   unit: string
   maxQty: number
 }
 
 export const builderServices: BuilderService[] = [
-  { id: 'shoot-half-day', name: 'On-ground Shoot — Half Day', detail: 'Camera crew at your location, up to 4 hours', charge: 9999, unit: 'half day', maxQty: 6 },
-  { id: 'shoot-full-day', name: 'On-ground Shoot — Full Day', detail: 'Camera crew at your location, up to 8 hours', charge: 17999, unit: 'day', maxQty: 6 },
-  { id: 'reels-pack', name: 'Edited Reels Pack', detail: 'Shot, edited and captioned vertical reels', charge: 4999, unit: 'pack of 5 reels', maxQty: 10 },
-  { id: 'photo-pack', name: 'Edited Photos Pack', detail: 'Colour-corrected, retouched photographs', charge: 3999, unit: 'pack of 25 photos', maxQty: 10 },
-  { id: 'brand-film', name: 'Brand Film', detail: '60–90 second brand film with edit and grade', charge: 24999, unit: 'film', maxQty: 3 },
-  { id: 'podcast-episode', name: 'Podcast Episode', detail: 'Multi-camera podcast shoot and edit', charge: 12999, unit: 'episode', maxQty: 8 },
-  { id: 'ai-video', name: 'AI Video', detail: 'AI-generated promotional video or ad', charge: 5999, unit: 'video', maxQty: 20 },
-  { id: 'ai-images', name: 'AI Campaign Images', detail: 'AI product and campaign visuals', charge: 2999, unit: 'pack of 10 images', maxQty: 10 },
-  { id: 'ai-voiceover', name: 'AI Voiceover', detail: 'Voiceover in Hindi, English or regional language', charge: 1499, unit: 'script', maxQty: 20 },
-  { id: 'social-month', name: 'Social Media Management', detail: 'Content planning and publishing support', charge: 14999, unit: 'month', maxQty: 12 },
+  { id: 'shoot-half-day', name: 'On-ground Shoot — Half Day', detail: 'Camera crew at your location, up to 4 hours', charge: 7999, unit: 'half day', maxQty: 6 },
+  { id: 'shoot-full-day', name: 'On-ground Shoot — Full Day', detail: 'Camera crew at your location, up to 8 hours', charge: 14999, unit: 'day', maxQty: 6 },
+  { id: 'reels-pack', name: 'Edited Reels Pack', detail: 'Shot, edited and captioned vertical reels', charge: 3999, unit: 'pack of 5 reels', maxQty: 10 },
+  { id: 'photo-pack', name: 'Edited Photos Pack', detail: 'Colour-corrected, retouched photographs', charge: 2999, unit: 'pack of 25 photos', maxQty: 10 },
+  { id: 'brand-film', name: 'Brand Film', detail: '60–90 second brand film with edit and grade', charge: 19999, unit: 'film', maxQty: 3 },
+  { id: 'podcast-episode', name: 'Podcast Episode', detail: 'Multi-camera podcast shoot and edit', charge: 9999, unit: 'episode', maxQty: 8 },
+  { id: 'ai-video', name: 'AI Video', detail: 'AI-generated promotional video or ad', charge: 4999, unit: 'video', maxQty: 20 },
+  { id: 'ai-images', name: 'AI Campaign Images', detail: 'AI product and campaign visuals', charge: 2499, unit: 'pack of 10 images', maxQty: 10 },
+  { id: 'ai-voiceover', name: 'AI Voiceover', detail: 'Voiceover in Hindi, English or regional language', charge: 999, unit: 'script', maxQty: 20 },
+  { id: 'social-month', name: 'Social Media Management', detail: 'Content planning and publishing support', charge: 11999, unit: 'month', maxQty: 12 },
 ]
 
 export function formatINR(amount: number): string {

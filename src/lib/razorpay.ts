@@ -59,11 +59,8 @@ export type BookingPayload = {
   whatsapp: string
   email: string
   address: string
-  shootLocation: string
-  purpose: string
   preferredDate: string
   preferredTime: string
-  notes: string
 }
 
 export async function payWithRazorpay(options: {

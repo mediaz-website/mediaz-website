@@ -53,8 +53,6 @@ Deno.serve(async (req: Request) => {
   const noteFields: [string, string, number][] = [
     ['customer_email', 'email', 100],
     ['address', 'address', 200],
-    ['shoot_location', 'shootLocation', 100],
-    ['purpose', 'purpose', 100],
     ['preferred_date', 'preferredDate', 20],
     ['preferred_time', 'preferredTime', 20],
   ]

@@ -2,6 +2,7 @@ import { ArrowUpRight, Camera, Images, MessageCircle, Package, Sparkles } from '
 import type { LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { whatsappLink } from '../lib/lead'
+import { photos } from '../lib/photos'
 
 type Intent = {
   title: string
@@ -9,13 +10,15 @@ type Intent = {
   icon: LucideIcon
   to?: string
   href?: string
+  image?: string
+  imageAlt?: string
 }
 
 const intents: Intent[] = [
-  { title: 'Book a Shoot', text: 'On-ground production across India', icon: Camera, to: '/book-a-shoot' },
+  { title: 'Book a Shoot', text: 'On-ground production across India', icon: Camera, to: '/book-a-shoot', image: photos.cafeOutdoor.src, imageAlt: photos.cafeOutdoor.alt },
   { title: 'AI Media Services', text: 'AI video, voice, images and automation', icon: Sparkles, to: '/services/ai-media-production' },
-  { title: 'See Our Work', text: 'Portfolio, organised by category', icon: Images, to: '/portfolio' },
-  { title: 'View Packages', text: 'Plans, charges and a custom builder', icon: Package, to: '/packages' },
+  { title: 'See Our Work', text: 'Portfolio, organised by category', icon: Images, to: '/portfolio', image: photos.eventStage.src, imageAlt: photos.eventStage.alt },
+  { title: 'View Packages', text: 'Plans, charges and a custom builder', icon: Package, to: '/packages', image: photos.foodPizza.src, imageAlt: photos.foodPizza.alt },
   { title: 'Chat on WhatsApp', text: 'Direct chat — the fastest reply', icon: MessageCircle, href: whatsappLink() },
 ]
 
@@ -27,6 +30,7 @@ export default function IntentCards() {
         {intents.map((item, index) => {
           const card = (
             <>
+              {item.image && <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" className="-mx-4 -mt-4 mb-4 aspect-[16/9] w-[calc(100%+2rem)] max-w-none object-cover sm:-mx-5 sm:-mt-5 sm:w-[calc(100%+2.5rem)]" />}
               <span className="flex items-start justify-between gap-2">
                 <span className="grid size-11 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--mz-accent)_14%,transparent)] text-[var(--mz-accent)]">
                   <item.icon size={20} aria-hidden="true" />
@@ -37,7 +41,7 @@ export default function IntentCards() {
               <span className="mt-1.5 block text-[13px] leading-5 text-[var(--mz-muted)]">{item.text}</span>
             </>
           )
-          const className = `mz-card group block h-full p-4 text-left sm:p-5 ${index === intents.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`
+          const className = `mz-card group block h-full overflow-hidden p-4 text-left sm:p-5 ${index === intents.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`
           return (
             <li key={item.title}>
               {item.href ? (

@@ -70,11 +70,8 @@ async function recordBooking(body: Record<string, unknown>, orderId: string, pay
           balance !== null ? `Balance payable later: INR ${balance}` : '',
           phone ? `Phone/WhatsApp: ${phone.slice(0, 20)}` : '',
           b('address', 300) ? `Address: ${b('address', 300)}` : '',
-          b('shootLocation', 150) ? `Shoot location: ${b('shootLocation', 150)}` : '',
-          b('purpose', 200) ? `Purpose: ${b('purpose', 200)}` : '',
           b('preferredDate', 20) ? `Preferred date: ${b('preferredDate', 20)}` : '',
           b('preferredTime', 20) ? `Preferred time: ${b('preferredTime', 20)}` : '',
-          b('notes', 500) ? `Notes: ${b('notes', 500)}` : '',
           `Order ID: ${orderId}`,
           `Payment ID: ${paymentId}`,
         ]
