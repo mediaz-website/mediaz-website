@@ -1,16 +1,15 @@
 /**
  * PACKAGES & CHARGES — EDIT THIS FILE ONLY to update prices.
  *
- * TODO (Sanjay): Replace every SAMPLE price below with your real package
- * names, inclusions and charges. Nothing else needs to change — the
- * Packages page, custom builder, cart total and WhatsApp booking all
- * read from this file.
+ * Sanjay approved keeping these packages/prices for now (2026-12-20)
+ * and removing the "sample" labels; changes come later. To update
+ * prices, edit this file only — the Packages page, custom builder,
+ * cart total and WhatsApp booking all read from here.
  *
  * While `PRICES_ARE_SAMPLE` is true, the website labels every price as a
- * sample price so visitors are not misled. Set it to false only when
- * the real charges below are final.
+ * sample price. It is false per Sanjay's instruction above.
  */
-export const PRICES_ARE_SAMPLE = true
+export const PRICES_ARE_SAMPLE = false
 
 /**
  * Booking token: visitors pay only this percent of the total on the

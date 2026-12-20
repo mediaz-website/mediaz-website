@@ -7,6 +7,7 @@ import { PageHero, PageMeta, SectionHeading } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
 import { useSiteContent } from '../hooks/useSiteContent'
 import { supabase } from '../lib/supabase'
+import StudioVisual, { studioVariantFor } from '../components/StudioVisual'
 
 type PortfolioProject = {
   id: string
@@ -244,7 +245,8 @@ export default function PortfolioPage() {
                     {project.image ? (
                       <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     ) : (
-                      <div className="mz-abstract flex h-full w-full items-end p-6" role="img" aria-label={`${project.title} — real project photo coming soon`}>
+                      <div className="mz-abstract relative flex h-full w-full items-end p-6" role="img" aria-label={`${project.title} — animated studio illustration, real project photo coming soon`}>
+                        <StudioVisual variant={studioVariantFor(index + 2)} className="absolute inset-0 m-auto aspect-square h-[86%]" />
                         <span className="mz-chip relative z-10">Real photo coming soon</span>
                       </div>
                     )}
@@ -300,7 +302,7 @@ export default function PortfolioPage() {
                       }
                     }} aria-label={'View ' + project.title} className="block w-full text-left">
                       <div className="relative aspect-[1.15] overflow-hidden bg-[#141416]">
-                        {project.image ? <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="mz-abstract flex h-full w-full items-end p-6" role="img" aria-label={`${project.title} — real project photo coming soon`}><span className="mz-chip relative z-10">Real photo coming soon</span></div>}
+                        {project.image ? <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="mz-abstract relative flex h-full w-full items-end p-6" role="img" aria-label={`${project.title} — animated studio illustration, real project photo coming soon`}><StudioVisual variant={studioVariantFor(index)} className="absolute inset-0 m-auto aspect-square h-[86%]" /><span className="mz-chip relative z-10">Real photo coming soon</span></div>}
                         <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-500 group-hover:bg-black/25"><div className="flex size-16 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100"><ArrowUpRight size={23} /></div></div>
                         <span className="absolute left-5 top-5 border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">{project.isDemo ? 'Format Preview' : 'Published Project'}</span>
                       </div>
@@ -390,7 +392,8 @@ export default function PortfolioPage() {
               {selectedProject.image ? (
                 <img src={selectedProject.image} alt={selectedProject.title} className="max-h-[76vh] w-full object-contain" />
               ) : (
-                <div className="mz-abstract flex aspect-[16/10] w-full items-end rounded-3xl border border-[var(--mz-line)] p-6" role="img" aria-label={`${selectedProject.title} — real project photo coming soon`}>
+                <div className="mz-abstract relative flex aspect-[16/10] w-full items-end rounded-3xl border border-[var(--mz-line)] p-6" role="img" aria-label={`${selectedProject.title} — animated studio illustration, real project photo coming soon`}>
+                  <StudioVisual variant="camera" className="absolute inset-0 m-auto aspect-square h-[88%]" />
                   <span className="mz-chip relative z-10">Real photo coming soon</span>
                 </div>
               )}

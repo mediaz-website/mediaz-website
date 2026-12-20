@@ -7,6 +7,7 @@ import { bookingLines, emptyBooking, validateBooking } from '../lib/booking'
 import type { BookingDetails } from '../lib/booking'
 import { BOOKING_TOKEN_PERCENT, builderServices, formatINR, packages, PRICES_ARE_SAMPLE, tokenSplit } from '../lib/packages'
 import { payWithRazorpay, razorpayConfigured } from '../lib/razorpay'
+import StudioVisual, { StudioStrip, studioVariantFor } from '../components/StudioVisual'
 
 const CART_KEY = 'mediazz-package-cart'
 
@@ -149,10 +150,12 @@ export default function PackagesPage() {
             </p>
           )}
 
+          <StudioStrip className="mb-10" />
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {packages.map((plan) => (
+            {packages.map((plan, planIndex) => (
               <li key={plan.id}>
                 <article className={`mz-card flex h-full flex-col p-7 ${plan.popular ? 'outline outline-2 outline-[var(--mz-accent)]' : ''}`}>
+                  <StudioVisual variant={studioVariantFor(planIndex)} className="relative mx-auto mb-5 aspect-square w-32 sm:w-36" />
                   <span className="flex items-start justify-between gap-3">
                     <h2 className="font-display text-2xl font-bold tracking-tight">{plan.name}</h2>
                     {plan.popular && <span className="mz-chip shrink-0">Most popular</span>}

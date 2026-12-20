@@ -9,6 +9,7 @@ import { bookingLines, emptyBooking, validateBooking } from '../lib/booking'
 import type { BookingDetails } from '../lib/booking'
 import { whatsappLink } from '../lib/lead'
 import { BOOKING_TOKEN_PERCENT } from '../lib/packages'
+import { StudioStrip } from '../components/StudioVisual'
 
 const shootTypes = [
   'Commercial / Ad Film',
@@ -118,6 +119,9 @@ export default function BookShootPage() {
             </p>
           </div>
         </form>
+        <div className="mx-auto mt-16 max-w-[1440px]">
+          <StudioStrip />
+        </div>
       </main>
       <ServicesSlideshow />
     </>

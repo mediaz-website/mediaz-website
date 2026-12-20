@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Camera, Play, Sparkles, Clapperboard } from 'lucide-react'
 import IntentCards from './IntentCards'
+import { StudioStrip } from './StudioVisual'
 
 const stats = [
   ['500+', 'Projects completed'],
@@ -82,6 +83,7 @@ export default function Hero() {
           </p>
         </motion.div>
         <IntentCards />
+        <StudioStrip className="mt-10 sm:mt-12" />
         <dl className="mt-10 grid sm:mt-14 grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[var(--mz-line)] bg-[var(--mz-line)] lg:grid-cols-4">
           {stats.map(([value, label]) => (
             <div key={label} className="bg-[color-mix(in_srgb,var(--mz-surface)_88%,transparent)] px-4 py-5 backdrop-blur sm:px-6 sm:py-6">

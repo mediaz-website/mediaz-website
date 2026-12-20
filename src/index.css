@@ -334,3 +334,34 @@ button,a,select { cursor: pointer; }
   background: linear-gradient(180deg, transparent, rgba(241,236,223,.55) 12%, rgba(241,236,223,.55) 88%, transparent);
 }
 @media (max-width: 1023px) { :root[data-theme='ivory'] .mz-3d-scene { opacity: .45; } }
+
+/* ---------- Animated studio illustrations (StudioVisual.tsx) ----------
+   Code-generated SVG scenes: camera/lens/softbox/clapper/lighting/film.
+   Decorative illustrations only — never photos or client work. */
+.mz-sv { position: relative; pointer-events: none; }
+.mz-sv svg { display: block; overflow: visible; }
+@keyframes mz-sv-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes mz-sv-aperture { 0%,100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(28deg) scale(.86); } }
+@keyframes mz-sv-spin-slow { to { transform: rotate(360deg); } }
+@keyframes mz-sv-blink { 0%,55%,100% { opacity: 1; } 70%,85% { opacity: .15; } }
+@keyframes mz-sv-glow { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes mz-sv-rays { 0%,100% { opacity: .35; } 50% { opacity: .95; } }
+@keyframes mz-sv-clap { 0%,72%,100% { transform: rotate(0deg); } 80% { transform: rotate(-14deg); } 88% { transform: rotate(2deg); } }
+@keyframes mz-sv-sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes mz-sv-filmroll { from { transform: translateX(0); } to { transform: translateX(-48px); } }
+.mz-sv-float { animation: mz-sv-float 5.5s ease-in-out infinite; }
+.mz-sv-aperture { animation: mz-sv-aperture 7s ease-in-out infinite; }
+.mz-sv-spin-slow { animation: mz-sv-spin-slow 40s linear infinite; }
+.mz-sv-blink { animation: mz-sv-blink 2.6s ease-in-out infinite; }
+.mz-sv-glow { animation: mz-sv-glow 3.2s ease-in-out infinite; }
+.mz-sv-rays { animation: mz-sv-rays 3.2s ease-in-out infinite; }
+.mz-sv-clap { animation: mz-sv-clap 4.5s ease-in-out infinite; }
+.mz-sv-sway { animation: mz-sv-sway 6s ease-in-out infinite; }
+.mz-sv-filmroll { animation: mz-sv-filmroll 3.5s linear infinite; }
+.mz-sv-paused .mz-sv-float, .mz-sv-paused .mz-sv-aperture, .mz-sv-paused .mz-sv-spin-slow,
+.mz-sv-paused .mz-sv-blink, .mz-sv-paused .mz-sv-glow, .mz-sv-paused .mz-sv-rays,
+.mz-sv-paused .mz-sv-clap, .mz-sv-paused .mz-sv-sway, .mz-sv-paused .mz-sv-filmroll { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .mz-sv-float, .mz-sv-aperture, .mz-sv-spin-slow, .mz-sv-blink, .mz-sv-glow,
+  .mz-sv-rays, .mz-sv-clap, .mz-sv-sway, .mz-sv-filmroll { animation: none; }
+}

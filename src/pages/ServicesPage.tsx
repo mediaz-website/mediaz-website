@@ -7,6 +7,7 @@ import { useEffect } from 'react'
 import { PageMeta } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
 import { serviceWhatsappLink } from '../lib/lead'
+import StudioVisual, { studioVariantFor } from '../components/StudioVisual'
 
 const aiServices = [
   { slug: 'ai-video-production', title: 'AI Video Production', text: 'Promotional films, product videos, AI ads, reels, explainers and virtual influencer content.', icon: Clapperboard, tag: 'Video & motion' },
@@ -33,6 +34,7 @@ function CapabilityCard({ item, index, }: { item: typeof aiServices[number] | ty
   return (
     <Reveal delay={(index % 4) * 0.05} className="h-full">
       <article id={`service-${item.slug}`} className="group flex h-full scroll-mt-32 flex-col border border-white/10 bg-[#201e1a] p-6 transition duration-500 hover:-translate-y-1 hover:border-[#c5a46d]/65 hover:bg-[#28241e] sm:p-7">
+        <StudioVisual variant={studioVariantFor(index)} className="relative mx-auto mb-6 aspect-square w-28 sm:w-32" />
         <div className="flex items-start justify-between gap-4">
           <span className="flex size-12 items-center justify-center border border-[#c5a46d]/35 bg-[#c5a46d]/10 text-[#e0bd7e]"><Icon size={21} strokeWidth={1.5} /></span>
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/35">{String(index + 1).padStart(2, '0')}</span>
