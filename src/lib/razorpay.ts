@@ -1,24 +1,25 @@
 /**
- * Razorpay checkout scaffold.
+ * Razorpay checkout (UPI QR, cards, netbanking).
  *
- * How it goes live (no secrets in this repo, ever):
- * 1. Sanjay creates a Razorpay account and shares the Key ID (public)
- *    for the site env var VITE_RAZORPAY_KEY_ID. The Key Secret is given
- *    only through a secure entry and stored ONLY in the backend
- *    (Supabase Edge Function secrets) — never in chat or frontend code.
- * 2. A Supabase Edge Function named `create-razorpay-order` must:
- *    - receive { amount (paise), currency: 'INR', receipt, notes }
- *    - create the order with Razorpay using the secret, server-side
- *    - return { order_id, amount, currency }
- *    A second function (or the same flow) must verify the payment
- *    signature server-side before a booking is marked paid.
- * 3. Until VITE_RAZORPAY_KEY_ID is set, the UI falls back to WhatsApp
- *    booking and says online payment is coming soon. No fake success.
+ * Flow: browser sends item ids → Supabase Edge Function
+ * `create-razorpay-order` recomputes the amount server-side and creates
+ * the order → Razorpay checkout opens → on success the browser calls
+ * `verify-razorpay-payment`, which checks the signature server-side.
+ * The booking is shown as paid ONLY after server verification.
+ *
+ * No secrets here, ever: only the public Key ID (VITE_RAZORPAY_KEY_ID).
+ * The Key Secret lives only in Supabase Edge Function secrets.
+ * Until the Key ID is set, the UI falls back to WhatsApp booking.
  */
+
+type RazorpayInstance = {
+  open: () => void
+  on: (event: string, handler: (response: unknown) => void) => void
+}
 
 declare global {
   interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void }
+    Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance
   }
 }
 
@@ -26,7 +27,7 @@ const KEY_ID = (import.meta.env.VITE_RAZORPAY_KEY_ID as string | undefined)?.tri
 const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim()
 const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim()
 
-export const razorpayConfigured = Boolean(KEY_ID)
+export const razorpayConfigured = Boolean(KEY_ID && SUPABASE_URL)
 
 function loadCheckoutScript(): Promise<boolean> {
   if (window.Razorpay) return Promise.resolve(true)
@@ -39,22 +40,35 @@ function loadCheckoutScript(): Promise<boolean> {
   })
 }
 
+function functionHeaders(): Record<string, string> {
+  return {
+    'Content-Type': 'application/json',
+    ...(SUPABASE_ANON_KEY
+      ? { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+      : {}),
+  }
+}
+
 export type PayResult =
   | { status: 'not-configured' }
   | { status: 'error'; message: string }
   | { status: 'opened' }
 
-/**
- * Opens Razorpay checkout (UPI QR, cards, netbanking) for a booking.
- * Amount is in INR; the order is created by the backend function so
- * the amount cannot be tampered with in the browser.
- */
 export async function payWithRazorpay(options: {
+  /** Cart items (service id + qty). Amount is recomputed on the server. */
+  items?: { id: string; qty: number }[]
+  /** Or a ready package id from src/lib/packages.ts. */
+  packageId?: string
   amountInr: number
+  itemsSummary: string
   description: string
   customerName?: string
   customerContact?: string
-  onSuccess: (paymentId: string) => void
+  customerEmail?: string
+  /** Called only after the server verifies the payment signature. */
+  onVerified: (paymentId: string) => void
+  /** Cancelled, failed, or verification could not confirm the payment. */
+  onFailure: (message: string) => void
 }): Promise<PayResult> {
   if (!KEY_ID) return { status: 'not-configured' }
   if (!SUPABASE_URL) {
@@ -63,40 +77,95 @@ export async function payWithRazorpay(options: {
   try {
     const orderResponse = await fetch(`${SUPABASE_URL}/functions/v1/create-razorpay-order`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(SUPABASE_ANON_KEY ? { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } : {}),
-      },
+      headers: functionHeaders(),
       body: JSON.stringify({
-        amount: Math.round(options.amountInr * 100),
-        currency: 'INR',
-        receipt: `mz-${Date.now()}`,
-        notes: { description: options.description },
+        items: options.items ?? [],
+        package_id: options.packageId ?? '',
+        customer_name: options.customerName ?? '',
+        customer_phone: options.customerContact ?? '',
       }),
     })
-    if (!orderResponse.ok) {
-      return { status: 'error', message: 'Could not start the payment. Please book on WhatsApp instead.' }
+    const order = (await orderResponse.json().catch(() => ({}))) as {
+      order_id?: string
+      amount?: number
+      currency?: string
+      key_id?: string
+      error?: string
     }
-    const order = (await orderResponse.json()) as { order_id?: string; amount?: number; currency?: string }
-    if (!order.order_id) {
-      return { status: 'error', message: 'Could not start the payment. Please book on WhatsApp instead.' }
+    if (!orderResponse.ok || !order.order_id) {
+      return {
+        status: 'error',
+        message: order.error ?? 'Could not start the payment. Please book on WhatsApp instead.',
+      }
     }
     const loaded = await loadCheckoutScript()
     if (!loaded || !window.Razorpay) {
       return { status: 'error', message: 'Payment window could not load. Please book on WhatsApp instead.' }
     }
+
+    let settled = false
     const checkout = new window.Razorpay({
-      key: KEY_ID,
+      key: order.key_id ?? KEY_ID,
       amount: order.amount ?? Math.round(options.amountInr * 100),
       currency: order.currency ?? 'INR',
       name: 'Mediazz Hub',
       description: options.description,
       order_id: order.order_id,
-      prefill: { name: options.customerName ?? '', contact: options.customerContact ?? '' },
-      theme: { color: '#8a5a1d' },
-      handler: (response: { razorpay_payment_id?: string }) => {
-        if (response.razorpay_payment_id) options.onSuccess(response.razorpay_payment_id)
+      prefill: {
+        name: options.customerName ?? '',
+        contact: options.customerContact ?? '',
+        email: options.customerEmail ?? '',
       },
+      theme: { color: '#8a5a1d' },
+      modal: {
+        ondismiss: () => {
+          if (!settled) {
+            settled = true
+            options.onFailure('Payment was cancelled. You can try again, or book on WhatsApp.')
+          }
+        },
+      },
+      handler: async (response: {
+        razorpay_order_id?: string
+        razorpay_payment_id?: string
+        razorpay_signature?: string
+      }) => {
+        settled = true
+        try {
+          const verifyResponse = await fetch(`${SUPABASE_URL}/functions/v1/verify-razorpay-payment`, {
+            method: 'POST',
+            headers: functionHeaders(),
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id ?? order.order_id,
+              razorpay_payment_id: response.razorpay_payment_id ?? '',
+              razorpay_signature: response.razorpay_signature ?? '',
+              customer_name: options.customerName ?? '',
+              customer_phone: options.customerContact ?? '',
+              customer_email: options.customerEmail ?? '',
+              items_summary: options.itemsSummary,
+              amount_inr: options.amountInr,
+            }),
+          })
+          const result = (await verifyResponse.json().catch(() => ({}))) as { verified?: boolean }
+          if (verifyResponse.ok && result.verified && response.razorpay_payment_id) {
+            options.onVerified(response.razorpay_payment_id)
+          } else {
+            options.onFailure(
+              'We could not verify this payment automatically. Please share your payment reference on WhatsApp and we will confirm your booking.',
+            )
+          }
+        } catch {
+          options.onFailure(
+            'We could not verify this payment automatically. Please share your payment reference on WhatsApp and we will confirm your booking.',
+          )
+        }
+      },
+    })
+    checkout.on('payment.failed', () => {
+      if (!settled) {
+        settled = true
+        options.onFailure('The payment failed. No booking was made — please try again, or book on WhatsApp.')
+      }
     })
     checkout.open()
     return { status: 'opened' }

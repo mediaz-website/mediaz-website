@@ -26,6 +26,10 @@ export default function PackagesPage() {
   const [cart, setCart] = useState<Cart>({})
   const [payMessage, setPayMessage] = useState('')
   const [paidId, setPaidId] = useState('')
+  const [paying, setPaying] = useState(false)
+  const [customerName, setCustomerName] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('')
+  const [customerEmail, setCustomerEmail] = useState('')
 
   useEffect(() => setCart(loadCart()), [])
   useEffect(() => {
@@ -69,14 +73,30 @@ export default function PackagesPage() {
 
   async function handlePay() {
     setPayMessage('')
+    setPaidId('')
+    setPaying(true)
     const result = await payWithRazorpay({
+      items: lines.map((line) => ({ id: line.service.id, qty: line.qty })),
       amountInr: grandTotal,
+      itemsSummary: lines.map((line) => `${line.service.name} x${line.qty}`).join(', '),
       description: 'Mediazz Hub custom package booking',
-      onSuccess: (paymentId) => setPaidId(paymentId),
+      customerName: customerName.trim(),
+      customerContact: customerPhone.trim(),
+      customerEmail: customerEmail.trim(),
+      onVerified: (paymentId) => {
+        setPaying(false)
+        setPaidId(paymentId)
+      },
+      onFailure: (message) => {
+        setPaying(false)
+        setPayMessage(message)
+      },
     })
     if (result.status === 'not-configured') {
+      setPaying(false)
       setPayMessage('Online payment is coming soon. Please book on WhatsApp — we will confirm everything there.')
     } else if (result.status === 'error') {
+      setPaying(false)
       setPayMessage(result.message)
     }
   }
@@ -249,6 +269,40 @@ export default function PackagesPage() {
                       </span>
                       <strong className="font-display text-3xl font-bold tracking-tight">{formatINR(grandTotal)}</strong>
                     </p>
+                    <div className="mt-6 space-y-3 border-t border-[var(--mz-line)] pt-5">
+                      <label className="block text-sm font-semibold">
+                        Your name
+                        <input
+                          className="mz-input mt-1.5"
+                          value={customerName}
+                          onChange={(event) => setCustomerName(event.target.value)}
+                          placeholder="Full name"
+                          autoComplete="name"
+                        />
+                      </label>
+                      <label className="block text-sm font-semibold">
+                        WhatsApp number
+                        <input
+                          className="mz-input mt-1.5"
+                          value={customerPhone}
+                          onChange={(event) => setCustomerPhone(event.target.value)}
+                          placeholder="+91 ..."
+                          inputMode="tel"
+                          autoComplete="tel"
+                        />
+                      </label>
+                      <label className="block text-sm font-semibold">
+                        Email <span className="font-normal text-[var(--mz-muted)]">(for booking confirmation)</span>
+                        <input
+                          className="mz-input mt-1.5"
+                          value={customerEmail}
+                          onChange={(event) => setCustomerEmail(event.target.value)}
+                          placeholder="you@example.com"
+                          inputMode="email"
+                          autoComplete="email"
+                        />
+                      </label>
+                    </div>
                     <a
                       href={whatsappLink(bookingMessage)}
                       target="_blank"
@@ -257,8 +311,14 @@ export default function PackagesPage() {
                     >
                       <MessageCircle size={16} aria-hidden="true" /> Book this shoot on WhatsApp
                     </a>
-                    <button type="button" onClick={handlePay} className="mz-btn-ghost mt-3 w-full justify-center">
-                      <CreditCard size={16} aria-hidden="true" /> Pay &amp; book online
+                    <button
+                      type="button"
+                      onClick={handlePay}
+                      disabled={paying || Boolean(paidId)}
+                      className="mz-btn-ghost mt-3 w-full justify-center disabled:opacity-60"
+                    >
+                      <CreditCard size={16} aria-hidden="true" />{' '}
+                      {paidId ? 'Payment confirmed' : paying ? 'Opening secure payment…' : 'Pay & book online'}
                     </button>
                     <p className="mt-3 text-center text-xs leading-5 text-[var(--mz-muted)]">
                       {razorpayConfigured
@@ -272,7 +332,7 @@ export default function PackagesPage() {
                     )}
                     {paidId && (
                       <p className="mt-4 rounded-2xl border border-[var(--mz-line)] bg-[var(--mz-bg)] px-4 py-3 text-sm font-semibold leading-6" role="status">
-                        Payment received. Reference: {paidId}. Please also confirm your shoot details on WhatsApp.
+                        Payment confirmed. Reference: {paidId}. We will confirm your shoot details on WhatsApp.
                       </p>
                     )}
                   </>
