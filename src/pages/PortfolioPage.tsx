@@ -1,430 +1,234 @@
-
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, Image as ImageIcon, Mic2, Sparkles, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { PageHero, PageMeta, SectionHeading } from '../components/PageFrame'
+import { Link } from 'react-router-dom'
+import { PageHero, PageMeta } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
-import { useSiteContent } from '../hooks/useSiteContent'
-import { supabase } from '../lib/supabase'
 import { photos } from '../lib/photos'
+import { whatsappLink } from '../lib/lead'
 
-type PortfolioProject = {
-  id: string
-  slug?: string
-  title: string
-  category: string
-  type: string
-  image: string
-  isDemo: boolean
-  videoUrl?: string
-}
+// On-ground portfolio: real Mediazz Hub shoot photographs, matched to the
+// correct category. Category labels only — no client or person names.
+const CATEGORIES = [
+  'All Shoot Work',
+  'Events & Live Coverage',
+  'Food & Lifestyle',
+  'Commercial & Advertising',
+  'Product Photography',
+] as const
 
-const demoProjects: PortfolioProject[] = [
-  { id: 'work-event', title: 'Event Stage Coverage', category: 'Events & Live Coverage', type: 'Events', image: photos.eventStage.src, isDemo: true },
-  { id: 'work-food-1', title: 'Cafe Food Photography', category: 'Food & Lifestyle', type: 'Food & Cafe', image: photos.foodPizza.src, isDemo: true },
-  { id: 'work-food-2', title: 'Menu Flat-lay Shoot', category: 'Food & Lifestyle', type: 'Food & Cafe', image: photos.foodFlatlay.src, isDemo: true },
-  { id: 'work-food-3', title: 'Burger & Cafe Styling', category: 'Food & Lifestyle', type: 'Food & Cafe', image: photos.burger.src, isDemo: true },
-  { id: 'work-cafe-1', title: 'Cafe Outdoor Shoot', category: 'Brand Campaigns', type: 'Cafe & Interiors', image: photos.cafeOutdoor.src, isDemo: true },
-  { id: 'work-cafe-2', title: 'Cafe Interior Shoot', category: 'Brand Campaigns', type: 'Cafe & Interiors', image: photos.cafeInterior.src, isDemo: true },
-  { id: 'work-stay', title: 'Stay Property Shoot', category: 'Commercial & Advertising', type: 'Hospitality & Stays', image: photos.stayLiving.src, isDemo: true },
-  { id: 'work-restaurant', title: 'Restaurant Interior Shoot', category: 'Commercial & Advertising', type: 'Restaurant & Interiors', image: photos.restaurantInterior.src, isDemo: true },
-  { id: 'work-fashion-1', title: 'Fashion Model Shoot', category: 'Brand Campaigns', type: 'Fashion', image: photos.fashionRed.src, isDemo: true },
-  { id: 'work-fashion-2', title: 'Fashion Detail Shoot', category: 'Product Photography', type: 'Fashion', image: photos.fashionProfile.src, isDemo: true },
-  { id: 'work-experiential', title: 'Experiential Setup Coverage', category: 'Events & Live Coverage', type: 'Experiential', image: photos.experiential.src, isDemo: true },
-  { id: 'work-branding', title: 'Restaurant Branding Shoot', category: 'Brand Campaigns', type: 'Branding', image: photos.neonSign.src, isDemo: true },
-  { id: 'ai-demo-1', title: 'Anaya Sharma · AI Influencer', category: 'AI & Automation', type: 'AI-generated influencer videos · Showcase link to be added', image: photos.gingerTea.src, isDemo: true, videoUrl: '' },
-  { id: 'ai-demo-2', title: 'AI Video & Creative Production', category: 'AI & Automation', type: 'AI video, image and voiceover production · Showcase link to be added', image: photos.pizzaDark.src, isDemo: true, videoUrl: '' },
+type Category = (typeof CATEGORIES)[number]
+
+const groundWork: { id: string; title: string; category: Exclude<Category, 'All Shoot Work'>; image: string; alt: string }[] = [
+  { id: 'event-stage', title: 'Event Stage Coverage', category: 'Events & Live Coverage', image: photos.eventStage.src, alt: photos.eventStage.alt },
+  { id: 'experiential', title: 'Experiential Setup Coverage', category: 'Events & Live Coverage', image: photos.experiential.src, alt: photos.experiential.alt },
+  { id: 'food-pizza', title: 'Cafe Food Photography', category: 'Food & Lifestyle', image: photos.foodPizza.src, alt: photos.foodPizza.alt },
+  { id: 'food-flatlay', title: 'Menu Flat-lay Shoot', category: 'Food & Lifestyle', image: photos.foodFlatlay.src, alt: photos.foodFlatlay.alt },
+  { id: 'burger', title: 'Burger & Cafe Styling', category: 'Food & Lifestyle', image: photos.burger.src, alt: photos.burger.alt },
+  { id: 'pizza-dark', title: 'Food Photography', category: 'Food & Lifestyle', image: photos.pizzaDark.src, alt: photos.pizzaDark.alt },
+  { id: 'cafe-outdoor', title: 'Cafe Outdoor Shoot', category: 'Commercial & Advertising', image: photos.cafeOutdoor.src, alt: photos.cafeOutdoor.alt },
+  { id: 'cafe-interior', title: 'Cafe Interior Shoot', category: 'Commercial & Advertising', image: photos.cafeInterior.src, alt: photos.cafeInterior.alt },
+  { id: 'stay-living', title: 'Stay Property Shoot', category: 'Commercial & Advertising', image: photos.stayLiving.src, alt: photos.stayLiving.alt },
+  { id: 'restaurant-interior', title: 'Restaurant Interior Shoot', category: 'Commercial & Advertising', image: photos.restaurantInterior.src, alt: photos.restaurantInterior.alt },
+  { id: 'fashion-red', title: 'Fashion Shoot', category: 'Commercial & Advertising', image: photos.fashionRed.src, alt: photos.fashionRed.alt },
+  { id: 'neon-sign', title: 'Restaurant Branding Shoot', category: 'Commercial & Advertising', image: photos.neonSign.src, alt: photos.neonSign.alt },
+  { id: 'ginger-tea', title: 'Beverage Product Photography', category: 'Product Photography', image: photos.gingerTea.src, alt: photos.gingerTea.alt },
+  { id: 'fashion-profile', title: 'Jewellery Detail Photography', category: 'Product Photography', image: photos.fashionProfile.src, alt: photos.fashionProfile.alt },
+]
+
+const aiServices = [
+  { icon: Sparkles, title: 'AI Video', text: 'AI promotional films, product videos, ads and reels.' },
+  { icon: ImageIcon, title: 'AI Images', text: 'Campaign visuals, product concepts and creative assets.' },
+  { icon: Mic2, title: 'AI Voiceover', text: 'Natural voiceovers and narration for campaigns.' },
 ]
 
 export default function PortfolioPage() {
-  const pageContent = useSiteContent('portfolio', 'main', {
-    heroEyebrow: 'Our visual world', heroLine1: 'Stories made', heroLine2: 'to be remembered.',
-    heroDescription: 'Explore our on-ground productions, AI-generated videos, digital creatives and automation projects — bringing real-world craft and AI-powered creativity together.',
-    sectionEyebrow: 'Selected visual directions', sectionLine1: 'Different stories.', sectionLine2: 'One creative vision.',
-    sectionDescription: 'Browse real-world shoots, AI media showcases and production workflow projects. We will keep adding video showcase links as each project is published.',
-    closingEyebrow: 'Have a story to tell?', closingLine1: 'Have a story that needs', closingLine2: 'a visual world?', closingCta: 'Bring us the brief',
-  })
-  
-  const navigate = useNavigate()
-  const [activeAiCategory, setActiveAiCategory] = useState('All AI work')
-  const [activeGroundCategory, setActiveGroundCategory] = useState('All shoot work')
+  const [activeCategory, setActiveCategory] = useState<Category>('All Shoot Work')
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-  const [publishedProjects, setPublishedProjects] = useState<PortfolioProject[]>([])
-  const [loadingProjects, setLoadingProjects] = useState(true)
 
-  useEffect(() => {
-    let active = true
-
-    async function loadPublishedProjects() {
-      try {
-        const { data, error } = await supabase
-          .from('projects')
-          .select('id, title, slug, category, client_name, cover_image_url')
-          .eq('is_published', true)
-          .order('sort_order', { ascending: true })
-
-        if (error) throw error
-
-        if (active && data) {
-          const formattedProjects: PortfolioProject[] = data.map((project) => ({
-            id: project.id,
-            slug: project.slug,
-            title: project.title,
-            category: project.category || 'Other Projects',
-            type: project.client_name
-              ? `${project.client_name} · ${project.category || 'Project'}`
-              : project.category || 'Media Production',
-            image: project.cover_image_url || '',
-            isDemo: false,
-          }))
-
-          setPublishedProjects(formattedProjects)
-        }
-      } catch (error) {
-        console.error('Unable to load published portfolio projects:', error)
-      } finally {
-        if (active) setLoadingProjects(false)
-      }
-    }
-
-    loadPublishedProjects()
-
-    return () => {
-      active = false
-    }
-  }, [])
-
-  const allProjects = [...publishedProjects, ...demoProjects]
-
-  const isAiProject = (project: PortfolioProject) =>
-    project.category === 'AI & Automation' || /ai|automation/i.test(project.category)
-
-  const aiProjects = allProjects.filter(isAiProject)
-  const groundProjects = allProjects.filter((project) => !isAiProject(project))
-  const aiCategories = [
-    'All AI work',
-    ...Array.from(new Set(aiProjects.map((project) => project.category))),
-  ]
-  const groundCategories = [
-    'All shoot work',
-    ...Array.from(new Set(groundProjects.map((project) => project.category))),
-  ]
-  const aiVisibleProjects = activeAiCategory === 'All AI work'
-    ? aiProjects
-    : aiProjects.filter((project) => project.category === activeAiCategory)
-  const groundVisibleProjects = activeGroundCategory === 'All shoot work'
-    ? groundProjects
-    : groundProjects.filter((project) => project.category === activeGroundCategory)
-  const visibleProjects = [...aiVisibleProjects, ...groundVisibleProjects]
-  const demoVisibleProjects = visibleProjects.filter((project) => project.isDemo)
-
-  const selectedProject =
-    selectedIndex !== null ? demoVisibleProjects[selectedIndex] : null
-
-  const showPrevious = () => {
-    if (selectedIndex !== null && demoVisibleProjects.length > 0) {
-      setSelectedIndex(
-        (selectedIndex - 1 + demoVisibleProjects.length) % demoVisibleProjects.length
-      )
-    }
-  }
-
-  const showNext = () => {
-    if (selectedIndex !== null && demoVisibleProjects.length > 0) {
-      setSelectedIndex((selectedIndex + 1) % demoVisibleProjects.length)
-    }
-  }
+  const visible = activeCategory === 'All Shoot Work'
+    ? groundWork
+    : groundWork.filter((item) => item.category === activeCategory)
+  const selected = selectedIndex !== null ? visible[selectedIndex] : null
 
   useEffect(() => {
     if (selectedIndex === null) return
-
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSelectedIndex(null)
-      if (event.key === 'ArrowLeft') showPrevious()
-      if (event.key === 'ArrowRight') showNext()
+      if (event.key === 'ArrowLeft') setSelectedIndex((i) => (i === null ? i : (i - 1 + visible.length) % visible.length))
+      if (event.key === 'ArrowRight') setSelectedIndex((i) => (i === null ? i : (i + 1) % visible.length))
     }
-
-    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
-
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [selectedIndex, demoVisibleProjects.length])
+  }, [selectedIndex, visible.length])
 
   return (
     <>
       <PageMeta
-        title="Portfolio"
-        description="Explore Mediazz Hub's portfolio of on-ground media production, AI videos, digital creatives and media automation projects."
+        title="Our Work"
+        description="Mediazz Hub work, side by side: on-ground production portfolio across India and AI production services — AI video, AI images and AI voiceover."
         schema={{
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          "@id": "https://mediazhub.com/portfolio#webpage",
-          "url": "https://mediazhub.com/portfolio",
-          "name": "Mediazz Hub Portfolio",
-          "description": "A showcase of on-ground media production, AI videos, digital creatives and media automation projects.",
-          "about": { "@id": "https://mediazhub.com/#organization" },
-          "publisher": { "@id": "https://mediazhub.com/#organization" },
-          "inLanguage": "en-IN"
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          '@id': 'https://mediazhub.com/portfolio#webpage',
+          url: 'https://mediazhub.com/portfolio',
+          name: 'Mediazz Hub Work',
+          description: 'On-ground production portfolio and AI production services from Mediazz Hub, Indore.',
+          about: { '@id': 'https://mediazhub.com/#organization' },
+          publisher: { '@id': 'https://mediazhub.com/#organization' },
+          inLanguage: 'en-IN',
         }}
       />
 
       <PageHero
-        eyebrow={pageContent.heroEyebrow}
-        title={
-          <>
-            {pageContent.heroLine1}
-            <br />
-            <span className="text-white/35">{pageContent.heroLine2}</span>
-          </>
-        }
-        description={pageContent.heroDescription}
-        
+        eyebrow="Our work"
+        title={<>Two production worlds.<br /><span className="text-[var(--mz-muted)]">One creative partner.</span></>}
+        description="On-ground shoots produced by our crew across India, and AI production delivered worldwide — both, clearly, on one page."
       />
 
-      <main className="bg-[#0b0b0d]">
-        <section className="mx-auto max-w-[1440px] px-6 py-24 lg:px-12 lg:py-36">
-          <SectionHeading
-            eyebrow={pageContent.sectionEyebrow}
-            title={
-              <>
-                {pageContent.sectionLine1}
-                <br />
-                <span className="text-white/35">{pageContent.sectionLine2}</span>
-              </>
-            }
-            detail={pageContent.sectionDescription}
-          />
+      <main>
+        <section className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-8 lg:px-14">
+          <div className="grid items-start gap-8 lg:grid-cols-2">
+            {/* ---------- On-ground Production (full real portfolio) ---------- */}
+            <section id="on-ground-portfolio" className="scroll-mt-28 rounded-3xl border border-[var(--mz-line)] bg-[var(--mz-surface)] p-5 sm:p-7">
+              <p className="mz-eyebrow flex items-center gap-2"><Camera size={14} aria-hidden="true" /> Pan India</p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">On-Ground Production</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--mz-muted)]">
+                Real shoots by our crew — events, food, commercial campaigns and product photography, organised by category.
+              </p>
 
-          <div className="mb-10 mt-12 grid gap-5 md:grid-cols-2">
-            <div id="ai-production-portfolio" className="scroll-mt-28 border border-[#c5a46d]/35 bg-[#141416] p-6 sm:p-8">
-              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#d5b77e]">01 / Worldwide</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-white">AI Production</h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/60">AI-created videos, images, voiceovers and digital media, supported by smart workflows and automation for brands worldwide.</p>
-            </div>
-            <div id="on-ground-portfolio" className="scroll-mt-28 border border-white/15 bg-[#191714] p-6 sm:p-8">
-              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#d5b77e]">02 / Pan India</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-white">On-ground Production</h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/60">Real-world shoots, photography, commercials, reels, podcasts and films produced by our crew across India.</p>
-            </div>
-          </div>
-
-          {loadingProjects && (
-            <p className="mb-8 text-center text-xs tracking-widest text-white/40 uppercase">
-              Loading published projects...
-            </p>
-          )}
-
-          <div className="grid items-start gap-12 lg:grid-cols-2">
-            <section className="border border-[#c5a46d]/25 bg-[#141416]/50 p-4 sm:p-6">
-              <h3 className="mb-4 font-display text-2xl font-bold text-white">AI Production Work</h3>
-              <div className="mb-6 flex flex-wrap gap-2 border-b border-white/10 pb-5">
-                {aiCategories.map((category) => (
-                  <button key={category} type="button" onClick={() => { setActiveAiCategory(category); setSelectedIndex(null) }} className={`rounded-full border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors ${activeAiCategory === category ? 'border-[#c5a46d] bg-[#c5a46d] text-[#0b0b0d]' : 'border-white/20 text-white/55 hover:border-[#c5a46d] hover:text-white'}`}>{category}</button>
+              <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter on-ground work by category">
+                {CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={activeCategory === category}
+                    onClick={() => { setActiveCategory(category); setSelectedIndex(null) }}
+                    className={`min-h-11 rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${activeCategory === category
+                      ? 'border-[var(--mz-accent)] bg-[var(--mz-accent)] text-[var(--mz-on-accent)]'
+                      : 'border-[var(--mz-line)] text-[var(--mz-muted)] hover:border-[var(--mz-accent)] hover:text-[var(--mz-text)]'}`}
+                  >
+                    {category}
+                  </button>
                 ))}
               </div>
-              <motion.div layout className="grid gap-10 sm:grid-cols-2">
-                {aiVisibleProjects.map((project, index) => (
-                  <motion.article layout key={project.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.03 }} className="group">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (project.isDemo) {
-                      const demoIndex = demoVisibleProjects.findIndex(
-                        (item) => item.id === project.id
-                      )
-                      setSelectedIndex(demoIndex)
-                    } else if (project.slug) {
-                      navigate(`/portfolio/${project.slug}`)
-                    }
-                  }}
-                  aria-label={`View ${project.title}`}
-                  className="block w-full text-left"
-                >
-                  <div className="relative aspect-[1.15] overflow-hidden bg-[#141416]">
-                    {project.image ? (
-                      <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                    ) : (
-                      <div className="mz-abstract h-full w-full" aria-hidden="true" />
-                    )}
 
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-500 group-hover:bg-black/25">
-                      <div className="flex size-16 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
-                        <ArrowUpRight size={23} />
-                      </div>
-                    </div>
-
-                    <span className="absolute left-5 top-5 border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">
-                      {project.category === 'AI & Automation' ? 'AI Showcase · Link Pending' : project.isDemo ? project.type : 'Published Project'}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 flex items-start justify-between border-t border-white/15 pt-4">
-                    <div>
-                      <h3 className="font-display text-xl font-semibold text-white">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 text-[10px] tracking-[0.2em] text-white/45 uppercase">
-                        {project.type}
-                      </p>
-                    </div>
-
-                    <ArrowUpRight
-                      size={17}
-                      className="text-[#e0bd7e] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
-                  </div>
-                </button>
-              </motion.article>
-            ))}
-              </motion.div>
-              {aiVisibleProjects.length === 0 && <p className="py-10 text-sm text-white/50">No AI projects in this category yet.</p>}
-            </section>
-            <section className="border border-white/15 bg-[#191714]/50 p-4 sm:p-6">
-              <h3 className="mb-4 font-display text-2xl font-bold text-white">On-ground Production Work</h3>
-              <div className="mb-6 flex flex-wrap gap-2 border-b border-white/10 pb-5">
-                {groundCategories.map((category) => (
-                  <button key={category} type="button" onClick={() => { setActiveGroundCategory(category); setSelectedIndex(null) }} className={`rounded-full border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors ${activeGroundCategory === category ? 'border-[#c5a46d] bg-[#c5a46d] text-[#0b0b0d]' : 'border-white/20 text-white/55 hover:border-[#c5a46d] hover:text-white'}`}>{category}</button>
-                ))}
-              </div>
-              <motion.div layout className="grid gap-10 sm:grid-cols-2">
-                {groundVisibleProjects.map((project, index) => (
-                  <motion.article layout key={project.id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.03 }} className="group">
-                    <button type="button" onClick={() => {
-                      if (project.isDemo) {
-                        const demoIndex = demoVisibleProjects.findIndex((item) => item.id === project.id)
-                        setSelectedIndex(demoIndex)
-                      } else if (project.slug) {
-                        navigate('/portfolio/' + project.slug)
-                      }
-                    }} aria-label={'View ' + project.title} className="block w-full text-left">
-                      <div className="relative aspect-[1.15] overflow-hidden bg-[#141416]">
-                        {project.image ? <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /> : <div className="mz-abstract h-full w-full" aria-hidden="true" />}
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-500 group-hover:bg-black/25"><div className="flex size-16 items-center justify-center rounded-full border border-white/70 bg-black/30 text-white opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100"><ArrowUpRight size={23} /></div></div>
-                        <span className="absolute left-5 top-5 border border-white/30 bg-black/40 px-3 py-1.5 text-[9px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">{project.type}</span>
-                      </div>
-                      <div className="mt-4 flex items-start justify-between border-t border-white/15 pt-4"><div><h3 className="font-display text-xl font-semibold text-white">{project.title}</h3><p className="mt-1 text-[10px] tracking-[0.2em] text-white/45 uppercase">{project.type}</p></div><ArrowUpRight size={17} className="text-[#e0bd7e]" /></div>
+              <motion.div layout className="mt-7 grid gap-6 sm:grid-cols-2">
+                {visible.map((item, index) => (
+                  <motion.article layout key={item.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: index * 0.03 }} className="group">
+                    <button type="button" onClick={() => setSelectedIndex(index)} aria-label={`View ${item.title}`} className="block w-full text-left">
+                      <span className="relative block aspect-[1.15] overflow-hidden rounded-2xl bg-[var(--mz-surface-2)]">
+                        <img src={item.image} alt={item.alt} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                        <span className="absolute left-4 top-4 rounded-full bg-black/45 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+                          {item.category}
+                        </span>
+                      </span>
+                      <span className="mt-3 flex items-start justify-between gap-3">
+                        <span>
+                          <span className="block font-display text-lg font-semibold leading-snug">{item.title}</span>
+                          <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--mz-muted)]">{item.category}</span>
+                        </span>
+                        <ArrowUpRight size={17} className="mt-1 shrink-0 text-[var(--mz-accent-2)]" aria-hidden="true" />
+                      </span>
                     </button>
                   </motion.article>
                 ))}
               </motion.div>
-              {groundVisibleProjects.length === 0 && <p className="py-10 text-sm text-white/50">No on-ground projects in this category yet.</p>}
+              {visible.length === 0 && <p className="py-10 text-sm text-[var(--mz-muted)]">No work in this category yet.</p>}
+            </section>
+
+            {/* ---------- AI Production (blank until AI work is added) ---------- */}
+            <section id="ai-production-portfolio" className="scroll-mt-28 rounded-3xl border border-[var(--mz-line)] bg-[var(--mz-surface)] p-5 sm:p-7 lg:sticky lg:top-24">
+              <p className="mz-eyebrow flex items-center gap-2"><Sparkles size={14} aria-hidden="true" /> Worldwide</p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">AI Production</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--mz-muted)]">
+                AI-created media for brands worldwide, from concept to final delivery.
+              </p>
+
+              <div className="mt-7 rounded-2xl border border-dashed border-[var(--mz-line)] bg-[var(--mz-surface-2)] px-6 py-14 text-center">
+                <Sparkles size={28} className="mx-auto text-[var(--mz-accent-2)]" aria-hidden="true" />
+                <h3 className="mt-4 font-display text-2xl font-bold">AI production portfolio coming soon</h3>
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[var(--mz-muted)]">
+                  We are preparing our AI showcase. Until then, tell us what you want to create and we will share relevant samples on WhatsApp.
+                </p>
+                <a href={whatsappLink('Hi Mediazz Hub, I want to enquire about AI production.')} target="_blank" rel="noreferrer" className="mz-btn mt-6">
+                  Ask on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="mt-7 grid gap-3">
+                {aiServices.map((service) => (
+                  <div key={service.title} className="flex gap-4 rounded-2xl border border-[var(--mz-line)] p-4">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--mz-surface-2)] text-[var(--mz-accent-2)]">
+                      <service.icon size={19} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-base font-semibold">{service.title}</span>
+                      <span className="mt-0.5 block text-sm text-[var(--mz-muted)]">{service.text}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <Link to="/contact" className="mz-btn-ghost mt-7">
+                Send an AI enquiry <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </section>
           </div>
-
-          <AnimatePresence>
-            {visibleProjects.length === 0 && !loadingProjects && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="py-20 text-center text-sm text-white/55"
-              >
-                No projects in this category yet.
-              </motion.p>
-            )}
-          </AnimatePresence>
         </section>
 
-        <section className="border-t border-white/15 bg-[#0b0b0b] py-24 text-center lg:py-32">
+        <section className="border-t border-[var(--mz-line)] py-20 text-center">
           <Reveal>
-            <p className="mb-5 text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d] uppercase">
-              {pageContent.closingEyebrow}
-            </p>
-
-            <h2 className="mx-auto max-w-4xl font-display text-4xl leading-[1.05] tracking-[-0.04em] text-white sm:text-6xl">
-              {pageContent.closingLine1}
-              <br />
-              <span className="italic text-[#e0bd7e]">{pageContent.closingLine2}</span>
+            <p className="mz-eyebrow">Have a story to tell?</p>
+            <h2 className="mx-auto mt-4 max-w-3xl px-5 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              Have a story that needs a visual world?
             </h2>
-
-            <Link
-              to="/contact"
-              className="mt-9 inline-flex items-center gap-3 bg-[#c5a46d] px-7 py-5 text-[10px] font-bold tracking-[0.2em] text-[#0b0b0d] uppercase transition-colors hover:bg-[#e0bd7e]"
-            >
-              {pageContent.closingCta}
-              <ArrowUpRight size={16} />
+            <Link to="/contact" className="mz-btn mt-8">
+              Bring us the brief <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </Reveal>
         </section>
       </main>
 
       <AnimatePresence>
-        {selectedProject && (
+        {selected && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setSelectedIndex(null)}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-md sm:p-8"
+            role="dialog" aria-modal="true" aria-label={selected.title}
           >
-            <button
-              type="button"
-              onClick={() => setSelectedIndex(null)}
-              aria-label="Close image viewer"
-              className="absolute right-5 top-5 z-10 flex size-11 items-center justify-center border border-white/30 bg-black/40 text-white transition hover:border-[#c5a46d] hover:text-[#e0bd7e]"
-            >
+            <button type="button" onClick={() => setSelectedIndex(null)} aria-label="Close image viewer"
+              className="absolute right-5 top-5 z-10 grid size-11 place-items-center rounded-full border border-white/30 bg-black/40 text-white">
               <X size={22} />
             </button>
-
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation()
-                showPrevious()
-              }}
-              aria-label="Previous image"
-              className="absolute left-3 z-10 flex size-11 items-center justify-center border border-white/30 bg-black/50 text-white transition hover:border-[#c5a46d] hover:text-[#e0bd7e] sm:left-8"
-            >
+            <button type="button" aria-label="Previous image"
+              onClick={(e) => { e.stopPropagation(); setSelectedIndex((i) => (i === null ? i : (i - 1 + visible.length) % visible.length)) }}
+              className="absolute left-3 z-10 grid size-11 place-items-center rounded-full border border-white/30 bg-black/50 text-white sm:left-8">
               <ArrowLeft size={21} />
             </button>
-
-            <motion.div
-              key={selectedProject.id}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              onClick={(event) => event.stopPropagation()}
+            <motion.figure
+              key={selected.id}
+              initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
+              onClick={(e) => e.stopPropagation()}
               className="flex max-h-[90vh] w-full max-w-5xl flex-col items-center"
             >
-              {selectedProject.image ? (
-                <img src={selectedProject.image} alt={selectedProject.title} className="max-h-[76vh] w-full object-contain" />
-              ) : (
-                <div className="mz-abstract aspect-[16/10] w-full rounded-3xl" aria-hidden="true" />
-              )}
-
-              <div className="mt-5 flex w-full items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-xl text-white sm:text-2xl">
-                    {selectedProject.title}
-                  </h3>
-                  <p className="mt-1 text-[10px] tracking-[0.18em] text-white/50 uppercase">
-                    {selectedProject.type}
-                  </p>
-                  {selectedProject.videoUrl ? (
-                    <a href={selectedProject.videoUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e0bd7e] hover:text-white">Watch project <ArrowUpRight size={14} /></a>
-                  ) : selectedProject.category === 'AI & Automation' ? (
-                    <p className="mt-3 text-xs text-white/45">Video showcase link will be added.</p>
-                  ) : null}
-                </div>
-
-                <span className="shrink-0 text-xs text-white/50">
-                  {selectedIndex! + 1} / {demoVisibleProjects.length}
+              <img src={selected.image} alt={selected.alt} className="max-h-[76vh] w-full rounded-2xl object-contain" />
+              <figcaption className="mt-5 flex w-full items-center justify-between gap-4 text-white">
+                <span>
+                  <span className="block font-display text-xl sm:text-2xl">{selected.title}</span>
+                  <span className="mt-1 block text-[10px] uppercase tracking-[0.18em] text-white/60">{selected.category}</span>
                 </span>
-              </div>
-            </motion.div>
-
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation()
-                showNext()
-              }}
-              aria-label="Next image"
-              className="absolute right-3 z-10 flex size-11 items-center justify-center border border-white/30 bg-black/50 text-white transition hover:border-[#c5a46d] hover:text-[#e0bd7e] sm:right-8"
-            >
+                <span className="shrink-0 text-xs text-white/60">{selectedIndex! + 1} / {visible.length}</span>
+              </figcaption>
+            </motion.figure>
+            <button type="button" aria-label="Next image"
+              onClick={(e) => { e.stopPropagation(); setSelectedIndex((i) => (i === null ? i : (i + 1) % visible.length)) }}
+              className="absolute right-3 z-10 grid size-11 place-items-center rounded-full border border-white/30 bg-black/50 text-white sm:right-8">
               <ArrowRight size={21} />
             </button>
           </motion.div>

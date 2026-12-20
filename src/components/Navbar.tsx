@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, MessageCircle, Palette, X } from 'lucide-react'
+import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react'
 import { whatsappLink } from '../lib/lead'
-import { THEMES, useTheme } from '../lib/theme'
+import { useTheme } from '../lib/theme'
 
 const links = [
   { to: '/portfolio', label: 'Work' },
@@ -15,46 +15,39 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [toast, setToast] = useState('')
   const location = useLocation()
-  const { themeName, nextThemeName, cycleTheme } = useTheme()
+  const { theme, setTheme } = useTheme()
 
   useEffect(() => setOpen(false), [location.pathname])
-  useEffect(() => {
-    if (!toast) return
-    const timer = window.setTimeout(() => setToast(''), 2600)
-    return () => window.clearTimeout(timer)
-  }, [toast])
 
-  function handleLogoClick() {
-    const next = cycleTheme()
-    const nextName = THEMES.find((item) => item.id === next)?.name ?? next
-    setToast(`${nextName} theme is on — click the logo again to switch`)
-  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--mz-line)] bg-[color-mix(in_srgb,var(--mz-bg)_82%,transparent)] backdrop-blur-xl transition-colors duration-500">
-      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-14">
-        <div className="flex items-center gap-3">
-          <button type="button" onClick={handleLogoClick}
-            title={`Change theme — current: ${themeName}, next: ${nextThemeName}`}
-            aria-label={`Mediazz Hub logo. Click to change the theme. Current theme: ${themeName}. Next: ${nextThemeName}.`}
-            className="group flex items-center gap-3 rounded-full pr-2 text-left">
-            <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[var(--mz-line)] bg-[var(--mz-surface)] transition-transform duration-500 group-hover:rotate-[20deg] group-active:scale-95">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8 lg:px-14">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link to="/" aria-label="Mediazz Hub — go to home page"
+            className="group flex items-center gap-2 rounded-full pr-1 sm:gap-3 sm:pr-2 text-left">
+            <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[var(--mz-line)] bg-[var(--mz-surface)] transition-transform duration-500 group-hover:scale-105 group-active:scale-95">
               <img src="/mediazz-logo.png" alt="" className="size-9 object-contain" />
-              <span className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-[var(--mz-accent)] text-[var(--mz-on-accent)]">
-                <Palette size={10} aria-hidden="true" />
-              </span>
             </span>
             <span className="leading-none">
               <span className="block font-display text-lg font-bold tracking-tight">Mediazz Hub</span>
               <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.24em] text-[var(--mz-muted)] sm:block">
-                Logo click = {nextThemeName} theme
+                Create · Capture · Connect
               </span>
             </span>
-          </button>
-          <span className="mz-chip hidden lg:inline-flex" aria-live="polite">
-            <span className="size-1.5 rounded-full bg-[var(--mz-accent-2)]" />{themeName}
+          </Link>
+          <span className="inline-flex items-center rounded-full border border-[var(--mz-line)] bg-[var(--mz-surface)] p-1" role="group" aria-label="Colour theme">
+            <button type="button" onClick={() => setTheme('ivory')} aria-pressed={theme === 'ivory'}
+              aria-label="Light theme (Ivory)" title="Light theme"
+              className={`grid size-7 place-items-center sm:size-8 rounded-full transition-colors ${theme === 'ivory' ? 'bg-[var(--mz-accent)] text-[var(--mz-on-accent)]' : 'text-[var(--mz-muted)] hover:text-[var(--mz-text)]'}`}>
+              <Sun size={16} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => setTheme('midnight')} aria-pressed={theme === 'midnight'}
+              aria-label="Dark theme" title="Dark theme"
+              className={`grid size-7 place-items-center sm:size-8 rounded-full transition-colors ${theme === 'midnight' ? 'bg-[var(--mz-accent)] text-[var(--mz-on-accent)]' : 'text-[var(--mz-muted)] hover:text-[var(--mz-text)]'}`}>
+              <Moon size={16} aria-hidden="true" />
+            </button>
           </span>
         </div>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
@@ -89,17 +82,8 @@ export default function Navbar() {
               <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mz-btn mt-3 w-full justify-center">
                 <MessageCircle size={17} aria-hidden="true" /> Chat on WhatsApp
               </a>
-              <p className="px-3 pb-2 pt-3 text-xs text-[var(--mz-muted)]">Theme: <strong>{themeName}</strong> — click the logo above to change it.</p>
             </div>
           </motion.nav>
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {toast && (
-          <motion.p key={toast} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} role="status"
-            className="absolute left-1/2 top-[5.25rem] w-max max-w-[92vw] -translate-x-1/2 rounded-full border border-[var(--mz-line)] bg-[var(--mz-surface)] px-4 py-2 text-center text-xs font-semibold shadow-xl">
-            {toast}
-          </motion.p>
         )}
       </AnimatePresence>
     </header>

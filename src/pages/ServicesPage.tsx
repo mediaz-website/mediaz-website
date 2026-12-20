@@ -12,9 +12,7 @@ const serviceImages: Record<string, { src: string; alt: string }> = {
   'commercial-advertising-shoots': photos.eventStage,
   'product-brand-photography': photos.foodPizza,
   'reels-video-production': photos.burger,
-  'podcast-interview-production': photos.cafeInterior,
   'events-live-coverage': photos.experiential,
-  'short-films-documentaries': photos.neonSign,
 }
 
 const aiServices = [
@@ -149,9 +147,9 @@ export default function ServicesPage() {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{aiServices.map((item, index) => <CapabilityCard key={item.slug} item={item} index={index} />)}</div>
                 <div className="mt-8 border border-[#c5a46d]/30 bg-[#c5a46d]/[0.07] p-5 sm:p-6">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#d5b77e]">Actual work · AI media & automation</p>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#d5b77e]">AI media & automation</p>
                   <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">Ideas transformed with AI.</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/55">Explore AI-generated videos, Anaya virtual influencer content, creative experiments and production workflows made by Mediazz Hub.</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/55">Our AI production portfolio is being prepared. Ask us on WhatsApp and we will share relevant AI samples for your project.</p>
                   <Link to="/portfolio#ai-production-portfolio" className="mt-5 inline-flex items-center gap-3 bg-[#c5a46d] px-5 py-3.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#0b0b0d] transition hover:bg-[#e0bd7e]">View AI portfolio <ArrowUpRight size={15} /></Link>
                 </div>
               </section>

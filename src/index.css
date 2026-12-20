@@ -8,7 +8,7 @@
 }
 
 /* ---------- Mediazz Hub theme system ----------
-   Logo par click = theme cycle (Ivory -> Midnight -> Ember).
+   Sun/moon toggle: Ivory light (permanent default) / Midnight dark.
    Default theme clean light (Ivory) hai — Sanjay ki pasand.
    Choice localStorage me save hoti hai. Saare public pages
    in CSS variables se rang lete hain. */
@@ -33,16 +33,6 @@
   --mz-line: rgba(23,21,18,.14);
   --mz-glow-a: rgba(138,90,29,.16); --mz-glow-b: rgba(31,92,77,.12);
   --mz-shadow: 0 24px 60px -28px rgba(60,45,20,.28);
-}
-:root[data-theme='ember'] {
-  color-scheme: dark;
-  --mz-bg: #160b08; --mz-surface: #22110c; --mz-surface-2: #2e1710;
-  --mz-text: #fff3e8; --mz-muted: rgba(255,243,232,.80);
-  --mz-accent: #ff6b35; --mz-accent-2: #ffb25e; --mz-on-accent: #241006;
-  --mz-danger: #ffb199;
-  --mz-line: rgba(255,243,232,.18);
-  --mz-glow-a: rgba(255,107,53,.34); --mz-glow-b: rgba(255,178,94,.20);
-  --mz-shadow: 0 24px 60px -28px rgba(0,0,0,.65);
 }
 
 html { scroll-behavior: smooth; background: var(--mz-bg); }
