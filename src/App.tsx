@@ -28,6 +28,7 @@ import PortfolioPage from './pages/PortfolioPage'
 import ProjectDetailsPage from './pages/ProjectDetailsPage'
 import ContactPage from './pages/ContactPage'
 import BookShootPage from './pages/BookShootPage'
+import PackagesPage from './pages/PackagesPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsOfServicePage from './pages/TermsOfServicePage'
 
@@ -86,6 +87,7 @@ function PublicWebsite() {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/work" element={<Navigate to="/portfolio" replace />} />
           <Route path="/book-a-shoot" element={<BookShootPage />} />
+          <Route path="/packages" element={<PackagesPage />} />
           <Route path="/portfolio/:slug" element={<ProjectDetailsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
