@@ -1,10 +1,10 @@
 /* Mediazz Hub service worker — progressive website (PWA).
    Strategy: pages network-first (fresh content, offline fallback),
    static assets stale-while-revalidate. API/auth/admin kabhi cache nahi. */
-const VERSION = 'mediazz-v1'
+const VERSION = 'mediazz-v2'
 const SHELL = [
   '/',
-  '/offline.html',
+  '/offline',
   '/manifest.webmanifest',
   '/favicon.svg',
   '/icons/icon-192.png',
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(VERSION).then((cache) => cache.put(request, copy))
           return response
         })
-        .catch(async () => (await caches.match(request)) || caches.match('/offline.html')),
+        .catch(async () => (await caches.match(request)) || caches.match('/offline')),
     )
     return
   }
