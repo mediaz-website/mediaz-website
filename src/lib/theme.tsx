@@ -1,12 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
-// Clean light (Ivory) is first/default — Sanjay's choice.
-// Logo click cycle: Ivory -> Midnight -> Ember -> Ivory.
+// Two themes only. Clean light (Ivory) is the permanent default;
+// the sun/moon toggle in the header switches to dark (Midnight) and back.
 export const THEMES = [
   { id: 'ivory', name: 'Ivory', hint: 'Clean light editorial' },
-  { id: 'midnight', name: 'Midnight', hint: 'Dark cinematic violet' },
-  { id: 'ember', name: 'Ember', hint: 'Warm cinematic orange' },
+  { id: 'midnight', name: 'Midnight', hint: 'Dark cinematic' },
 ] as const
 
 export type ThemeId = (typeof THEMES)[number]['id']
@@ -14,27 +13,30 @@ export type ThemeId = (typeof THEMES)[number]['id']
 const STORAGE_KEY = 'mediazz-theme'
 
 function isThemeId(value: string | null): value is ThemeId {
-  return THEMES.some((theme) => theme.id === value)
+  return value === 'ivory' || value === 'midnight'
 }
 
 type ThemeContextValue = {
   theme: ThemeId
   themeName: string
-  nextThemeName: string
-  cycleTheme: () => ThemeId
+  isDark: boolean
+  setTheme: (theme: ThemeId) => void
+  toggleTheme: () => void
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: 'ivory',
   themeName: 'Ivory',
-  nextThemeName: 'Midnight',
-  cycleTheme: () => 'ivory',
+  isDark: false,
+  setTheme: () => {},
+  toggleTheme: () => {},
 })
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<ThemeId>(() => {
+  const [theme, setThemeState] = useState<ThemeId>(() => {
     if (typeof window === 'undefined') return 'ivory'
     const saved = window.localStorage.getItem(STORAGE_KEY)
+    // Any old saved theme (e.g. an old third theme) falls back to permanent Ivory light.
     return isThemeId(saved) ? saved : 'ivory'
   })
 
@@ -44,25 +46,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, theme)
   }, [theme])
 
-  const cycleTheme = useCallback(() => {
-    let next: ThemeId = 'ivory'
-    setTheme((current) => {
-      const index = THEMES.findIndex((item) => item.id === current)
-      next = THEMES[(index + 1) % THEMES.length].id
-      return next
-    })
-    return next
+  const setTheme = useCallback((next: ThemeId) => setThemeState(next), [])
+  const toggleTheme = useCallback(() => {
+    setThemeState((current) => (current === 'ivory' ? 'midnight' : 'ivory'))
   }, [])
 
-  const value = useMemo<ThemeContextValue>(() => {
-    const index = THEMES.findIndex((item) => item.id === theme)
-    return {
-      theme,
-      themeName: THEMES[index].name,
-      nextThemeName: THEMES[(index + 1) % THEMES.length].name,
-      cycleTheme,
-    }
-  }, [theme, cycleTheme])
+  const value = useMemo<ThemeContextValue>(() => ({
+    theme,
+    themeName: theme === 'ivory' ? 'Ivory' : 'Midnight',
+    isDark: theme === 'midnight',
+    setTheme,
+    toggleTheme,
+  }), [theme, setTheme, toggleTheme])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

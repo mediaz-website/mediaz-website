@@ -7,6 +7,13 @@ import { useEffect } from 'react'
 import { PageMeta } from '../components/PageFrame'
 import { Reveal } from '../components/Motion'
 import { serviceWhatsappLink } from '../lib/lead'
+import { photos } from '../lib/photos'
+const serviceImages: Record<string, { src: string; alt: string }> = {
+  'commercial-advertising-shoots': photos.eventStage,
+  'product-brand-photography': photos.foodPizza,
+  'reels-video-production': photos.burger,
+  'events-live-coverage': photos.experiential,
+}
 
 const aiServices = [
   { slug: 'ai-video-production', title: 'AI Video Production', text: 'Promotional films, product videos, AI ads, reels, explainers and virtual influencer content.', icon: Clapperboard, tag: 'Video & motion' },
@@ -33,6 +40,7 @@ function CapabilityCard({ item, index, }: { item: typeof aiServices[number] | ty
   return (
     <Reveal delay={(index % 4) * 0.05} className="h-full">
       <article id={`service-${item.slug}`} className="group flex h-full scroll-mt-32 flex-col border border-white/10 bg-[#201e1a] p-6 transition duration-500 hover:-translate-y-1 hover:border-[#c5a46d]/65 hover:bg-[#28241e] sm:p-7">
+        {serviceImages[item.slug] && <img src={serviceImages[item.slug].src} alt={serviceImages[item.slug].alt} loading="lazy" className="-mx-6 -mt-6 mb-6 aspect-[16/9] w-[calc(100%+3rem)] max-w-none object-cover sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)]" />}
         <div className="flex items-start justify-between gap-4">
           <span className="flex size-12 items-center justify-center border border-[#c5a46d]/35 bg-[#c5a46d]/10 text-[#e0bd7e]"><Icon size={21} strokeWidth={1.5} /></span>
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/35">{String(index + 1).padStart(2, '0')}</span>
@@ -139,9 +147,9 @@ export default function ServicesPage() {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{aiServices.map((item, index) => <CapabilityCard key={item.slug} item={item} index={index} />)}</div>
                 <div className="mt-8 border border-[#c5a46d]/30 bg-[#c5a46d]/[0.07] p-5 sm:p-6">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#d5b77e]">Actual work · AI media & automation</p>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#d5b77e]">AI media & automation</p>
                   <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">Ideas transformed with AI.</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/55">Explore AI-generated videos, Anaya virtual influencer content, creative experiments and production workflows made by Mediazz Hub.</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/55">Our AI production portfolio is being prepared. Ask us on WhatsApp and we will share relevant AI samples for your project.</p>
                   <Link to="/portfolio#ai-production-portfolio" className="mt-5 inline-flex items-center gap-3 bg-[#c5a46d] px-5 py-3.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#0b0b0d] transition hover:bg-[#e0bd7e]">View AI portfolio <ArrowUpRight size={15} /></Link>
                 </div>
               </section>

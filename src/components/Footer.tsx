@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Camera, Mail, MapPin, MessageCircle } from 'lucide-react'
-import { useTheme } from '../lib/theme'
 import { whatsappLink } from '../lib/lead'
 
 export default function Footer() {
-  const { themeName } = useTheme()
   return (
     <footer className="border-t border-[var(--mz-line)] bg-[var(--mz-surface)] transition-colors duration-500">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 lg:py-20">
@@ -17,9 +15,6 @@ export default function Footer() {
             <p className="mt-5 leading-8 text-[var(--mz-muted)]">
               Independent creative media production house. Create. Capture. Connect.
               AI media worldwide, on-ground shoots across India.
-            </p>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--mz-muted)]">
-              Current theme: {themeName} · Click the logo to change it
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-3 text-sm font-semibold">
