@@ -1,6 +1,6 @@
 const SITE_URL = 'https://mediazhub.com'
 const STATIC_PATHS = [
-  '/', '/about', '/services', '/portfolio', '/contact',
+  '/', '/about', '/services', '/portfolio', '/book-a-shoot', '/packages', '/contact',
   '/services/ai-media-production', '/privacy-policy', '/terms-of-service',
 ]
 
