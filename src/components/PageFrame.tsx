@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 export function PageMeta({ title, description, image, schema }: { title: string; description: string; image?: string; schema?: Record<string, unknown> | Record<string, unknown>[] }) {
   useEffect(() => {
     const fullTitle = `${title} | Mediazz Hub`
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`
+    const canonicalUrl = `https://mediazhub.com${window.location.pathname}`
     document.title = fullTitle
 
     const setMeta = (selector: string, attribute: 'name' | 'property', key: string, value: string) => {
@@ -25,18 +25,13 @@ export function PageMeta({ title, description, image, schema }: { title: string;
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle)
     setMeta('meta[property="og:description"]', 'property', 'og:description', description)
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
-    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', image ? 'summary_large_image' : 'summary')
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle)
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
 
-    const imageMeta = document.head.querySelector<HTMLMetaElement>('meta[property="og:image"]')
-    if (image) {
-      setMeta('meta[property="og:image"]', 'property', 'og:image', image)
-      setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image)
-    } else {
-      imageMeta?.remove()
-      document.head.querySelector('meta[name="twitter:image"]')?.remove()
-    }
+    const shareImage = image ?? 'https://mediazhub.com/mediazz-logo.png'
+    setMeta('meta[property="og:image"]', 'property', 'og:image', shareImage)
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', shareImage)
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!canonical) {

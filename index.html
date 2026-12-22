@@ -31,8 +31,11 @@
     <meta property="og:title" content="Creative Media Production House in Indore | Mediazz Hub" />
     <meta property="og:description" content="Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry." />
     <meta property="og:url" content="https://mediazhub.com/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://mediazhub.com/mediazz-logo.png" />
+    <meta property="og:image:alt" content="Mediazz Hub — creative media production house in Indore" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Creative Media Production House in Indore | Mediazz Hub" />
+    <meta name="twitter:image" content="https://mediazhub.com/mediazz-logo.png" />
     <meta name="twitter:description" content="Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry." />
     <title>Creative Media Production House in Indore | Mediazz Hub</title>
     <!-- Google Tag Manager -->
@@ -49,12 +52,19 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": ["Organization", "ProfessionalService"],
             "@id": "https://mediazhub.com/#organization",
             "name": "Mediazz Hub",
             "url": "https://mediazhub.com/",
             "description": "Mediazz Hub, Indore: AI media production worldwide and on-ground commercial shoots, product photography, reels, podcasts and ad films across India. WhatsApp or send a project enquiry.",
             "foundingDate": "2023",
+            "logo": "https://mediazhub.com/mediazz-logo.png",
+            "image": "https://mediazhub.com/mediazz-logo.png",
+            "telephone": "+91-83580-63254",
+            "email": "mediazzhub@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "Indore", "addressRegion": "Madhya Pradesh", "addressCountry": "IN" },
+            "sameAs": ["https://www.instagram.com/mediazz_hub/"],
+            "contactPoint": { "@type": "ContactPoint", "telephone": "+91-83580-63254", "email": "mediazzhub@gmail.com", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["en", "hi"] },
             "areaServed": [
               {
                 "@type": "City",
