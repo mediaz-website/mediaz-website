@@ -27,7 +27,7 @@ export default function AboutPage() {
       <main className="px-5 pb-24 sm:px-8 lg:px-14" data-mz-about>
         <div className="mx-auto max-w-[1440px]">
           <ul className="grid grid-cols-3 gap-3 sm:gap-4" aria-label="Our shoot photography">
-            {[photos.eventStage, photos.cafeOutdoor, photos.fashionProfile].map((photo) => (
+            {[photos.cafeInterior, photos.chaiMoments, photos.coffeeCup].map((photo) => (
               <li key={photo.src} className="group relative overflow-hidden rounded-3xl border border-[var(--mz-line)]">
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="mz-chip absolute bottom-3 left-3 !bg-[var(--mz-surface)]">{photo.label}</span>
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 <a href={whatsappLink('Hi Mediazz Hub, I would like to discuss my project.')} target="_blank" rel="noreferrer" className="mz-btn-ghost"><MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp</a>
               </div>
             </div>
-            <img src={photos.restaurantInterior.src} alt={photos.restaurantInterior.alt} loading="lazy" className="aspect-[4/3] w-full rounded-3xl border border-[var(--mz-line)] object-cover" />
+            <img src={photos.sandwichPlate.src} alt={photos.sandwichPlate.alt} loading="lazy" className="aspect-[4/3] w-full rounded-3xl border border-[var(--mz-line)] object-cover" />
           </section>
 
           <section className="mt-16" aria-labelledby="what-heading">

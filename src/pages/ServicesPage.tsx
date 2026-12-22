@@ -9,10 +9,10 @@ import { Reveal } from '../components/Motion'
 import { serviceWhatsappLink } from '../lib/lead'
 import { photos } from '../lib/photos'
 const serviceImages: Record<string, { src: string; alt: string }> = {
-  'commercial-advertising-shoots': photos.eventStage,
-  'product-brand-photography': photos.foodPizza,
-  'reels-video-production': photos.burger,
-  'events-live-coverage': photos.experiential,
+  'commercial-advertising-shoots': photos.starterTray,
+  'product-brand-photography': photos.hummusPlatter,
+  'reels-video-production': photos.shakeGlass,
+  'events-live-coverage': photos.chaiMoments,
 }
 
 const aiServices = [

@@ -15,10 +15,10 @@ type Intent = {
 }
 
 const intents: Intent[] = [
-  { title: 'Book a Shoot', text: 'On-ground production across India', icon: Camera, to: '/book-a-shoot', image: photos.cafeOutdoor.src, imageAlt: photos.cafeOutdoor.alt },
+  { title: 'Book a Shoot', text: 'On-ground production across India', icon: Camera, to: '/book-a-shoot', image: photos.cafeInterior.src, imageAlt: photos.cafeInterior.alt },
   { title: 'AI Media Services', text: 'AI video, voice, images and automation', icon: Sparkles, to: '/services/ai-media-production' },
-  { title: 'See Our Work', text: 'Portfolio, organised by category', icon: Images, to: '/portfolio', image: photos.eventStage.src, imageAlt: photos.eventStage.alt },
-  { title: 'View Packages', text: 'Plans, charges and a custom builder', icon: Package, to: '/packages', image: photos.foodPizza.src, imageAlt: photos.foodPizza.alt },
+  { title: 'See Our Work', text: 'Portfolio, organised by category', icon: Images, to: '/portfolio', image: photos.capsicumPizza.src, imageAlt: photos.capsicumPizza.alt },
+  { title: 'View Packages', text: 'Plans, charges and a custom builder', icon: Package, to: '/packages', image: photos.burgerHands.src, imageAlt: photos.burgerHands.alt },
   { title: 'Chat on WhatsApp', text: 'Direct chat — the fastest reply', icon: MessageCircle, href: whatsappLink() },
 ]
 

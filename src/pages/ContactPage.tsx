@@ -109,7 +109,7 @@ export default function ContactPage() {
           </section>
 
           <aside className="space-y-4">
-            <img src={photos.stayLiving.src} alt={photos.stayLiving.alt} loading="lazy" className="aspect-[16/10] w-full rounded-3xl border border-[var(--mz-line)] object-cover" />
+            <img src={photos.cafeDrink.src} alt={photos.cafeDrink.alt} loading="lazy" className="aspect-[16/10] w-full rounded-3xl border border-[var(--mz-line)] object-cover" />
             <div className="mz-card p-7">
               <h2 className="font-display text-2xl font-bold tracking-tight">Prefer to talk first?</h2>
               <div className="mt-5 space-y-3 text-sm leading-6">

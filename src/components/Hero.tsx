@@ -83,7 +83,7 @@ export default function Hero() {
         </motion.div>
         <IntentCards />
         <ul className="mt-10 grid grid-cols-3 gap-3 sm:mt-12 sm:gap-4" aria-label="Recent shoot photography">
-          {[photos.foodFlatlay, photos.restaurantInterior, photos.fashionRed].map((photo) => (
+          {[photos.hummusPlatter, photos.cafeInterior, photos.mocktailGlass].map((photo) => (
             <li key={photo.src} className="group relative overflow-hidden rounded-3xl border border-[var(--mz-line)]">
               <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
               <span className="mz-chip absolute bottom-3 left-3 !bg-[var(--mz-surface)]">{photo.label}</span>
