@@ -14,6 +14,7 @@ import {
   Clock,
   WandSparkles,
   PanelsTopLeft,
+  Video,
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
@@ -31,6 +32,13 @@ const allModules = [
     path: '/admin/enquiries',
     roles: ['owner', 'admin'],
     description: 'Manage client enquiries, lead status and follow-ups.',
+  },
+  {
+    name: 'Portfolio Videos',
+    icon: Video,
+    path: '/admin/portfolio',
+    roles: ['owner'],
+    description: 'Upload portfolio videos and photos by category for the website Work page.',
   },
   {
     name: 'Projects & Case Studies',
