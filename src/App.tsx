@@ -39,6 +39,7 @@ const AdminResetPasswordPage = lazy(() => import('./pages/AdminResetPasswordPage
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'))
 const AdminEnquiriesPage = lazy(() => import('./pages/AdminEnquiriesPage'))
 const AdminProjectsPage = lazy(() => import('./pages/AdminProjectsPage'))
+const AdminPortfolioPage = lazy(() => import('./pages/AdminPortfolioPage'))
 const AdminTestimonialsPage = lazy(() => import('./pages/AdminTestimonialsPage'))
 const AdminServicesPage = lazy(() => import('./pages/AdminServicesPage'))
 const AdminTeamPage = lazy(() => import('./pages/AdminTeamPage'))
@@ -203,6 +204,21 @@ function AdminAccessGuard({
 
 // MAIN APP
 function App() {
+  useEffect(() => {
+    const isAdmin = window.location.pathname.startsWith('/admin')
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    if (isAdmin) {
+      if (!meta) {
+        meta = document.createElement('meta')
+        meta.name = 'robots'
+        document.head.appendChild(meta)
+      }
+      meta.content = 'noindex, nofollow'
+    } else if (meta) {
+      meta.remove()
+    }
+  }, [])
+
   return (
     <BrowserRouter>
       <Suspense fallback={<div className="grid min-h-screen place-items-center">Loading…</div>}>
@@ -238,6 +254,16 @@ function App() {
           element={
             <AdminAccessGuard allowedRoles={['owner', 'admin']}>
               <AdminEnquiriesPage />
+            </AdminAccessGuard>
+          }
+        />
+
+        {/* Portfolio uploads: Owner only */}
+        <Route
+          path="/admin/portfolio"
+          element={
+            <AdminAccessGuard allowedRoles={['owner']}>
+              <AdminPortfolioPage />
             </AdminAccessGuard>
           }
         />
