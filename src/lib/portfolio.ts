@@ -37,24 +37,22 @@ export type PortfolioItem = {
   source: 'admin' | 'photo'
 }
 
-// Real shoot photographs already on the site, matched to the category they
-// actually show. Categories without a matching photo stay empty until
-// videos are uploaded from the admin panel.
+// Hospitality campaign creatives shortlisted by Sanjay (2026-12-23).
+// All twelve are Hospitality work; other categories stay empty until
+// videos/photos are uploaded from the admin panel.
 const photoItems: PortfolioItem[] = [
-  { id: 'photo-event-stage', title: 'Event Stage Coverage', category: 'Workshop / Events', mediaType: 'image', mediaUrl: photos.eventStage.src, thumbnailUrl: null, sortOrder: 90, source: 'photo' },
-  { id: 'photo-experiential', title: 'Experiential Setup Coverage', category: 'Workshop / Events', mediaType: 'image', mediaUrl: photos.experiential.src, thumbnailUrl: null, sortOrder: 91, source: 'photo' },
-  { id: 'photo-food-pizza', title: 'Cafe Food Photography', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.foodPizza.src, thumbnailUrl: null, sortOrder: 90, source: 'photo' },
-  { id: 'photo-food-flatlay', title: 'Menu Flat-lay Shoot', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.foodFlatlay.src, thumbnailUrl: null, sortOrder: 91, source: 'photo' },
-  { id: 'photo-burger', title: 'Burger & Cafe Styling', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.burger.src, thumbnailUrl: null, sortOrder: 92, source: 'photo' },
-  { id: 'photo-pizza-dark', title: 'Food Photography', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.pizzaDark.src, thumbnailUrl: null, sortOrder: 93, source: 'photo' },
-  { id: 'photo-cafe-outdoor', title: 'Cafe Outdoor Shoot', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.cafeOutdoor.src, thumbnailUrl: null, sortOrder: 94, source: 'photo' },
-  { id: 'photo-cafe-interior', title: 'Cafe Interior Shoot', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.cafeInterior.src, thumbnailUrl: null, sortOrder: 95, source: 'photo' },
-  { id: 'photo-stay-living', title: 'Stay Property Shoot', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.stayLiving.src, thumbnailUrl: null, sortOrder: 96, source: 'photo' },
-  { id: 'photo-restaurant-interior', title: 'Restaurant Interior Shoot', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.restaurantInterior.src, thumbnailUrl: null, sortOrder: 97, source: 'photo' },
-  { id: 'photo-neon-sign', title: 'Restaurant Branding Shoot', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.neonSign.src, thumbnailUrl: null, sortOrder: 98, source: 'photo' },
-  { id: 'photo-ginger-tea', title: 'Beverage Product Photography', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.gingerTea.src, thumbnailUrl: null, sortOrder: 99, source: 'photo' },
-  { id: 'photo-fashion-red', title: 'Fashion Shoot', category: 'Fashion', mediaType: 'image', mediaUrl: photos.fashionRed.src, thumbnailUrl: null, sortOrder: 90, source: 'photo' },
-  { id: 'photo-fashion-profile', title: 'Jewellery Detail Photography', category: 'Jewellery', mediaType: 'image', mediaUrl: photos.fashionProfile.src, thumbnailUrl: null, sortOrder: 90, source: 'photo' },
+  { id: 'photo-hummus-platter', title: 'Cafe Food Campaign', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.hummusPlatter.src, thumbnailUrl: null, sortOrder: 90, source: 'photo' },
+  { id: 'photo-starter-tray', title: 'Restaurant Starter Campaign', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.starterTray.src, thumbnailUrl: null, sortOrder: 91, source: 'photo' },
+  { id: 'photo-cafe-drink', title: 'Cafe Beverage Campaign', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.cafeDrink.src, thumbnailUrl: null, sortOrder: 92, source: 'photo' },
+  { id: 'photo-burger-hands', title: 'Burger Campaign Creative', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.burgerHands.src, thumbnailUrl: null, sortOrder: 93, source: 'photo' },
+  { id: 'photo-coffee-cup', title: 'Coffee Campaign Creative', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.coffeeCup.src, thumbnailUrl: null, sortOrder: 94, source: 'photo' },
+  { id: 'photo-sandwich-plate', title: 'Cafe Sandwich Campaign', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.sandwichPlate.src, thumbnailUrl: null, sortOrder: 95, source: 'photo' },
+  { id: 'photo-cafe-interior', title: 'Cafe Interior Campaign', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.cafeInterior.src, thumbnailUrl: null, sortOrder: 96, source: 'photo' },
+  { id: 'photo-shake-glass', title: 'Shake Campaign Creative', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.shakeGlass.src, thumbnailUrl: null, sortOrder: 97, source: 'photo' },
+  { id: 'photo-chai-moments', title: 'Chai Moments Campaign', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.chaiMoments.src, thumbnailUrl: null, sortOrder: 98, source: 'photo' },
+  { id: 'photo-chai-creative', title: 'Chai Campaign Creative', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.chaiCreative.src, thumbnailUrl: null, sortOrder: 99, source: 'photo' },
+  { id: 'photo-capsicum-pizza', title: 'Pizza Campaign Creative', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.capsicumPizza.src, thumbnailUrl: null, sortOrder: 100, source: 'photo' },
+  { id: 'photo-mocktail-glass', title: 'Mocktail Campaign Creative', category: 'Hospitality', mediaType: 'image', mediaUrl: photos.mocktailGlass.src, thumbnailUrl: null, sortOrder: 101, source: 'photo' },
 ]
 
 export const fallbackPortfolioItems = photoItems
