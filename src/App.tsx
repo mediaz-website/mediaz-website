@@ -24,6 +24,8 @@ import LeadBand, { MobileLeadBar } from './components/LeadCTA'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import AIVideoProductionPage from './pages/AIVideoProductionPage'
+import ServiceLandingPage from './pages/ServiceLandingPage'
+import { BlogIndexPage, BlogPostPage } from './pages/BlogPage'
 import PortfolioPage from './pages/PortfolioPage'
 import ProjectDetailsPage from './pages/ProjectDetailsPage'
 import ContactPage from './pages/ContactPage'
@@ -85,6 +87,9 @@ function PublicWebsite() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/ai-media-production" element={<AIVideoProductionPage />} />
           <Route path="/services/ai-video-production" element={<Navigate to="/services/ai-media-production" replace />} />
+          <Route path="/services/:slug" element={<ServiceLandingPage />} />
+          <Route path="/blog" element={<BlogIndexPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/work" element={<Navigate to="/portfolio" replace />} />
           <Route path="/book-a-shoot" element={<BookShootPage />} />

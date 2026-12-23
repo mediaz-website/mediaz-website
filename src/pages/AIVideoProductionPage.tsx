@@ -57,7 +57,7 @@ export default function AIVideoProductionPage() {
       />
       <PageHero
         eyebrow="AI Media · Technology · Production"
-        title={<>More than AI.<br /><span className="text-white/35">Complete media solutions.</span></>}
+        title={<>AI media production,<br /><span className="text-[var(--mz-accent)]">from Indore to the world.</span></>}
         description="AI media production and video editing for clients worldwide, plus professional on-ground shoots across India — from concept and planning to final delivery."
       />
 

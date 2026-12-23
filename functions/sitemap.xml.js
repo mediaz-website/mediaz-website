@@ -1,7 +1,23 @@
 const SITE_URL = 'https://mediazhub.com'
 const STATIC_PATHS = [
-  '/', '/about', '/services', '/portfolio', '/book-a-shoot', '/packages', '/contact',
-  '/services/ai-media-production', '/privacy-policy', '/terms-of-service',
+  '/',
+  '/about',
+  '/services',
+  '/services/video-production-in-indore',
+  '/services/product-photography-in-indore',
+  '/services/ad-film-production-in-indore',
+  '/services/ai-video-production-in-indore',
+  '/services/ai-media-production',
+  '/portfolio',
+  '/book-a-shoot',
+  '/packages',
+  '/contact',
+  '/blog',
+  '/blog/how-to-choose-video-production-company-in-indore',
+  '/blog/product-photography-checklist-for-indore-brands',
+  '/blog/ai-video-production-vs-traditional-shoot',
+  '/privacy-policy',
+  '/terms-of-service',
 ]
 
 function escapeXml(value) {

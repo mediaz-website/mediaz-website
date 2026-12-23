@@ -134,7 +134,7 @@ export default function PackagesPage() {
   return (
     <>
       <PageMeta
-        title="Packages"
+        title="Video Production & Shoot Packages in Indore"
         description="Mediazz Hub packages for shoots and AI media, plus a custom package builder. Pay only a booking token to lock your date; the balance is payable later."
       />
       <PageHero

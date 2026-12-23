@@ -20,7 +20,7 @@ const pillars = [
 export default function AboutPage() {
   return (
     <>
-      <PageMeta title="About" description="Mediazz Hub is an Indore-based creative media production house, established 2023, with 500+ projects: AI media worldwide and on-ground shoots across India." />
+      <PageMeta title="About Our Indore Media Production House" description="Mediazz Hub is an Indore-based creative media production house, established 2023, with 500+ projects: AI media worldwide and on-ground shoots across India." />
       <PageHero eyebrow="About Mediazz Hub · Est. 2023"
         title={<>Create. Capture.<br /><span className="text-[var(--mz-accent)]">Connect.</span></>}
         description="Mediazz Hub is an Indore-based creative media production house. We produce AI media for clients worldwide and run professional on-ground shoots across India — one minimal, professional team from concept to final frame." />

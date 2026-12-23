@@ -30,7 +30,7 @@ export default function IntentCards() {
         {intents.map((item, index) => {
           const card = (
             <>
-              {item.image && <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" className="-mx-4 -mt-4 mb-4 aspect-[16/9] w-[calc(100%+2rem)] max-w-none object-cover sm:-mx-5 sm:-mt-5 sm:w-[calc(100%+2.5rem)]" />}
+              {item.image && <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" decoding="async" width={1200} height={675} className="-mx-4 -mt-4 mb-4 aspect-[16/9] w-[calc(100%+2rem)] max-w-none object-cover sm:-mx-5 sm:-mt-5 sm:w-[calc(100%+2.5rem)]" />}
               <span className="flex items-start justify-between gap-2">
                 <span className="grid size-11 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--mz-accent)_14%,transparent)] text-[var(--mz-accent)]">
                   <item.icon size={20} aria-hidden="true" />

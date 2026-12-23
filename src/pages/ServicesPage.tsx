@@ -40,7 +40,7 @@ function CapabilityCard({ item, index, }: { item: typeof aiServices[number] | ty
   return (
     <Reveal delay={(index % 4) * 0.05} className="h-full">
       <article id={`service-${item.slug}`} className="group flex h-full scroll-mt-32 flex-col border border-white/10 bg-[#201e1a] p-6 transition duration-500 hover:-translate-y-1 hover:border-[#c5a46d]/65 hover:bg-[#28241e] sm:p-7">
-        {serviceImages[item.slug] && <img src={serviceImages[item.slug].src} alt={serviceImages[item.slug].alt} loading="lazy" className="-mx-6 -mt-6 mb-6 aspect-[16/9] w-[calc(100%+3rem)] max-w-none object-cover sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)]" />}
+        {serviceImages[item.slug] && <img src={serviceImages[item.slug].src} alt={serviceImages[item.slug].alt} loading="lazy" decoding="async" width={1200} height={675} className="-mx-6 -mt-6 mb-6 aspect-[16/9] w-[calc(100%+3rem)] max-w-none object-cover sm:-mx-7 sm:-mt-7 sm:w-[calc(100%+3.5rem)]" />}
         <div className="flex items-start justify-between gap-4">
           <span className="flex size-12 items-center justify-center border border-[#c5a46d]/35 bg-[#c5a46d]/10 text-[#e0bd7e]"><Icon size={21} strokeWidth={1.5} /></span>
           <span className="font-mono text-[10px] tracking-[0.2em] text-white/35">{String(index + 1).padStart(2, '0')}</span>
@@ -78,7 +78,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageMeta
-        title="Services"
+        title="Media Production Services in Indore"
         description="Enquire for Mediazz Hub services in Indore: AI video, voiceover, images and automation, plus commercial shoots, photography, reels and films across India."
         schema={{
           "@context": "https://schema.org",
@@ -109,7 +109,7 @@ export default function ServicesPage() {
           <div className="relative mx-auto grid w-full max-w-[1440px] gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
             <Reveal>
               <p className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.35em] text-[#d0b27c]"><span className="h-px w-9 bg-[#c5a46d]" /> Two production worlds. One creative partner.</p>
-              <h1 className="max-w-4xl font-display text-[clamp(2.55rem,12vw,8.5rem)] font-extrabold leading-[.88] tracking-[-.075em]">Make it <span className="text-[#d8bb87]">real.</span><br />Make it <span className="text-white/45">remarkable.</span></h1>
+              <h1 className="max-w-4xl font-display text-[clamp(2.55rem,12vw,8.5rem)] font-extrabold leading-[.88] tracking-[-.075em]">Media production<br /><span className="text-[#d8bb87]">services in Indore.</span></h1>
               <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">From AI-powered media and smart automation to real-world shoots and films — explore every way Mediazz Hub can bring your brand to life.</p>
             </Reveal>
             <Reveal delay={0.12} className="grid gap-3 sm:grid-cols-2">
@@ -127,6 +127,25 @@ export default function ServicesPage() {
               </a>
             </Reveal>
             <div className="flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-5 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/40 lg:col-span-2"><span>Concept & strategy</span><span>Production & execution</span><span>Editing & delivery</span><span>Indore · India · Worldwide</span></div>
+          </div>
+        </section>
+
+        <section aria-label="Popular services in Indore" className="border-b border-white/10 bg-[#141416] py-12 lg:py-16">
+          <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#d5b77e]">Popular services in Indore</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                ['/services/video-production-in-indore', 'Video Production Company in Indore'],
+                ['/services/product-photography-in-indore', 'Product Photography in Indore'],
+                ['/services/ad-film-production-in-indore', 'Ad Film Production in Indore'],
+                ['/services/ai-video-production-in-indore', 'AI Video Production in Indore'],
+              ].map(([to, label]) => (
+                <Link key={to} to={to} className="group flex min-h-16 items-center justify-between gap-4 border border-white/15 bg-white/[0.035] px-5 py-4 font-display text-base font-bold leading-snug tracking-tight text-white transition hover:border-[#c5a46d]/65 hover:bg-[#c5a46d]/10">
+                  {label}
+                  <ArrowUpRight size={17} aria-hidden="true" className="shrink-0 text-[#e0bd7e] transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

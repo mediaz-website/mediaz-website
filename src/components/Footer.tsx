@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-md">
             <p className="flex items-center gap-3">
-              <img src="/mediazz-logo.png" alt="" className="size-11 rounded-full border border-[var(--mz-line)] object-contain" />
+              <img src="/icons/icon-192.png" alt="" width={44} height={44} loading="lazy" decoding="async" className="size-11 rounded-full border border-[var(--mz-line)] object-contain" />
               <span className="font-display text-2xl font-bold tracking-tight">Mediazz Hub</span>
             </p>
             <p className="mt-5 leading-8 text-[var(--mz-muted)]">
@@ -25,6 +25,11 @@ export default function Footer() {
             <Link className="hover:text-[var(--mz-accent-2)]" to="/packages">Packages</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/book-a-shoot">Book a Shoot</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/contact">Contact</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/blog">Blog</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/services/video-production-in-indore">Video Production in Indore</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/services/product-photography-in-indore">Product Photography in Indore</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/services/ad-film-production-in-indore">Ad Films in Indore</Link>
+            <Link className="hover:text-[var(--mz-accent-2)]" to="/services/ai-video-production-in-indore">AI Video Production</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/privacy-policy">Privacy</Link>
             <Link className="hover:text-[var(--mz-accent-2)]" to="/terms-of-service">Terms</Link>
           </nav>
