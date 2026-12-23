@@ -10,7 +10,7 @@ const links = [
   { to: '/services', label: 'Services' },
   { to: '/packages', label: 'Packages' },
   { to: '/about', label: 'About' },
-  { to: '/blog', label: 'Blog' },
+  { to: '/blog', label: 'Blog', desktopClassName: 'hidden xl:block' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -51,10 +51,10 @@ export default function Navbar() {
             </button>
           </span>
         </div>
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.to === '/'}
-              className={({ isActive }) => `text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors hover:text-[var(--mz-accent-2)] ${isActive ? 'text-[var(--mz-accent-2)]' : 'text-[var(--mz-muted)]'}`}>
+              className={({ isActive }) => `${'desktopClassName' in link ? link.desktopClassName : ''} text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors hover:text-[var(--mz-accent-2)] ${isActive ? 'text-[var(--mz-accent-2)]' : 'text-[var(--mz-muted)]'}`}>
               {link.label}
             </NavLink>
           ))}
