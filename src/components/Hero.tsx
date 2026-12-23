@@ -65,7 +65,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-10 sm:px-8 sm:pb-14 lg:px-14">
         <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="mz-eyebrow flex items-center gap-3 leading-[1.9]">
           <span className="hidden h-px w-10 shrink-0 bg-[var(--mz-accent-2)] sm:block" />
-          Indore-based creative media production house · Est. 2023
+          Video production company in Indore · Est. 2023
         </motion.p>
         <h1 className="mt-5 font-display text-[clamp(2.6rem,12vw,6.5rem)] font-bold leading-[.98] tracking-[-0.05em] sm:mt-7 sm:leading-[.88]">
           <motion.span initial={{ opacity: 0, y: 44 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12 }} className="block">Create.</motion.span>
@@ -75,7 +75,7 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .62 }}
           className="mt-7 flex flex-col gap-6 sm:mt-9 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-base leading-7 text-[var(--mz-muted)] sm:text-lg sm:leading-8">
-            From concept to shoot to final editing — commercial videos, product photography, brand shoots and reels for SMBs, startups, D2C brands and manufacturers, plus AI media delivered worldwide.
+            Mediazz Hub is a video production company in Indore. From concept to shoot to final editing — commercial videos, product photography, ad films, brand shoots and reels for SMBs, startups, D2C brands and manufacturers, plus AI media delivered worldwide.
           </p>
           <p className="text-sm font-semibold leading-6 text-[var(--mz-muted)]">
             500+ projects · Since 2023 · Indore based, shoots across India
@@ -85,7 +85,7 @@ export default function Hero() {
         <ul className="mt-10 grid grid-cols-3 gap-3 sm:mt-12 sm:gap-4" aria-label="Recent shoot photography">
           {[photos.hummusPlatter, photos.cafeInterior, photos.mocktailGlass].map((photo) => (
             <li key={photo.src} className="group relative overflow-hidden rounded-3xl border border-[var(--mz-line)]">
-              <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" width={800} height={600} className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
               <span className="mz-chip absolute bottom-3 left-3 !bg-[var(--mz-surface)]">{photo.label}</span>
             </li>
           ))}

@@ -48,6 +48,7 @@ function MediaThumb({ item }: { item: PortfolioItem }) {
         src={item.thumbnailUrl ?? item.mediaUrl}
         alt={`${item.title} — ${item.category} by Mediazz Hub`}
         loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
       />
     )
@@ -135,7 +136,7 @@ export default function PortfolioPage() {
   return (
     <>
       <PageMeta
-        title="Our Work"
+        title="Our Work — Video & Photography Portfolio"
         description="Mediazz Hub work across 21 categories — hospitality, automobiles, fashion, salon, real estate, events and more — on-ground production across India and AI production worldwide."
         schema={{
           '@context': 'https://schema.org',
@@ -151,7 +152,7 @@ export default function PortfolioPage() {
       />
 
       <PageHero
-        eyebrow="Our work"
+        eyebrow="Our work · Indore & across India"
         title={<>Two production worlds.<br /><span className="text-[var(--mz-muted)]">One creative partner.</span></>}
         description="On-ground shoots produced by our crew across India, and AI production delivered worldwide — both, clearly, on one page."
       />

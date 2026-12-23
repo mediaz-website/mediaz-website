@@ -62,7 +62,7 @@ export default function ContactPage() {
   const label = 'block text-sm font-semibold'
   return (
     <>
-      <PageMeta title="Enquiry" description="Send a short enquiry to Mediazz Hub, Indore — name, WhatsApp number, email and your topic. Our team will get back to you." />
+      <PageMeta title="Contact Us in Indore" description="Send a short enquiry to Mediazz Hub, Indore — name, WhatsApp number, email and your topic. Our team will get back to you." />
       <PageHero eyebrow="Enquiry · We reply fast"
         title={<>Have a project<br /><span className="text-[var(--mz-accent)]">in mind?</span></>}
         description="Send this short enquiry and our team will get back to you on WhatsApp and email. Ready to book a date instead? Choose a package and pay only the booking token." />

@@ -10,6 +10,7 @@ const links = [
   { to: '/services', label: 'Services' },
   { to: '/packages', label: 'Packages' },
   { to: '/about', label: 'About' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -28,7 +29,7 @@ export default function Navbar() {
           <Link to="/" aria-label="Mediazz Hub — go to home page"
             className="group flex items-center gap-2 rounded-full pr-1 sm:gap-3 sm:pr-2 text-left">
             <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-[var(--mz-line)] bg-[var(--mz-surface)] transition-transform duration-500 group-hover:scale-105 group-active:scale-95">
-              <img src="/mediazz-logo.png" alt="" className="size-9 object-contain" />
+              <img src="/icons/icon-192.png" alt="" width={36} height={36} decoding="async" className="size-9 object-contain" />
             </span>
             <span className="leading-none">
               <span className="block font-display text-lg font-bold tracking-tight">Mediazz Hub</span>

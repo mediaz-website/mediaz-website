@@ -8,7 +8,7 @@ import { photos } from '../lib/photos'
 export default function BookShootPage() {
   return (
     <>
-      <PageMeta title="Book a Shoot" description="Book a professional shoot with Mediazz Hub across India. Choose a package and pay only a booking token to lock your date, or send a short enquiry." />
+      <PageMeta title="Book a Shoot in Indore & Across India" description="Book a professional shoot with Mediazz Hub across India. Choose a package and pay only a booking token to lock your date, or send a short enquiry." />
       <PageHero eyebrow="Book a Shoot · Across India"
         title={<>Choose a package,<br /><span className="text-[var(--mz-accent)]">lock your date.</span></>}
         description={`Pick a package below and fill the short booking form on the Packages page. You pay only a ${BOOKING_TOKEN_PERCENT}% token to lock your date — never the full amount here. Our team confirms the date and time on your email and WhatsApp, and may reschedule once to a mutually convenient time if needed.`} />

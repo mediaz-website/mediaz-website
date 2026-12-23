@@ -87,7 +87,7 @@ export function PageImage({ src, alt, className = '' }: { src?: string; alt: str
   }
   return (
     <div className={`overflow-hidden rounded-3xl border border-[var(--mz-line)] ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
     </div>
   )
 }
