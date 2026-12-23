@@ -17,6 +17,7 @@ import { ThemeProvider } from './lib/theme'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
+import ServicesCreative from './components/ServicesCreative'
 import CreativeScroll from './components/CreativeScroll'
 import LeadBand, { MobileLeadBar } from './components/LeadCTA'
 
@@ -50,9 +51,14 @@ const AdminHomepageContentPage = lazy(() => import('./pages/AdminHomepageContent
 
 // HOME PAGE
 function HomePage() {
-  // Guided-journey dashboard: headline, intent cards and trust strip only.
+  // Guided-journey dashboard first, then the services creative band.
   // Everything else lives on its own page, one tap away.
-  return <Hero />
+  return (
+    <>
+      <Hero />
+      <ServicesCreative />
+    </>
+  )
 }
 
 // PUBLIC WEBSITE LAYOUT
