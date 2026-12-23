@@ -1,7 +1,7 @@
 import { supabase } from './supabase'
 import { photos } from './photos'
 
-// The 18 work categories Mediazz Hub shoots in (Sanjay's notebook / Drive
+// The 21 work categories Mediazz Hub shoots in (Sanjay's notebook / Drive
 // portfolio structure). Categories only — brand names are never shown.
 export const PORTFOLIO_CATEGORIES = [
   'Salon',
@@ -22,6 +22,9 @@ export const PORTFOLIO_CATEGORIES = [
   'Clothing Brand / Manufacturer',
   'Hospitality',
   'Real Estate',
+  'Yoga',
+  'Behind The Scenes',
+  'Actor / Actress',
 ] as const
 
 export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number]
