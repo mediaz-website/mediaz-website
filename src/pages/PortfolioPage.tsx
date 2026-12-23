@@ -136,14 +136,14 @@ export default function PortfolioPage() {
     <>
       <PageMeta
         title="Our Work"
-        description="Mediazz Hub work across 18 categories — hospitality, automobiles, fashion, salon, real estate, events and more — on-ground production across India and AI production worldwide."
+        description="Mediazz Hub work across 21 categories — hospitality, automobiles, fashion, salon, real estate, events and more — on-ground production across India and AI production worldwide."
         schema={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           '@id': 'https://mediazhub.com/portfolio#webpage',
           url: 'https://mediazhub.com/portfolio',
           name: 'Mediazz Hub Work',
-          description: 'On-ground production portfolio across 18 categories and AI production services from Mediazz Hub, Indore.',
+          description: 'On-ground production portfolio across 21 categories and AI production services from Mediazz Hub, Indore.',
           about: { '@id': 'https://mediazhub.com/#organization' },
           publisher: { '@id': 'https://mediazhub.com/#organization' },
           inLanguage: 'en-IN',
